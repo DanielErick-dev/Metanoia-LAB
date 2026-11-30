@@ -274,6 +274,13 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "believe",
+          translation: "acreditar",
+          example: "Dude, you won't believe this!",
+          exampleTranslation: "Cara, você não vai acreditar!",
+          conjugation: { base: "believe", past: "believed", participle: "believed", irregular: false },
+        },
+        {
           term: "belong",
           translation: "pertencer",
           example: "This file belongs in the src folder.",
@@ -281,6 +288,16 @@ export const inglesVerbos: TopicData = {
           conjugation: { base: "belong", past: "belonged", participle: "belonged", irregular: false },
           more: [
             { label: "Uso", text: "belong to + pessoa/coisa; belong in/at + lugar." },
+          ],
+        },
+        {
+          term: "bet",
+          translation: "apostar / aposta",
+          example: "I bet you can't do it.",
+          exampleTranslation: "Aposto que você não consegue.",
+          conjugation: { base: "bet", past: "bet", participle: "bet", irregular: true },
+          more: [
+            { label: "Expressão", text: "you bet = pode apostar, com certeza; também serve de de nada.", example: "“Can you help me?” “You bet!”", exampleTranslation: "“Pode me ajudar?” “Claro!”" },
           ],
         },
         {
@@ -364,6 +381,7 @@ export const inglesVerbos: TopicData = {
             { label: "Substantivo", text: "break = pausa, intervalo.", example: "You deserve a break.", exampleTranslation: "Você merece um descanso." },
             { label: "Expressão", text: "break a record = bater um recorde; break curfew = desrespeitar o toque de recolher.", example: "He broke the world record.", exampleTranslation: "Ele bateu o recorde mundial." },
             { label: "Palavra relacionada", text: "heartbreaking = de partir o coração." },
+            { label: "Adjetivo", text: "I'm broke = tô sem grana (broke = sem grana, duro).", example: "I can't go out, I'm broke.", exampleTranslation: "Não posso sair, tô sem grana." },
           ],
         },
         {
@@ -415,6 +433,16 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "cancel",
+          translation: "cancelar",
+          example: "Your flight got canceled? What a bummer.",
+          exampleTranslation: "Seu voo foi cancelado? Que chato.",
+          conjugation: { base: "cancel", past: "canceled/cancelled", participle: "canceled/cancelled", irregular: false },
+          more: [
+            { label: "Forma", text: "canceled é a grafia americana; cancelled, a britânica." },
+          ],
+        },
+        {
           term: "carry",
           translation: "carregar, levar",
           example: "Can you help me carry these bags?",
@@ -445,6 +473,8 @@ export const inglesVerbos: TopicData = {
             { label: "Phrasal verb", text: "catch up = colocar o papo em dia; alcançar.", example: "Let's grab a coffee and catch up.", exampleTranslation: "Vamos tomar um café e colocar o papo em dia." },
             { label: "Expressão", text: "catch a cold = pegar um resfriado.", example: "I caught a cold last week.", exampleTranslation: "Peguei um resfriado semana passada." },
             { label: "Expressão", text: "catch the bus = pegar o ônibus.", example: "I catch the bus at seven every morning.", exampleTranslation: "Pego o ônibus às sete toda manhã." },
+            { label: "Expressão", text: "catch you later = a gente se vê depois.", example: "I gotta go, catch you later!", exampleTranslation: "Tenho que ir, até mais!" },
+            { label: "Outro sentido", text: "catch = entender o que alguém disse.", example: "Come again? I didn't catch that.", exampleTranslation: "Como é? Não entendi." },
           ],
         },
         {
@@ -585,6 +615,7 @@ export const inglesVerbos: TopicData = {
             { label: "Expressão", text: "here it comes = lá vem.", example: "Here it comes, the bug report.", exampleTranslation: "Lá vem, o relatório de bug." },
             { label: "Phrasal verb", text: "come back = voltar.", example: "After the surgery, she came back stronger than ever.", exampleTranslation: "Depois da cirurgia, ela voltou mais forte do que nunca." },
             { label: "Expressão", text: "Thanks for coming in = obrigado por vir.", example: "Thanks for coming in today, have a seat.", exampleTranslation: "Obrigado por vir hoje, senta aí." },
+            { label: "Expressão", text: "come again = como é? pode repetir?", example: "Come again? I didn't catch that.", exampleTranslation: "Como é? Não entendi." },
           ],
         },
         {
@@ -700,6 +731,7 @@ export const inglesVerbos: TopicData = {
           more: [
             { label: "Substantivo", text: "crash = acidente, batida.", example: "There was a car crash.", exampleTranslation: "Teve uma batida de carro." },
             { label: "Expressão", text: "crash at someone's place = dormir na casa de alguém (informal).", example: "Can I crash at your place tonight?", exampleTranslation: "Posso dormir na sua casa hoje?" },
+            { label: "Expressão", text: "crash = apagar, dormir de cansaço (informal).", example: "I'm exhausted, I'm gonna crash.", exampleTranslation: "Tô exausto, vou apagar." },
           ],
         },
         {
@@ -1451,6 +1483,7 @@ export const inglesVerbos: TopicData = {
             { label: "Phrasal verb", text: "hang on = espera aí.", example: "Hang on, I'll be right back.", exampleTranslation: "Espera aí, eu já volto." },
             { label: "Phrasal verb", text: "hang out = sair, passar tempo junto.", example: "Let's hang out this weekend.", exampleTranslation: "Vamos sair nesse fim de semana." },
             { label: "Expressão", text: "hang around = ficar por aí.", example: "We hung around the mall for hours.", exampleTranslation: "A gente ficou de bobeira no shopping por horas." },
+            { label: "Expressão", text: "hang in there = aguenta firme.", example: "I know it's hard, but hang in there.", exampleTranslation: "Eu sei que tá difícil, mas aguenta firme." },
           ],
         },
         {
@@ -2481,6 +2514,16 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "rush",
+          translation: "correr, apressar-se / pressa",
+          example: "Take it easy, you don't have to rush.",
+          exampleTranslation: "Vai com calma, não precisa correr.",
+          conjugation: { base: "rush", past: "rushed", participle: "rushed", irregular: false },
+          more: [
+            { label: "Substantivo", text: "rush = pressa, correria.", example: "Sorry, I'm in a rush.", exampleTranslation: "Desculpa, tô com pressa." },
+          ],
+        },
+        {
           term: "save",
           translation: "salvar, guardar; economizar",
           example: "The app saves its current state.",
@@ -2910,6 +2953,16 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "sweat",
+          translation: "suar / suor",
+          example: "I sweat a lot when I run.",
+          exampleTranslation: "Eu suo muito quando corro.",
+          conjugation: { base: "sweat", past: "sweated/sweat", participle: "sweated/sweat", irregular: false },
+          more: [
+            { label: "Expressão", text: "no sweat = sem problema, de boa.", example: "“Can you do it today?” “No sweat.”", exampleTranslation: "“Dá pra fazer hoje?” “Sem problema.”" },
+          ],
+        },
+        {
           term: "take",
           translation: "pegar, levar; tomar; demorar",
           example: "Take an umbrella, it looks like it's gonna rain.",
@@ -3292,6 +3345,17 @@ export const inglesVerbos: TopicData = {
             { label: "Exemplo", example: "If only I had studied, I would have passed the exam.", exampleTranslation: "Se ao menos eu tivesse estudado, teria passado na prova." },
             { label: "Expressão", text: "would like = gostaria; would rather = preferiria.", example: "I would like a coffee, but I would rather have tea.", exampleTranslation: "Eu gostaria de um café, mas preferiria um chá." },
             { label: "Forma", text: "Contração: I'd, you'd; negativa: wouldn't." },
+          ],
+        },
+        {
+          term: "wrap",
+          translation: "embrulhar, envolver",
+          example: "I need to wrap this gift.",
+          exampleTranslation: "Preciso embrulhar esse presente.",
+          conjugation: { base: "wrap", past: "wrapped", participle: "wrapped", irregular: false },
+          more: [
+            { label: "Phrasal verb", text: "wrap up = encerrar, finalizar.", example: "We wrapped up the meeting at noon.", exampleTranslation: "A gente encerrou a reunião ao meio-dia." },
+            { label: "Expressão", text: "wrap it up = encerra aí.", example: "Let's wrap it up, we're out of time.", exampleTranslation: "Vamos encerrar, acabou o tempo." },
           ],
         },
         {

@@ -29,7 +29,7 @@ export const inglesConversasInformais: TopicData = {
         {
           phrase: "hey, what's up",
           translation: "eai, que que tá pegando",
-          explanation: "Usada em contextos informais. A resposta costuma ser not much ou nothing much, que significa nada demais, tranquilo ou de boa.",
+          explanation: "Usada em contextos informais. A resposta costuma ser not much ou nothing much, que significa nada demais, tranquilo ou de boa. Dá pra devolver a pergunta: Nothing much, you? = Nada demais, e você?",
           example: "Hey, what's up? Long time no see!",
           exampleTranslation: "E aí, que que tá pegando? Quanto tempo!",
         },

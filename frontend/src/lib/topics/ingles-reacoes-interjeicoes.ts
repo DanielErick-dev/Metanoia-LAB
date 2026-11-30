@@ -23,6 +23,7 @@ export const inglesReacoesInterjeicoes: TopicData = {
         {
           phrase: "no way",
           translation: "não acredito, sério?",
+          explanation: "Também vale como de jeito nenhum. Ex.: No way I'm doing that again = De jeito nenhum que eu faço isso de novo.",
           example: "No way! You got the job?",
           exampleTranslation: "Não acredito! Você conseguiu o emprego?",
         },

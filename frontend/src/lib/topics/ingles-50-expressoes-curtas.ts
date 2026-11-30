@@ -68,7 +68,7 @@ export const ingles50ExpressoesCurtas: TopicData = {
         {
           phrase: "chill out",
           translation: "relaxa",
-          explanation: "Informal.",
+          explanation: "Informal. Pode soar mandão se a pessoa estiver brava de verdade.",
           example: "Chill out, it's just a game.",
           exampleTranslation: "Relaxa, é só um jogo.",
         },
@@ -144,6 +144,7 @@ export const ingles50ExpressoesCurtas: TopicData = {
         {
           phrase: "hang out",
           translation: "dar um rolê",
+          explanation: "Não é só ir a algum lugar, é passar tempo junto com alguém, até em casa. Ex.: Do you want to hang out this weekend? = Quer passar um tempo junto no fim de semana?",
           example: "Let's hang out this weekend.",
           exampleTranslation: "Vamos dar um rolê esse fim de semana.",
         },

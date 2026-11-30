@@ -610,6 +610,7 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Ah, qual é, não é tão ruim assim.",
           more: [
             { label: "Forma", text: "Comparativo e superlativo: worse (pior), worst (o pior).", example: "The server may crash, or worse, lose data.", exampleTranslation: "O servidor pode cair, ou pior, perder dados." },
+            { label: "Expressão", text: "my bad = foi mal, culpa minha.", example: "Oh, my bad, I sent the wrong file.", exampleTranslation: "Ops, culpa minha, mandei o arquivo errado." },
           ],
         },
         {
@@ -987,6 +988,12 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "bummer",
+          translation: "que pena, que chato",
+          example: "Your flight got canceled? What a bummer.",
+          exampleTranslation: "Seu voo foi cancelado? Que chato.",
+        },
+        {
           term: "bump",
           translation: "solavanco, lombada; aumento pequeno",
           example: "We hit a bump in the road.",
@@ -1066,6 +1073,15 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Exemplo", example: "Why are you being so cagey?", exampleTranslation: "Por que você tá tão cheio de segredo?" },
             { label: "Uso", text: "É quando a pessoa enrola, desconversa ou não quer dar detalhes, geralmente porque tá escondendo algo ou não confia em quem pergunta. Costuma vir com about." },
+          ],
+        },
+        {
+          term: "cake",
+          translation: "bolo",
+          example: "She made a cake for us.",
+          exampleTranslation: "Ela fez um bolo pra gente.",
+          more: [
+            { label: "Expressão", text: "piece of cake = moleza.", example: "The test was a piece of cake.", exampleTranslation: "A prova foi moleza." },
           ],
         },
         {
@@ -1392,6 +1408,15 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "cool",
+          translation: "legal, da hora / fresco, friozinho",
+          example: "“Let's meet at 6.” “Cool.”",
+          exampleTranslation: "“Vamos nos ver às 6.” “Beleza.”",
+          more: [
+            { label: "Outro sentido", text: "fresco, friozinho (temperatura).", example: "It's a little cool tonight.", exampleTranslation: "Tá um pouco friozinho hoje à noite." },
+          ],
+        },
+        {
           term: "corkscrew",
           translation: "saca-rolhas",
           example: "I need a corkscrew to open the wine.",
@@ -1563,6 +1588,7 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Expressão", text: "a big deal = algo importante.", example: "Don't worry about being late, it's not a big deal.", exampleTranslation: "Não se preocupa com o atraso, não é nada demais." },
             { label: "Verbo", text: "deal with = lidar com.", example: "I'll deal with it.", exampleTranslation: "Eu resolvo isso." },
+            { label: "Expressão", text: "no big deal = nada demais, sem problema.", example: "“Sorry I'm late!” “No big deal.”", exampleTranslation: "“Desculpa o atraso!” “Sem problema.”" },
           ],
         },
         {
@@ -1743,6 +1769,8 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Uso", text: "Aparece em muitos phrasal verbs: calm down, slow down, break down, shut down, boil down to." },
             { label: "Expressão", text: "down = fora do ar (sistema).", example: "The server is down.", exampleTranslation: "O servidor está fora do ar." },
+            { label: "Expressão", text: "I'm down = tô dentro, topo.", example: "Pizza tonight? I'm down.", exampleTranslation: "Pizza hoje? Tô dentro." },
+            { label: "Expressão", text: "feel down = ficar pra baixo, triste.", example: "I'm feeling down today.", exampleTranslation: "Tô meio pra baixo hoje." },
           ],
         },
         {
@@ -1770,6 +1798,12 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Uso", text: "drunken vem antes do substantivo (a drunken man). Depois do verbo, usa drunk (He is drunk)." },
           ],
+        },
+        {
+          term: "dude",
+          translation: "cara, mano",
+          example: "Dude, you won't believe this!",
+          exampleTranslation: "Cara, você não vai acreditar!",
         },
         {
           term: "due",
@@ -1821,6 +1855,7 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Expressão", text: "as easy as it sounds = tão fácil quanto parece.", example: "Learning to cook isn't as easy as it sounds.", exampleTranslation: "Aprender a cozinhar não é tão fácil quanto parece." },
             { label: "Oposto", text: "hard = difícil." },
+            { label: "Expressão", text: "take it easy = vai com calma; se cuida (também como despedida).", example: "Take it easy, you don't have to rush.", exampleTranslation: "Vai com calma, não precisa correr." },
           ],
         },
         {
@@ -2189,6 +2224,12 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "file",
+          translation: "arquivo",
+          example: "Oh, my bad, I sent the wrong file.",
+          exampleTranslation: "Ops, culpa minha, mandei o arquivo errado.",
+        },
+        {
           term: "firewall",
           translation: "barreira de rede",
           example: "The firewall blocks inbound traffic.",
@@ -2207,6 +2248,12 @@ export const inglesVocabularioGeral: TopicData = {
             { label: "Uso", text: "Funciona como advérbio (I saw it firsthand) e como adjetivo antes do substantivo (firsthand experience). Também aparece escrito first-hand." },
             { label: "Oposto", text: "secondhand = de segunda mão: algo que você soube por outra pessoa, ou um objeto usado." },
           ],
+        },
+        {
+          term: "flight",
+          translation: "voo",
+          example: "Your flight got canceled? What a bummer.",
+          exampleTranslation: "Seu voo foi cancelado? Que chato.",
         },
         {
           term: "flour",
@@ -2495,6 +2542,7 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Forma", text: "Comparativo e superlativo: better (melhor), best (o melhor).", example: "Cheer up! Things will get better.", exampleTranslation: "Anime-se! As coisas vão melhorar." },
             { label: "Expressão", text: "good-time Charlie = quem só quer saber de festa e diversão.", example: "My cousin is a good-time Charlie who never studies.", exampleTranslation: "Meu primo é do tipo que só quer saber de festa e nunca estuda." },
+            { label: "Expressão", text: "I'm good = tô bem; não, obrigado (recusando).", example: "“Want some coffee?” “I'm good, thanks.”", exampleTranslation: "“Quer café?” “Não, obrigado.”" },
           ],
         },
         {
@@ -2514,6 +2562,16 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Você está linda(o).",
           more: [
             { label: "Uso", text: "serve pra pessoas, lugares e comida." },
+          ],
+        },
+        {
+          term: "gotta",
+          translation: "tenho que, preciso (got to)",
+          example: "I gotta go, catch you later!",
+          exampleTranslation: "Tenho que ir, até mais!",
+          more: [
+            { label: "Uso", text: "Forma falada de got to / have got to. Informal." },
+            { label: "Parecido", text: "gonna (going to), wanna (want to)." },
           ],
         },
         {
@@ -2664,6 +2722,8 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Verbo", text: "head = ir em direção a.", example: "I'm heading out now, see you later!", exampleTranslation: "Tô saindo agora, até mais!" },
             { label: "Expressão", text: "head of = chefe de.", example: "She's the head of the sales team.", exampleTranslation: "Ela é a chefe do time de vendas." },
+            { label: "Expressão", text: "heads up = atenção, fica esperto.", example: "Heads up, the meeting starts at 3.", exampleTranslation: "Atenção, a reunião começa às 3." },
+            { label: "Substantivo", text: "a heads-up = um aviso.", example: "Thanks for the heads-up.", exampleTranslation: "Valeu pelo aviso." },
           ],
         },
         {
@@ -4089,6 +4149,12 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "outfit",
+          translation: "roupa, look",
+          example: "Your outfit is on point.",
+          exampleTranslation: "Seu look tá impecável.",
+        },
+        {
           term: "outside",
           translation: "fora de",
           example: "Developers outside the company use our API.",
@@ -4292,12 +4358,27 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "phone",
+          translation: "celular, telefone",
+          example: "I broke my phone.",
+          exampleTranslation: "Quebrei meu celular.",
+        },
+        {
           term: "photo",
           translation: "foto",
           example: "Hold still, I'm taking the photo.",
           exampleTranslation: "Fica parado, tô tirando a foto.",
           more: [
             { label: "Expressão", text: "take a photo = tirar uma foto.", example: "Can you take a photo of us?", exampleTranslation: "Você pode tirar uma foto da gente?" },
+          ],
+        },
+        {
+          term: "piece",
+          translation: "pedaço",
+          example: "Can I have a piece of pizza?",
+          exampleTranslation: "Posso pegar um pedaço de pizza?",
+          more: [
+            { label: "Expressão", text: "piece of cake = moleza.", example: "The test was a piece of cake.", exampleTranslation: "A prova foi moleza." },
           ],
         },
         {
@@ -4309,6 +4390,21 @@ export const inglesVocabularioGeral: TopicData = {
             { label: "Exemplo", example: "a pitcher of juice", exampleTranslation: "uma jarra de suco" },
             { label: "Outro sentido", text: "arremessador (no beisebol).", example: "The pitcher threw the ball very fast.", exampleTranslation: "O arremessador jogou a bola muito rápido." },
             { label: "Parecido", british: true, text: "jug." },
+          ],
+        },
+        {
+          term: "pizza",
+          translation: "pizza",
+          example: "Pizza tonight? I'm down.",
+          exampleTranslation: "Pizza hoje? Tô dentro.",
+        },
+        {
+          term: "place",
+          translation: "lugar; casa de alguém",
+          example: "I like the vibe of this place.",
+          exampleTranslation: "Gosto do clima desse lugar.",
+          more: [
+            { label: "Outro sentido", text: "someone's place = a casa de alguém.", example: "Can I crash at your place tonight?", exampleTranslation: "Posso dormir na sua casa hoje?" },
           ],
         },
         {
@@ -4369,6 +4465,7 @@ export const inglesVocabularioGeral: TopicData = {
             { label: "Expressão", text: "at some point = em algum momento.", example: "At some point, you’ll need to revoke access.", exampleTranslation: "Em algum momento, você vai precisar revogar o acesso." },
             { label: "Expressão", text: "at this point = a essa altura.", example: "At this point, we can't cancel the trip.", exampleTranslation: "A essa altura, a gente não pode cancelar a viagem." },
             { label: "Expressão", text: "at one point = em certo momento do passado.", example: "At one point, I almost gave up.", exampleTranslation: "Em certo momento, eu quase desisti." },
+            { label: "Expressão", text: "on point = no ponto, impecável.", example: "Her presentation was on point.", exampleTranslation: "A apresentação dela foi impecável." },
           ],
         },
         {
@@ -4427,6 +4524,12 @@ export const inglesVocabularioGeral: TopicData = {
           translation: "poderoso, forte",
           example: "The preaching was powerful.",
           exampleTranslation: "A pregação foi poderosa.",
+        },
+        {
+          term: "presentation",
+          translation: "apresentação",
+          example: "Her presentation was on point.",
+          exampleTranslation: "A apresentação dela foi impecável.",
         },
         {
           term: "prevalence",
@@ -4753,6 +4856,8 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Que pena mesmo.",
           more: [
             { label: "Advérbio", text: "really = realmente, muito; sério?", example: "I really need a coffee right now.", exampleTranslation: "Eu tô precisando muito de um café agora." },
+            { label: "Expressão", text: "for real? = sério mesmo?", example: "You're moving to Canada? For real?", exampleTranslation: "Você vai se mudar pro Canadá? Sério?" },
+            { label: "Expressão", text: "for real = sério, de verdade (afirmando).", example: "For real, I'm tired.", exampleTranslation: "Sério, tô cansado." },
           ],
         },
         {
@@ -5055,6 +5160,7 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Tô indo, só me dá um segundo!",
           more: [
             { label: "Outro sentido", text: "segundo (ordem): the second time = a segunda vez.", example: "This is my second time here.", exampleTranslation: "Essa é a segunda vez que eu venho aqui." },
+            { label: "Expressão", text: "in a sec = já já (sec é a forma curta de second).", example: "I'll be there in a sec.", exampleTranslation: "Chego já, já." },
           ],
         },
         {
@@ -5619,6 +5725,7 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Ele ficava repetindo a mesma história sem parar.",
           more: [
             { label: "Outro sentido", text: "andar (de prédio), mais no americano.", example: "We live in a three-story house.", exampleTranslation: "A gente mora numa casa de três andares." },
+            { label: "Expressão", text: "long story short = resumindo.", example: "Long story short, we missed the bus.", exampleTranslation: "Resumindo, a gente perdeu o ônibus." },
           ],
         },
         {
@@ -5840,6 +5947,16 @@ export const inglesVocabularioGeral: TopicData = {
           translation: "terraço",
           example: "We had dinner on the terrace.",
           exampleTranslation: "Jantamos no terraço.",
+        },
+        {
+          term: "test",
+          translation: "prova, teste / testar",
+          example: "The test was a piece of cake.",
+          exampleTranslation: "A prova foi moleza.",
+          conjugation: { base: "test", past: "tested", participle: "tested", irregular: false },
+          more: [
+            { label: "Verbo", text: "test = testar.", example: "We need to test the app before the release.", exampleTranslation: "A gente precisa testar o app antes do lançamento." },
+          ],
         },
         {
           term: "thankfully",
@@ -6472,6 +6589,16 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "vibe",
+          translation: "clima, energia",
+          example: "I like the vibe of this place.",
+          exampleTranslation: "Gosto do clima desse lugar.",
+          more: [
+            { label: "Expressão", text: "good vibes = boas energias.", example: "This place has good vibes.", exampleTranslation: "Esse lugar tem uma energia boa." },
+            { label: "Expressão", text: "vibe check = sentir o clima ou o astral de alguém.", example: "Quick vibe check: is everyone okay today?", exampleTranslation: "Checando o clima rapidinho: tá todo mundo bem hoje?" },
+          ],
+        },
+        {
           term: "villain",
           translation: "vilão",
           example: "The villain sent his henchmen.",
@@ -6830,6 +6957,15 @@ export const inglesVocabularioGeral: TopicData = {
           translation: "ira, fúria",
           example: "He feared the king's wrath.",
           exampleTranslation: "Ele temia a ira do rei.",
+        },
+        {
+          term: "wrong",
+          translation: "errado",
+          example: "Oh, my bad, I sent the wrong file.",
+          exampleTranslation: "Ops, culpa minha, mandei o arquivo errado.",
+          more: [
+            { label: "Expressão", text: "what's wrong? = o que houve?", example: "You look tired. What's wrong?", exampleTranslation: "Você parece cansado. O que houve?" },
+          ],
         },
         {
           term: "ya",
