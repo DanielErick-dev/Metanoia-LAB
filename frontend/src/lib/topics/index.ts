@@ -36,6 +36,7 @@ import { pytestDjangoConftest } from "./pytest-django-conftest";
 import { inglesOughGang } from "./ingles-ough-gang";
 import { inglesIgreja } from "./ingles-igreja";
 import { inglesCozinha } from "./ingles-cozinha";
+import { inglesXadrez } from "./ingles-xadrez";
 import { someAnyNo } from "./some-any-no";
 import { inglesPresentPerfectContinuous } from "./ingles-present-perfect-continuous";
 import { designingWebApisCap1 } from "./designing-web-apis-o-que-e-uma-api";
@@ -84,6 +85,7 @@ export const topics: TopicData[] = [
   inglesOughGang,
   inglesIgreja,
   inglesCozinha,
+  inglesXadrez,
   pytestDjangoConfiguracao,
   pytestDjangoMarcacaoDb,
   pytestDjangoParametroDb,

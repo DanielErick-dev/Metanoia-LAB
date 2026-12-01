@@ -1,0 +1,485 @@
+.knightMove,
+.bishopCapture,
+.capturedPawn,
+.castleKing,
+.castleRook,
+.promotePawn,
+.ghostQueen,
+.passantPawn,
+.passantVictim,
+.whiteQueen,
+.blackQueen,
+.blackKing,
+.halo,
+.mark,
+.hand,
+.flag,
+.trophy,
+.sparkle,
+.page,
+.bubble,
+.puzzleStar {
+  transform-box: fill-box;
+}
+
+.capturedPawn,
+.passantVictim,
+.halo,
+.mark,
+.sparkle,
+.puzzleStar {
+  transform-origin: 50% 50%;
+}
+
+.highlight,
+.arrow,
+.mark,
+.result,
+.ghostQueen,
+.halo,
+.sparkle {
+  opacity: 0;
+}
+
+.highlight {
+  fill: #fbbf24;
+}
+
+.square {
+  fill: #fde68a;
+  fill-opacity: 0.14;
+  stroke: #fde68a;
+  stroke-opacity: 0.55;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.halo {
+  fill: #ef4444;
+  filter: blur(4px);
+}
+
+.blackKing {
+  transform-origin: 50% 100%;
+}
+
+.hand {
+  transform-origin: 50% 100%;
+}
+
+.flag {
+  transform-origin: 0 100%;
+}
+
+.trophy {
+  transform-origin: 50% 100%;
+}
+
+.page {
+  transform-origin: 100% 50%;
+}
+
+.scene[data-action="move"] .knightMove {
+  animation: hop 3s ease-in-out infinite;
+}
+
+.scene[data-action="capture"] .bishopCapture,
+.scene[data-action="take"] .bishopCapture,
+.scene[data-action="sacrifice"] .bishopCapture {
+  animation: slide 3s ease-in-out infinite;
+}
+
+.scene[data-action="capture"] .capturedPawn,
+.scene[data-action="take"] .capturedPawn,
+.scene[data-action="sacrifice"] .capturedPawn {
+  animation: captured 3s ease-in-out infinite;
+}
+
+.scene[data-action="castle"] .castleKing,
+.scene[data-action="castling"] .castleKing,
+.scene[data-action="castle"] .castleRook,
+.scene[data-action="castling"] .castleRook {
+  animation: slide 3s ease-in-out infinite;
+}
+
+.scene[data-action="castle"] .castleRook,
+.scene[data-action="castling"] .castleRook {
+  animation-name: hop;
+}
+
+.scene[data-action="promote"] .promotePawn,
+.scene[data-action="promotion"] .promotePawn {
+  animation: promotePawn 3.4s ease-in-out infinite;
+}
+
+.scene[data-action="promote"] .ghostQueen,
+.scene[data-action="promotion"] .ghostQueen {
+  opacity: 1;
+  animation: ghostQueen 3.4s ease-in-out infinite;
+}
+
+.scene[data-action="en passant"] .passantPawn {
+  animation: slide 3s ease-in-out infinite;
+}
+
+.scene[data-action="en passant"] .passantVictim {
+  animation: captured 3s ease-in-out infinite;
+}
+
+.scene[data-action="trade"] .whiteQueen,
+.scene[data-action="exchange"] .whiteQueen {
+  animation: tradeFirst 3.4s ease-in-out infinite;
+}
+
+.scene[data-action="trade"] .blackQueen,
+.scene[data-action="exchange"] .blackQueen {
+  animation: tradeSecond 3.4s ease-in-out infinite;
+}
+
+.scene[data-action="attack"] .arrowAttack,
+.scene[data-action="fork"] .arrowFork,
+.scene[data-action="pin"] .arrowPin,
+.scene[data-action="defend"] .arrowDefend,
+.scene[data-action="protect"] .arrowDefend {
+  opacity: 0.85;
+  stroke-dasharray: 600;
+  animation: draw 2.4s ease-out infinite;
+}
+
+.scene[data-action="pin"] .arrowPin {
+  stroke-dasharray: 14 10;
+  animation: march 0.8s linear infinite;
+}
+
+.scene[data-action="check"] .halo,
+.scene[data-action="checkmate"] .halo {
+  opacity: 0.75;
+  animation: pulse 1.1s ease-in-out infinite alternate;
+}
+
+.scene[data-action="stalemate"] .halo {
+  fill: #fbbf24;
+  opacity: 0.6;
+  animation: pulse 1.6s ease-in-out infinite alternate;
+}
+
+.scene[data-action="checkmate"] .blackKing,
+.scene[data-action="resign"] .blackKing {
+  animation: tip 3.2s ease-in-out infinite;
+}
+
+.scene[data-action="check"] .markCheck,
+.scene[data-action="checkmate"] .markMate,
+.scene[data-action="blunder"] .markBlunder,
+.scene[data-action="mistake"] .markMistake,
+.scene[data-action="sacrifice"] .markSacrifice {
+  opacity: 1;
+  animation: pop 1.6s ease-out infinite alternate;
+}
+
+.scene[data-action="file"] .fileHighlight,
+.scene[data-action="rank"] .rankHighlight,
+.scene[data-action="diagonal"] .diagonalHighlight {
+  opacity: 0.5;
+  animation: glow 1.2s ease-in-out infinite alternate;
+}
+
+.scene[data-action="clock"] .hand {
+  animation: spin 8s linear infinite;
+}
+
+.scene[data-action="rapid"] .hand {
+  animation: spin 3.5s linear infinite;
+}
+
+.scene[data-action="blitz"] .hand {
+  animation: spin 1.4s linear infinite;
+}
+
+.scene[data-action="bullet"] .hand {
+  animation: spin 0.45s linear infinite;
+}
+
+.scene[data-action="bullet"] .flag {
+  animation: flagFall 1.8s ease-in infinite;
+}
+
+.scene[data-action="win"] .resultWin,
+.scene[data-action="checkmate"] .resultWin,
+.scene[data-action="resign"] .resultWin,
+.scene[data-action="lose"] .resultLose,
+.scene[data-action="draw"] .resultDraw,
+.scene[data-action="stalemate"] .resultDraw {
+  opacity: 1;
+}
+
+.scene[data-action="win"] .resultIdle,
+.scene[data-action="checkmate"] .resultIdle,
+.scene[data-action="resign"] .resultIdle,
+.scene[data-action="lose"] .resultIdle,
+.scene[data-action="draw"] .resultIdle,
+.scene[data-action="stalemate"] .resultIdle {
+  opacity: 0;
+}
+
+.scene[data-action="win"] .trophy {
+  animation: bounce 1s ease-in-out infinite alternate;
+}
+
+.scene[data-action="win"] .sparkle {
+  opacity: 1;
+  animation: twinkle 0.9s ease-in-out infinite alternate;
+}
+
+.bubble {
+  transform-origin: 50% 100%;
+  animation: bubble 0.45s ease-out;
+}
+
+.scene[data-action="puzzle"] .puzzleStar,
+.scene[data-action="tactic"] .puzzleStar {
+  animation: twinkle 0.8s ease-in-out infinite alternate;
+}
+
+.scene[data-action="opening"] .page {
+  animation: flip 2.4s ease-in-out infinite;
+}
+
+@keyframes slide {
+  0%,
+  15% {
+    transform: translate(0, 0);
+  }
+  55%,
+  85% {
+    transform: translate(var(--dx), var(--dy));
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes hop {
+  0%,
+  15% {
+    transform: translate(0, 0);
+  }
+  35% {
+    transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5 - 45px));
+  }
+  55%,
+  85% {
+    transform: translate(var(--dx), var(--dy));
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes captured {
+  0%,
+  48% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  58%,
+  88% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes promotePawn {
+  0%,
+  10% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy));
+  }
+  50%,
+  90% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes ghostQueen {
+  0%,
+  40% {
+    opacity: 0;
+    filter: drop-shadow(0 0 0 #fde68a);
+  }
+  55%,
+  88% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px #fde68a);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tradeFirst {
+  0%,
+  25% {
+    opacity: 1;
+  }
+  35%,
+  85% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes tradeSecond {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  85% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 600;
+  }
+  60%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.85);
+  }
+  to {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes tip {
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+  45%,
+  85% {
+    transform: rotate(78deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(4px) scale(0.9);
+  }
+  to {
+    transform: translateY(-4px) scale(1.1);
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flagFall {
+  0%,
+  60% {
+    transform: rotate(0deg);
+  }
+  80%,
+  100% {
+    transform: rotate(-80deg);
+  }
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes bubble {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flip {
+  0%,
+  20% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0);
+  }
+  80%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene[data-action] * {
+    animation: none !important;
+  }
+}

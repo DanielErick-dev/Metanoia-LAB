@@ -178,7 +178,11 @@ function isCoveredByHost(entry: DictionaryEntry, byTerm: Map<string, DictionaryE
     (host) =>
       !isCompound(host) &&
       host.senses.some((s) =>
-        s.items.some((i) => Boolean(i.text) && termKey(i.text!).startsWith(`${key} `))
+        s.items.some(
+          (i) =>
+            Boolean(i.text) &&
+            (termKey(i.text!).startsWith(`${key} `) || termKey(i.text!.split(" = ")[0]) === key)
+        )
       )
   );
 }

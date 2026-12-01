@@ -8,7 +8,7 @@ import { SceneExperience } from "./SceneExperience";
 
 const SANS = { fontFamily: "var(--font-dm-sans), sans-serif" };
 const SERIF = { fontFamily: "var(--font-lora), Georgia, serif" };
-const BACKGROUNDS = { kitchen: "#14100c", church: "#100e18" };
+const BACKGROUNDS = { kitchen: "#14100c", church: "#100e18", chess: "#0d1210" };
 
 export function ScenePage({
   topic,

@@ -443,6 +443,18 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "capture",
+          translation: "capturar",
+          example: "My bishop captured your knight.",
+          exampleTranslation: "Meu bispo capturou o seu cavalo.",
+          conjugation: { base: "capture", past: "captured", participle: "captured", irregular: false },
+          more: [
+            { label: "Uso", text: "Na conversa, é comum usar take no lugar de capture." },
+            { label: "Substantivo", text: "capture = captura.", example: "That capture changed the game.", exampleTranslation: "Aquela captura mudou a partida." },
+            { label: "Outro sentido", text: "prender, pegar alguém.", example: "The police captured the thief.", exampleTranslation: "A polícia prendeu o ladrão." },
+          ],
+        },
+        {
           term: "carry",
           translation: "carregar, levar",
           example: "Can you help me carry these bags?",
@@ -534,6 +546,7 @@ export const inglesVerbos: TopicData = {
             { label: "Phrasal verb", text: "check out = dar uma olhada, conferir.", example: "Check out this new restaurant.", exampleTranslation: "Dá uma olhada nesse restaurante novo." },
             { label: "Phrasal verb", text: "check in = fazer check-in (hotel, aeroporto).", example: "We can check in at the hotel after two.", exampleTranslation: "A gente pode fazer check-in no hotel depois das duas." },
             { label: "Substantivo", text: "check = verificação; cheque; conta do restaurante (EUA).", example: "Can we have the check, please?", exampleTranslation: "A conta, por favor?" },
+            { label: "No xadrez", text: "check = xeque.", example: "Check! Your king is in danger.", exampleTranslation: "Xeque! Seu rei está em perigo." },
           ],
         },
         {
@@ -665,6 +678,17 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "control",
+          translation: "controlar / controle",
+          example: "The bishop controls the long diagonal.",
+          exampleTranslation: "O bispo controla a diagonal longa.",
+          conjugation: { base: "control", past: "controlled", participle: "controlled", irregular: false },
+          more: [
+            { label: "Substantivo", text: "control = controle.", example: "He lost control of the car.", exampleTranslation: "Ele perdeu o controle do carro." },
+            { label: "Expressão", text: "in control = no controle.", example: "Don't worry, I'm in control.", exampleTranslation: "Fica tranquilo, eu tô no controle." },
+          ],
+        },
+        {
           term: "convert",
           translation: "converter",
           example: "Convert the string to a number.",
@@ -784,6 +808,17 @@ export const inglesVerbos: TopicData = {
           conjugation: { base: "decide", past: "decided", participle: "decided", irregular: false },
           more: [
             { label: "Substantivo", text: "decision = decisão.", example: "It was a hard decision.", exampleTranslation: "Foi uma decisão difícil." },
+          ],
+        },
+        {
+          term: "defend",
+          translation: "defender, proteger",
+          example: "Your pawn is defended by the bishop.",
+          exampleTranslation: "Seu peão está protegido pelo bispo.",
+          conjugation: { base: "defend", past: "defended", participle: "defended", irregular: false },
+          more: [
+            { label: "Uso", text: "No xadrez, defend e protect são usados do mesmo jeito." },
+            { label: "Substantivo", text: "defense = defesa.", example: "Her defense was very solid.", exampleTranslation: "A defesa dela foi muito sólida." },
           ],
         },
         {
@@ -946,6 +981,19 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "draw",
+          translation: "desenhar; sacar / empate",
+          example: "She loves to draw animals.",
+          exampleTranslation: "Ela adora desenhar animais.",
+          conjugation: { base: "draw", past: "drew", participle: "drawn", irregular: true },
+          more: [
+            { label: "Substantivo", text: "draw = empate.", example: "The game ended in a draw.", exampleTranslation: "A partida terminou em empate." },
+            { label: "Expressão", text: "offer a draw = oferecer empate.", example: "He offered a draw after two hours.", exampleTranslation: "Ele ofereceu empate depois de duas horas." },
+            { label: "Expressão", text: "I'll offer a draw. = Vou oferecer empate.", example: "I'll offer a draw. The position is equal.", exampleTranslation: "Vou oferecer empate. A posição está igual." },
+            { label: "Outro sentido", text: "sacar (arma, dinheiro).", example: "He drew his sword.", exampleTranslation: "Ele sacou a espada." },
+          ],
+        },
+        {
           term: "drink",
           translation: "beber / bebida",
           example: "I'm drinking water from this glass.",
@@ -1076,6 +1124,8 @@ export const inglesVerbos: TopicData = {
             { label: "Uso", text: "exchange X for Y = trocar X por Y." },
             { label: "Expressão", text: "exchange rate = taxa de câmbio.", example: "The exchange rate is terrible today.", exampleTranslation: "A taxa de câmbio tá péssima hoje." },
             { label: "Expressão", text: "exchange student = estudante de intercâmbio.", example: "She was an exchange student in Canada.", exampleTranslation: "Ela foi estudante de intercâmbio no Canadá." },
+            { label: "No xadrez", text: "exchange = troca de peças.", example: "After the exchange, the position was equal.", exampleTranslation: "Depois da troca, a posição ficou igual." },
+            { label: "Expressão", text: "exchange sacrifice = sacrifício de qualidade (dar uma torre por um bispo ou um cavalo).", example: "He made an exchange sacrifice to attack the king.", exampleTranslation: "Ele fez um sacrifício de qualidade pra atacar o rei." },
           ],
         },
         {
@@ -1693,6 +1743,17 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "jump",
+          translation: "pular, saltar",
+          example: "The knight can jump over other pieces.",
+          exampleTranslation: "O cavalo pode pular sobre as outras peças.",
+          conjugation: { base: "jump", past: "jumped", participle: "jumped", irregular: false },
+          more: [
+            { label: "Substantivo", text: "jump = pulo, salto.", example: "That was a big jump.", exampleTranslation: "Foi um pulo grande." },
+            { label: "Expressão", text: "jump to conclusions = tirar conclusões precipitadas.", example: "Don't jump to conclusions.", exampleTranslation: "Não tire conclusões precipitadas." },
+          ],
+        },
+        {
           term: "keep",
           translation: "manter, guardar; continuar",
           example: "Passwords should be kept secret.",
@@ -1871,6 +1932,8 @@ export const inglesVerbos: TopicData = {
           more: [
             { label: "Expressão", text: "get lost = se perder; some daqui!", example: "We got lost on the way to the hotel.", exampleTranslation: "A gente se perdeu no caminho pro hotel." },
             { label: "Substantivo", text: "loss = perda.", example: "The company reported a big loss this year.", exampleTranslation: "A empresa registrou uma grande perda este ano." },
+            { label: "No xadrez", text: "lose = perder a partida.", example: "I lost the game on time.", exampleTranslation: "Perdi a partida no tempo." },
+            { label: "Oposto", text: "win = ganhar." },
           ],
         },
         {
@@ -1946,6 +2009,18 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "misclick",
+          translation: "clicar errado",
+          example: "Oops, I misclicked.",
+          exampleTranslation: "Ops, cliquei errado.",
+          conjugation: { base: "misclick", past: "misclicked", participle: "misclicked", irregular: false },
+          more: [
+            { label: "Exemplo", example: "I misclicked and lost my queen.", exampleTranslation: "Cliquei errado e perdi a dama." },
+            { label: "Expressão", text: "Sorry, I misclicked. = Desculpa, cliquei errado.", example: "Sorry, I misclicked. That was my queen.", exampleTranslation: "Desculpa, cliquei errado. Era a minha dama." },
+            { label: "Substantivo", text: "misclick = clique errado.", example: "That was a misclick.", exampleTranslation: "Foi um clique errado." },
+          ],
+        },
+        {
           term: "mislead",
           translation: "enganar, induzir ao erro",
           example: "Don't mislead your users.",
@@ -2016,6 +2091,9 @@ export const inglesVerbos: TopicData = {
             { label: "Phrasal verb", text: "move on = seguir em frente.", example: "It's time to move on and forget about it.", exampleTranslation: "É hora de seguir em frente e esquecer isso." },
             { label: "Outro sentido", text: "mudar de casa.", example: "We moved to a new apartment.", exampleTranslation: "A gente se mudou pra um apartamento novo." },
             { label: "Substantivo", text: "move = jogada, movimento.", example: "Quitting that job was a smart move.", exampleTranslation: "Largar aquele emprego foi uma jogada esperta." },
+            { label: "No xadrez", text: "move = lance, jogada / mover uma peça.", example: "That was a strong move.", exampleTranslation: "Foi um lance forte." },
+            { label: "Expressão", text: "Nice move! = Belo lance!", example: "Nice move! I didn't see that.", exampleTranslation: "Belo lance! Eu não vi essa." },
+            { label: "Expressão", text: "your move = sua vez de jogar.", example: "OK, your move.", exampleTranslation: "Beleza, sua vez de jogar." },
           ],
         },
         {
@@ -2161,6 +2239,21 @@ export const inglesVerbos: TopicData = {
           conjugation: { base: "plan", past: "planned", participle: "planned", irregular: false },
         },
         {
+          term: "play",
+          translation: "jogar; tocar; brincar",
+          example: "Let's play chess.",
+          exampleTranslation: "Vamos jogar xadrez.",
+          conjugation: { base: "play", past: "played", participle: "played", irregular: false },
+          more: [
+            { label: "Expressão", text: "Do you want to play a game? = Quer jogar uma partida?", example: "Hey, do you want to play a game?", exampleTranslation: "Ei, quer jogar uma partida?" },
+            { label: "Expressão", text: "Well played! = Bem jogado!", example: "Well played! That was a great game.", exampleTranslation: "Bem jogado! Foi uma ótima partida." },
+            { label: "No xadrez", text: "play white / play black = jogar de brancas / jogar de pretas.", example: "I'm playing white.", exampleTranslation: "Eu estou jogando de brancas." },
+            { label: "Outro sentido", text: "tocar (instrumento, música).", example: "She plays the guitar.", exampleTranslation: "Ela toca violão." },
+            { label: "Outro sentido", text: "brincar.", example: "The kids are playing outside.", exampleTranslation: "As crianças estão brincando lá fora." },
+            { label: "Substantivo", text: "player = jogador.", example: "My brother is a great chess player.", exampleTranslation: "Meu irmão é um ótimo jogador de xadrez." },
+          ],
+        },
+        {
           term: "practice",
           translation: "praticar, treinar / prática",
           example: "He was practicing his keepie uppies in the backyard before the game.",
@@ -2209,6 +2302,18 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "promote",
+          translation: "promover",
+          example: "I promoted my pawn to a queen.",
+          exampleTranslation: "Promovi meu peão a dama.",
+          conjugation: { base: "promote", past: "promoted", participle: "promoted", irregular: false },
+          more: [
+            { label: "Uso", text: "Acontece quando o peão chega na última fileira." },
+            { label: "Outro sentido", text: "promover no trabalho.", example: "She was promoted to manager.", exampleTranslation: "Ela foi promovida a gerente." },
+            { label: "Substantivo", text: "promotion = promoção.", example: "The promotion gave white a second queen.", exampleTranslation: "A promoção deu uma segunda dama pras brancas." },
+          ],
+        },
+        {
           term: "protect",
           translation: "proteger",
           example: "Request signing protects webhooks.",
@@ -2217,6 +2322,7 @@ export const inglesVerbos: TopicData = {
           more: [
             { label: "Expressão", text: "protect against = proteger contra.", example: "Sunscreen protects against sunburn.", exampleTranslation: "O protetor solar protege contra queimaduras de sol." },
             { label: "Substantivo", text: "protection = proteção.", example: "HTTPS gives basic protection to your data.", exampleTranslation: "O HTTPS dá uma proteção básica aos seus dados." },
+            { label: "No xadrez", text: "protect = proteger uma peça, o mesmo que defend.", example: "Your pawn is protected by the bishop.", exampleTranslation: "Seu peão está protegido pelo bispo." },
           ],
         },
         {
@@ -2385,6 +2491,17 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "resign",
+          translation: "desistir, abandonar a partida",
+          example: "I resign.",
+          exampleTranslation: "Eu desisto.",
+          conjugation: { base: "resign", past: "resigned", participle: "resigned", irregular: false },
+          more: [
+            { label: "Uso", text: "Quem desiste perde. É comum no chat da partida.", example: "He resigned.", exampleTranslation: "Ele desistiu." },
+            { label: "Outro sentido", text: "pedir demissão.", example: "She resigned from her job.", exampleTranslation: "Ela pediu demissão do emprego." },
+          ],
+        },
+        {
           term: "restore",
           translation: "restaurar, restabelecer",
           example: "Order was restored.",
@@ -2521,6 +2638,17 @@ export const inglesVerbos: TopicData = {
           conjugation: { base: "rush", past: "rushed", participle: "rushed", irregular: false },
           more: [
             { label: "Substantivo", text: "rush = pressa, correria.", example: "Sorry, I'm in a rush.", exampleTranslation: "Desculpa, tô com pressa." },
+          ],
+        },
+        {
+          term: "sacrifice",
+          translation: "sacrificar / sacrifício",
+          example: "He sacrificed his queen to win the game.",
+          exampleTranslation: "Ele sacrificou a dama pra ganhar a partida.",
+          conjugation: { base: "sacrifice", past: "sacrificed", participle: "sacrificed", irregular: false },
+          more: [
+            { label: "Uso", text: "Dar uma peça de propósito, pra ganhar vantagem depois." },
+            { label: "Substantivo", text: "sacrifice = sacrifício.", example: "That bishop sacrifice was brilliant.", exampleTranslation: "Aquele sacrifício de bispo foi brilhante." },
           ],
         },
         {
@@ -2978,6 +3106,7 @@ export const inglesVerbos: TopicData = {
             { label: "Phrasal verb", text: "take off = deslanchar, fazer sucesso de repente.", example: "Her career took off after that film.", exampleTranslation: "A carreira dela deslanchou depois daquele filme." },
             { label: "Phrasal verb", text: "take over = assumir o controle de algo, geralmente substituindo alguém ou algo.", example: "He took over the company after his father retired.", exampleTranslation: "Ele assumiu o controle da empresa depois que o pai dele se aposentou." },
             { label: "Diferença", text: "take é levar pra longe de quem fala; bring é trazer pra perto." },
+            { label: "No xadrez", text: "take = capturar uma peça.", example: "Can I take your pawn?", exampleTranslation: "Posso capturar o seu peão?" },
           ],
         },
         {
@@ -3086,6 +3215,18 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "trade",
+          translation: "trocar / troca; comércio",
+          example: "Let's trade queens.",
+          exampleTranslation: "Vamos trocar as damas.",
+          conjugation: { base: "trade", past: "traded", participle: "traded", irregular: false },
+          more: [
+            { label: "Uso", text: "No xadrez, trade é o mais comum pra troca de peças. Exchange aparece em exchange sacrifice." },
+            { label: "Substantivo", text: "trade = troca; comércio.", example: "That trade was good for white.", exampleTranslation: "Aquela troca foi boa pras brancas." },
+            { label: "Outro sentido", text: "fazer comércio, negociar.", example: "The two countries trade a lot.", exampleTranslation: "Os dois países fazem muito comércio." },
+          ],
+        },
+        {
           term: "travel",
           translation: "viajar / viagem",
           example: "You traveled last week, is that right?",
@@ -3162,6 +3303,7 @@ export const inglesVerbos: TopicData = {
             { label: "Exemplo", example: "Turn off the TV before you sleep.", exampleTranslation: "Desliga a TV antes de dormir." },
             { label: "Expressão", text: "turn your back on = virar as costas pra.", example: "Don't turn your back on your friends.", exampleTranslation: "Não vire as costas pros seus amigos." },
             { label: "Substantivo", text: "turn = vez.", example: "It's your turn.", exampleTranslation: "É a sua vez." },
+            { label: "Expressão", text: "Your turn. = Sua vez.", example: "Your turn, I already moved.", exampleTranslation: "Sua vez, eu já joguei." },
           ],
         },
         {
@@ -3297,6 +3439,17 @@ export const inglesVerbos: TopicData = {
             { label: "Uso", text: "will + verbo forma o futuro. Contração: I'll, you'll; negativa: won't." },
             { label: "Expressão", text: "will you? = pode ser? (no fim de um pedido).", example: "Stop talking, will you?", exampleTranslation: "Para de falar, pode ser?" },
             { label: "Substantivo", text: "will = vontade; testamento.", example: "She has a strong will.", exampleTranslation: "Ela tem uma vontade forte." },
+          ],
+        },
+        {
+          term: "win",
+          translation: "ganhar, vencer",
+          example: "She won the game.",
+          exampleTranslation: "Ela ganhou a partida.",
+          conjugation: { base: "win", past: "won", participle: "won", irregular: true },
+          more: [
+            { label: "Substantivo", text: "win = vitória.", example: "That was a big win.", exampleTranslation: "Foi uma grande vitória." },
+            { label: "Oposto", text: "lose = perder." },
           ],
         },
         {

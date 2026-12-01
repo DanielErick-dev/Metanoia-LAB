@@ -551,6 +551,7 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Expressão", text: "under attack = sob ataque.", example: "The server is under attack.", exampleTranslation: "O servidor está sob ataque." },
             { label: "Verbo", text: "attack = atacar.", example: "Hackers attacked the server.", exampleTranslation: "Hackers atacaram o servidor." },
+            { label: "No xadrez", text: "attack = atacar uma peça do adversário.", example: "The queen attacks the rook.", exampleTranslation: "A dama ataca a torre." },
           ],
         },
         {
@@ -794,6 +795,15 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "bishop",
+          translation: "bispo",
+          example: "The bishop moves diagonally.",
+          exampleTranslation: "O bispo se move na diagonal.",
+          more: [
+            { label: "Outro sentido", text: "bispo (cargo religioso).", example: "The bishop visited our church.", exampleTranslation: "O bispo visitou a nossa igreja." },
+          ],
+        },
+        {
           term: "bit",
           translation: "pedacinho, um pouco",
           example: "I’m grabbing a coffee, see you guys in a bit.",
@@ -802,6 +812,15 @@ export const inglesVocabularioGeral: TopicData = {
             { label: "Expressão", text: "a bit = um pouco.", example: "I'm a bit tired.", exampleTranslation: "Tô um pouco cansado." },
             { label: "Expressão", text: "in a bit = daqui a pouco.", example: "I'll call you back in a bit.", exampleTranslation: "Te ligo de volta daqui a pouco." },
             { label: "Em tecnologia", text: "bit = a menor unidade de informação (0 ou 1).", example: "A byte is made of eight bits.", exampleTranslation: "Um byte é formado por oito bits." },
+          ],
+        },
+        {
+          term: "black",
+          translation: "preto / as pretas (xadrez)",
+          example: "She bought a black car.",
+          exampleTranslation: "Ela comprou um carro preto.",
+          more: [
+            { label: "No xadrez", text: "black = as pretas, quem joga com as peças pretas.", example: "Black is winning.", exampleTranslation: "As pretas estão ganhando." },
           ],
         },
         {
@@ -821,6 +840,16 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Bata a fruta no liquidificador.",
           more: [
             { label: "Observação", text: "Vitamix é uma marca de liquidificador de alta potência, e muita gente usa o nome como genérico.", example: "She makes smoothies in her Vitamix.", exampleTranslation: "Ela faz vitaminas no liquidificador dela." },
+          ],
+        },
+        {
+          term: "blitz",
+          translation: "blitz (partida rápida de 3 a 5 minutos)",
+          example: "I mostly play blitz.",
+          exampleTranslation: "Eu jogo mais blitz.",
+          more: [
+            { label: "Uso", text: "bullet = a mais rápida (cerca de 1 minuto), blitz = 3 a 5 minutos, rapid = 10 a 15 minutos." },
+            { label: "Outro sentido", text: "ofensiva rápida e intensa.", example: "The company started a marketing blitz.", exampleTranslation: "A empresa começou uma ofensiva de marketing." },
           ],
         },
         {
@@ -847,13 +876,26 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "blunder",
+          translation: "erro grosseiro / cometer um erro grosseiro",
+          example: "That was a blunder: he lost his queen.",
+          exampleTranslation: "Foi um erro grosseiro: ele perdeu a dama.",
+          conjugation: { base: "blunder", past: "blundered", participle: "blundered", irregular: false },
+          more: [
+            { label: "Diferença", text: "mistake é erro comum, blunder é erro terrível." },
+            { label: "Verbo", text: "blunder = cometer um erro grosseiro, entregar uma peça.", example: "I blundered my rook.", exampleTranslation: "Entreguei a minha torre." },
+          ],
+        },
+        {
           term: "board",
-          translation: "tábua; quadro",
+          translation: "tábua; quadro; tabuleiro",
           example: "Write your answer on the board.",
           exampleTranslation: "Escreva sua resposta no quadro.",
           more: [
             { label: "Expressão", text: "cutting board = tábua de cortar.", example: "Chop the onion on the cutting board.", exampleTranslation: "Pique a cebola na tábua de cortar." },
             { label: "Expressão", british: true, text: "chopping board = tábua de cortar.", example: "Chop the onion on the chopping board.", exampleTranslation: "Pique a cebola na tábua." },
+            { label: "No xadrez", text: "board = tabuleiro.", example: "Set up the board.", exampleTranslation: "Monte o tabuleiro." },
+            { label: "Expressão", text: "chessboard = tabuleiro de xadrez.", example: "The chessboard has 64 squares.", exampleTranslation: "O tabuleiro de xadrez tem 64 casas." },
           ],
         },
         {
@@ -985,6 +1027,7 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Expressão", text: "bullet point = tópico de lista com marcador.", example: "Add a bullet point for each task.", exampleTranslation: "Coloca um tópico com marcador pra cada tarefa." },
             { label: "Expressão", text: "bulletproof = à prova de balas.", example: "The car has bulletproof windows.", exampleTranslation: "O carro tem vidros à prova de balas." },
+            { label: "No xadrez", text: "bullet = a partida mais rápida, cerca de 1 minuto pra cada jogador.", example: "Bullet is too fast for me.", exampleTranslation: "Bullet é rápido demais pra mim." },
           ],
         },
         {
@@ -1150,6 +1193,30 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "castle",
+          translation: "castelo; roque / fazer o roque",
+          example: "I can't castle because my king moved.",
+          exampleTranslation: "Não posso fazer o roque, porque meu rei se moveu.",
+          conjugation: { base: "castle", past: "castled", participle: "castled", irregular: false },
+          more: [
+            { label: "Outro sentido", text: "castelo.", example: "They visited an old castle in Scotland.", exampleTranslation: "Eles visitaram um castelo antigo na Escócia." },
+            { label: "Expressão", text: "castle kingside = fazer o roque pequeno.", example: "White castled kingside.", exampleTranslation: "As brancas fizeram o roque pequeno." },
+            { label: "Expressão", text: "castle queenside = fazer o roque grande.", example: "He castled queenside to attack.", exampleTranslation: "Ele fez o roque grande pra atacar." },
+            { label: "Outro sentido", text: "nome informal da torre do xadrez.", example: "Watch out for my castle!", exampleTranslation: "Cuidado com a minha torre!" },
+            { label: "Substantivo", text: "castling = o roque.", example: "Castling protects the king.", exampleTranslation: "O roque protege o rei." },
+          ],
+        },
+        {
+          term: "castling",
+          translation: "roque",
+          example: "Castling is the only move with two pieces.",
+          exampleTranslation: "O roque é o único lance que mexe duas peças.",
+          more: [
+            { label: "Expressão", text: "kingside castling = roque pequeno.", example: "Kingside castling is more common.", exampleTranslation: "O roque pequeno é mais comum." },
+            { label: "Expressão", text: "queenside castling = roque grande.", example: "Queenside castling takes longer.", exampleTranslation: "O roque grande demora mais." },
+          ],
+        },
+        {
           term: "cat",
           translation: "gato",
           example: "The cat is hiding behind the sofa.",
@@ -1164,6 +1231,16 @@ export const inglesVocabularioGeral: TopicData = {
             { label: "Adjetivo", text: "cautious = cauteloso.", example: "Be cautious when you deploy on a Friday.", exampleTranslation: "Seja cauteloso quando fizer deploy numa sexta." },
             { label: "Expressão", text: "throw caution to the wind = jogar a cautela pro alto.", example: "She threw caution to the wind and quit her job.", exampleTranslation: "Ela jogou a cautela pro alto e largou o emprego." },
             { label: "Outro sentido", text: "aviso de perigo, em placas.", example: "Caution: wet floor.", exampleTranslation: "Cuidado: piso molhado." },
+          ],
+        },
+        {
+          term: "center",
+          translation: "centro",
+          example: "She moved her queen to the center.",
+          exampleTranslation: "Ela moveu a dama pro centro.",
+          more: [
+            { label: "Variação", british: true, text: "centre = centro.", example: "We met in the city centre.", exampleTranslation: "A gente se encontrou no centro da cidade." },
+            { label: "Expressão", text: "shopping center = shopping.", example: "Let's go to the shopping center.", exampleTranslation: "Vamos no shopping." },
           ],
         },
         {
@@ -1188,6 +1265,18 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "No capítulo anterior, vimos segurança.",
         },
         {
+          term: "checkmate",
+          translation: "xeque-mate / dar xeque-mate",
+          example: "Checkmate in two moves!",
+          exampleTranslation: "Xeque-mate em dois lances!",
+          conjugation: { base: "checkmate", past: "checkmated", participle: "checkmated", irregular: false },
+          more: [
+            { label: "Uso", text: "Fim de jogo." },
+            { label: "Origem", text: "do persa shah mat (o rei está encurralado)." },
+            { label: "Verbo", text: "checkmate = dar xeque-mate.", example: "She checkmated me with a knight.", exampleTranslation: "Ela me deu xeque-mate com um cavalo." },
+          ],
+        },
+        {
           term: "cheese",
           translation: "queijo",
           example: "I'd like a cheese sandwich.",
@@ -1195,6 +1284,15 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Expressão", british: true, text: "cheesed off = irritado, de saco cheio.", example: "I'm really cheesed off.", exampleTranslation: "Tô muito irritado." },
             { label: "Observação", text: "cheesed off é mais forte que miffed." },
+          ],
+        },
+        {
+          term: "chess",
+          translation: "xadrez",
+          example: "Do you play chess?",
+          exampleTranslation: "Você joga xadrez?",
+          more: [
+            { label: "Expressão", text: "chess player = jogador de xadrez.", example: "My brother is a great chess player.", exampleTranslation: "Meu irmão é um ótimo jogador de xadrez." },
           ],
         },
         {
@@ -1261,6 +1359,16 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Formação", text: "click + hijack (sequestrar)." },
             { label: "Em tecnologia", text: "A proteção é o header X-Frame-Options, que proíbe a página de ser carregada dentro de iframes.", example: "Set the X-Frame-Options header to prevent clickjacking.", exampleTranslation: "Configura o header X-Frame-Options pra evitar clickjacking." },
+          ],
+        },
+        {
+          term: "clock",
+          translation: "relógio",
+          example: "I ran out of time on the clock.",
+          exampleTranslation: "Fiquei sem tempo no relógio.",
+          more: [
+            { label: "Expressão", text: "time control = controle de tempo, quanto tempo cada jogador tem na partida.", example: "What time control do you prefer?", exampleTranslation: "Qual controle de tempo você prefere?" },
+            { label: "Expressão", text: "around the clock = o tempo todo, dia e noite.", example: "They worked around the clock.", exampleTranslation: "Eles trabalharam dia e noite." },
           ],
         },
         {
@@ -1544,6 +1652,15 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "danger",
+          translation: "perigo",
+          example: "Check! Your king is in danger.",
+          exampleTranslation: "Xeque! Seu rei está em perigo.",
+          more: [
+            { label: "Adjetivo", text: "dangerous = perigoso.", example: "That road is dangerous at night.", exampleTranslation: "Aquela estrada é perigosa à noite." },
+          ],
+        },
+        {
           term: "dark",
           translation: "escuro / escuridão",
           example: "We need to set up the tent before it gets dark.",
@@ -1645,6 +1762,15 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Vários desenvolvedores usam essa API.",
           more: [
             { label: "Verbo", text: "develop = desenvolver.", example: "She wants to develop her own game.", exampleTranslation: "Ela quer desenvolver o próprio jogo." },
+          ],
+        },
+        {
+          term: "diagonal",
+          translation: "diagonal",
+          example: "The bishop controls the long diagonal.",
+          exampleTranslation: "O bispo controla a diagonal longa.",
+          more: [
+            { label: "Advérbio", text: "diagonally = na diagonal.", example: "The bishop moves diagonally.", exampleTranslation: "O bispo se move na diagonal." },
           ],
         },
         {
@@ -1934,6 +2060,25 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "en passant",
+          translation: "en passant (captura especial do peão)",
+          example: "Use en passant to capture the pawn.",
+          exampleTranslation: "Use o en passant pra capturar o peão.",
+          more: [
+            { label: "Origem", text: "do francês. Em inglês também se diz assim, sem tradução." },
+            { label: "Uso", text: "Só vale no lance seguinte ao peão adversário avançar duas casas e parar ao lado do seu." },
+          ],
+        },
+        {
+          term: "endgame",
+          translation: "final, finais (da partida)",
+          example: "In the endgame, the king becomes active.",
+          exampleTranslation: "Nos finais, o rei fica ativo.",
+          more: [
+            { label: "Outro sentido", text: "fase final de qualquer processo.", example: "The project is in its endgame.", exampleTranslation: "O projeto está na fase final." },
+          ],
+        },
+        {
           term: "enforcement",
           translation: "aplicação, fiscalização (de regras)",
           example: "Rules mean nothing without enforcement.",
@@ -1978,6 +2123,15 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "A equipe inteira trabalhou nisso.",
           more: [
             { label: "Uso", text: "Vem antes do substantivo." },
+          ],
+        },
+        {
+          term: "equal",
+          translation: "igual",
+          example: "The position is equal.",
+          exampleTranslation: "A posição está igual.",
+          more: [
+            { label: "Advérbio", text: "equally = igualmente.", example: "Both players played equally well.", exampleTranslation: "Os dois jogadores jogaram igualmente bem." },
           ],
         },
         {
@@ -2225,9 +2379,12 @@ export const inglesVocabularioGeral: TopicData = {
         },
         {
           term: "file",
-          translation: "arquivo",
+          translation: "arquivo; coluna (xadrez)",
           example: "Oh, my bad, I sent the wrong file.",
           exampleTranslation: "Ops, culpa minha, mandei o arquivo errado.",
+          more: [
+            { label: "No xadrez", text: "file = coluna do tabuleiro (de a até h).", example: "The rook controls the open file.", exampleTranslation: "A torre controla a coluna aberta." },
+          ],
         },
         {
           term: "firewall",
@@ -2291,6 +2448,7 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Preciso de um garfo pra salada.",
           more: [
             { label: "Expressão", text: "carving fork = garfo trinchante (o “garfão”).", example: "Hold the meat with the carving fork.", exampleTranslation: "Segure a carne com o garfo trinchante." },
+            { label: "No xadrez", text: "fork = garfo, um ataque duplo: uma peça ataca duas ao mesmo tempo.", example: "The knight fork won the queen.", exampleTranslation: "O garfo do cavalo ganhou a dama." },
           ],
         },
         {
@@ -2418,6 +2576,15 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "fun",
+          translation: "diversão / divertido",
+          example: "Chess is a lot of fun.",
+          exampleTranslation: "Xadrez é muito divertido.",
+          more: [
+            { label: "Expressão", text: "have fun = se divertir.", example: "Have fun at the party!", exampleTranslation: "Divirta-se na festa!" },
+          ],
+        },
+        {
           term: "furniture",
           translation: "móveis, mobília",
           example: "I'm dog tired after moving all that furniture.",
@@ -2446,10 +2613,24 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Ela saiu da sala furiosa.",
         },
         {
+          term: "gambit",
+          translation: "gambito",
+          example: "The Queen's Gambit is a famous opening.",
+          exampleTranslation: "O Gambito da Dama é uma abertura famosa.",
+          more: [
+            { label: "Uso", text: "Um sacrifício de peão na abertura, em troca de vantagem." },
+            { label: "Outro sentido", text: "jogada arriscada, fora do xadrez.", example: "The new price was a risky gambit.", exampleTranslation: "O preço novo foi uma jogada arriscada." },
+          ],
+        },
+        {
           term: "game",
           translation: "jogo; partida",
           example: "Chill out, it's just a game.",
           exampleTranslation: "Relaxa, é só um jogo.",
+          more: [
+            { label: "No xadrez", text: "game = partida.", example: "That was a long game.", exampleTranslation: "Foi uma partida longa." },
+            { label: "Expressão", text: "Good game! = Boa partida! No chat, aparece como GG.", example: "Good game! Rematch?", exampleTranslation: "Boa partida! Revanche?" },
+          ],
         },
         {
           term: "gathering",
@@ -3214,6 +3395,9 @@ export const inglesVocabularioGeral: TopicData = {
           translation: "rei",
           example: "The king lived in a huge castle.",
           exampleTranslation: "O rei morava num castelo enorme.",
+          more: [
+            { label: "No xadrez", text: "king = rei. Perder o rei é perder a partida, por isso ele nunca é capturado de fato, só colocado em xeque-mate.", example: "Protect your king.", exampleTranslation: "Proteja o seu rei." },
+          ],
         },
         {
           term: "kingdom",
@@ -3238,6 +3422,15 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Cuidado, essa faca é afiada.",
           more: [
             { label: "Plural", text: "knives = facas (o f vira v, como wife → wives)." },
+          ],
+        },
+        {
+          term: "knight",
+          translation: "cavalo (xadrez); cavaleiro",
+          example: "The knight can jump over other pieces.",
+          exampleTranslation: "O cavalo pode pular sobre as outras peças.",
+          more: [
+            { label: "Outro sentido", text: "cavaleiro (medieval).", example: "The knight rode into battle.", exampleTranslation: "O cavaleiro cavalgou pra batalha." },
           ],
         },
         {
@@ -3386,6 +3579,16 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "legal",
+          translation: "legal, permitido (pelas regras ou pela lei)",
+          example: "It's a stalemate: he has no legal moves.",
+          exampleTranslation: "É afogamento: ele não tem lances legais.",
+          more: [
+            { label: "Uso", text: "Em inglês, legal é só o que a regra ou a lei permite, nunca “bacana”. Pra “legal” no sentido de bacana, use cool ou nice." },
+            { label: "Oposto", text: "illegal = ilegal, proibido." },
+          ],
+        },
+        {
           term: "less",
           translation: "menos (com incontáveis)",
           example: "We have less time than we thought.",
@@ -3454,6 +3657,16 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "line",
+          translation: "linha; fila",
+          example: "The rook moves in straight lines.",
+          exampleTranslation: "A torre se move em linhas retas.",
+          more: [
+            { label: "Outro sentido", text: "fila.", example: "There was a long line at the bank.", exampleTranslation: "Tinha uma fila enorme no banco." },
+            { label: "No xadrez", text: "line = variante, uma sequência de lances estudada.", example: "This is the main line of the opening.", exampleTranslation: "Essa é a linha principal da abertura." },
+          ],
+        },
+        {
           term: "little",
           translation: "pequeno; pouco",
           example: "I speak a little English.",
@@ -3499,6 +3712,16 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Forma", text: "Comparativo e superlativo: low → lower → lowest.", example: "Mutual TLS works at a lower level.", exampleTranslation: "O Mutual TLS funciona num nível mais baixo." },
             { label: "Verbo", text: "lower = baixar, abaixar.", example: "Lower your voice.", exampleTranslation: "Abaixe a voz." },
+          ],
+        },
+        {
+          term: "luck",
+          translation: "sorte",
+          example: "Good luck on your test!",
+          exampleTranslation: "Boa sorte na prova!",
+          more: [
+            { label: "Expressão", text: "Good luck, have fun! = Boa sorte, divirta-se!", example: "Good luck, have fun! Let's start.", exampleTranslation: "Boa sorte, divirta-se! Vamos começar." },
+            { label: "Uso", text: "Good luck, have fun é o padrão no começo de uma partida online. No chat, aparece como glhf." },
           ],
         },
         {
@@ -3675,6 +3898,12 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "middlegame",
+          translation: "meio-jogo",
+          example: "The middlegame is where tactics happen.",
+          exampleTranslation: "O meio-jogo é onde as táticas acontecem.",
+        },
+        {
           term: "miffed",
           translation: "chateado, irritado (informal)",
           example: "She was a bit miffed.",
@@ -3705,6 +3934,16 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "O avião vai decolar em dez minutos.",
           more: [
             { label: "Expressão", text: "wait a minute = espera um minuto.", example: "Wait a minute, I think I left my keys inside.", exampleTranslation: "Espera um minuto, acho que deixei minhas chaves lá dentro." },
+          ],
+        },
+        {
+          term: "mistake",
+          translation: "erro",
+          example: "I made a mistake in the opening.",
+          exampleTranslation: "Cometi um erro na abertura.",
+          more: [
+            { label: "Expressão", text: "make a mistake = cometer um erro.", example: "Everyone makes mistakes.", exampleTranslation: "Todo mundo comete erros." },
+            { label: "Diferença", text: "mistake é erro comum, blunder é erro terrível." },
           ],
         },
         {
@@ -4132,6 +4371,15 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "opening",
+          translation: "abertura",
+          example: "I'm learning a new opening.",
+          exampleTranslation: "Estou aprendendo uma abertura nova.",
+          more: [
+            { label: "Outro sentido", text: "inauguração.", example: "The opening of the store is on Friday.", exampleTranslation: "A inauguração da loja é na sexta." },
+          ],
+        },
+        {
           term: "optimal",
           translation: "ideal, ótimo",
           example: "This is the optimal solution.",
@@ -4306,6 +4554,7 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Expressão", text: "move a pawn = mover um peão.", example: "It's your turn, move a pawn.", exampleTranslation: "É sua vez, move um peão." },
             { label: "Verbo", text: "penhorar.", example: "He had to pawn his watch to pay the rent.", exampleTranslation: "Ele teve que penhorar o relógio pra pagar o aluguel." },
+            { label: "No xadrez", text: "pawn = peão.", example: "I lost a pawn early in the game.", exampleTranslation: "Perdi um peão no começo da partida." },
           ],
         },
         {
@@ -4374,11 +4623,25 @@ export const inglesVocabularioGeral: TopicData = {
         },
         {
           term: "piece",
-          translation: "pedaço",
+          translation: "pedaço; peça",
           example: "Can I have a piece of pizza?",
           exampleTranslation: "Posso pegar um pedaço de pizza?",
           more: [
             { label: "Expressão", text: "piece of cake = moleza.", example: "The test was a piece of cake.", exampleTranslation: "A prova foi moleza." },
+            { label: "No xadrez", text: "piece = peça. Na conversa, inclui o peão; no sentido técnico, pieces são só as outras, por isso se diz pieces and pawns.", example: "Which piece do you want to move?", exampleTranslation: "Qual peça você quer mover?" },
+          ],
+        },
+        {
+          term: "pin",
+          translation: "cravada / cravar; alfinete",
+          example: "The bishop pins the knight to the king.",
+          exampleTranslation: "O bispo crava o cavalo contra o rei.",
+          conjugation: { base: "pin", past: "pinned", participle: "pinned", irregular: false },
+          more: [
+            { label: "Uso", text: "A peça cravada não pode se mover sem expor uma peça mais valiosa." },
+            { label: "Substantivo", text: "pin = cravada.", example: "That pin won the game.", exampleTranslation: "Aquela cravada ganhou a partida." },
+            { label: "Outro sentido", text: "alfinete.", example: "I need a pin to fix my shirt.", exampleTranslation: "Preciso de um alfinete pra arrumar a camisa." },
+            { label: "Outro sentido", text: "fixar (uma mensagem, um post).", example: "Pin this message to the top of the chat.", exampleTranslation: "Fixa essa mensagem no topo do chat." },
           ],
         },
         {
@@ -4488,6 +4751,15 @@ export const inglesVocabularioGeral: TopicData = {
             { label: "Expressão", text: "Poor guy! = coitado!", example: "Poor guy, he lost his job yesterday.", exampleTranslation: "Coitado, ele perdeu o emprego ontem." },
             { label: "Oposto", text: "good (em qualidade)." },
             { label: "Expressão", text: "Poor thing! = coitadinho!", example: "Poor thing!", exampleTranslation: "Coitadinho!" },
+          ],
+        },
+        {
+          term: "position",
+          translation: "posição",
+          example: "The position is equal.",
+          exampleTranslation: "A posição está igual.",
+          more: [
+            { label: "Outro sentido", text: "cargo, vaga de emprego.", example: "She applied for a position at the bank.", exampleTranslation: "Ela se candidatou a uma vaga no banco." },
           ],
         },
         {
@@ -4635,6 +4907,15 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "promotion",
+          translation: "promoção",
+          example: "Promotion happens when a pawn reaches the last rank.",
+          exampleTranslation: "A promoção acontece quando o peão chega na última fileira.",
+          more: [
+            { label: "Outro sentido", text: "promoção no trabalho.", example: "She got a promotion last year.", exampleTranslation: "Ela foi promovida no ano passado." },
+          ],
+        },
+        {
           term: "prone",
           translation: "propenso",
           example: "He's prone to colds.",
@@ -4704,10 +4985,23 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "puzzle",
+          translation: "problema de xadrez; quebra-cabeça",
+          example: "I solved the daily puzzle.",
+          exampleTranslation: "Resolvi o problema do dia.",
+          more: [
+            { label: "Expressão", text: "solve a puzzle = resolver um problema.", example: "It took me ten minutes to solve this puzzle.", exampleTranslation: "Levei dez minutos pra resolver esse problema." },
+            { label: "Outro sentido", text: "quebra-cabeça.", example: "The kids are doing a puzzle.", exampleTranslation: "As crianças estão montando um quebra-cabeça." },
+          ],
+        },
+        {
           term: "queen",
-          translation: "rainha",
+          translation: "rainha; dama (xadrez)",
           example: "The queen addressed the nation.",
           exampleTranslation: "A rainha se dirigiu à nação.",
+          more: [
+            { label: "No xadrez", text: "queen = dama, a peça mais forte do tabuleiro.", example: "She moved her queen to the center.", exampleTranslation: "Ela moveu a dama pro centro." },
+          ],
         },
         {
           term: "query",
@@ -4779,6 +5073,16 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Expressão", text: "rise through the ranks = subir de cargo.", example: "She rose through the ranks quickly.", exampleTranslation: "Ela subiu de cargo rapidinho." },
             { label: "Verbo", text: "rank = classificar.", example: "The app ranks first in downloads.", exampleTranslation: "O app está em primeiro lugar em downloads." },
+            { label: "No xadrez", text: "rank = fileira, linha do tabuleiro (de 1 até 8).", example: "The pawn reached the eighth rank.", exampleTranslation: "O peão chegou na oitava fileira." },
+          ],
+        },
+        {
+          term: "rapid",
+          translation: "rápido / rapid (partida de 10 a 15 minutos)",
+          example: "I play rapid on weekends.",
+          exampleTranslation: "Eu jogo rapid nos fins de semana.",
+          more: [
+            { label: "Adjetivo", text: "rapid = rápido, veloz.", example: "The city had rapid growth.", exampleTranslation: "A cidade teve um crescimento rápido." },
           ],
         },
         {
@@ -4810,6 +5114,16 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Uso", text: "Pra 'preferir': would rather + verbo base, sem to.", example: "I'd rather stay home.", exampleTranslation: "Eu prefiro ficar em casa." },
             { label: "Expressão", text: "rather than = em vez de.", example: "Let's talk in person rather than by email.", exampleTranslation: "Vamos conversar pessoalmente em vez de por email." },
+          ],
+        },
+        {
+          term: "rating",
+          translation: "pontuação (rating); avaliação",
+          example: "My rating is around 800.",
+          exampleTranslation: "Meu rating está em torno de 800.",
+          more: [
+            { label: "Expressão", text: "rated game = partida valendo pontos.", example: "Is this a rated game?", exampleTranslation: "Essa partida vale pontos?" },
+            { label: "Outro sentido", text: "avaliação, nota.", example: "The app has a high rating.", exampleTranslation: "O app tem uma nota alta." },
           ],
         },
         {
@@ -5008,6 +5322,15 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "O risco é baixo.",
           more: [
             { label: "Expressão", text: "at risk = em risco.", example: "Thousands of jobs are at risk.", exampleTranslation: "Milhares de empregos tão em risco." },
+          ],
+        },
+        {
+          term: "rook",
+          translation: "torre",
+          example: "The rook moves in straight lines.",
+          exampleTranslation: "A torre se move em linhas retas.",
+          more: [
+            { label: "Variação", text: "castle = nome informal da torre.", example: "He calls the rook a castle.", exampleTranslation: "Ele chama a torre de castle." },
           ],
         },
         {
@@ -5654,6 +5977,16 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "As flores desabrocham na primavera.",
         },
         {
+          term: "square",
+          translation: "casa do tabuleiro; quadrado; praça",
+          example: "Move the knight to the f3 square.",
+          exampleTranslation: "Mova o cavalo pra casa f3.",
+          more: [
+            { label: "Outro sentido", text: "quadrado.", example: "Draw a square on the paper.", exampleTranslation: "Desenhe um quadrado no papel." },
+            { label: "Outro sentido", text: "praça.", example: "We met in the main square.", exampleTranslation: "A gente se encontrou na praça principal." },
+          ],
+        },
+        {
           term: "stake",
           translation: "interesse, participação; estaca",
           example: "Your reputation is at stake.",
@@ -5669,6 +6002,16 @@ export const inglesVocabularioGeral: TopicData = {
           translation: "velho, desatualizado",
           example: "The cache is serving stale data.",
           exampleTranslation: "O cache tá servindo dados desatualizados.",
+        },
+        {
+          term: "stalemate",
+          translation: "empate por afogamento",
+          example: "It's a stalemate: he has no legal moves.",
+          exampleTranslation: "É afogamento: ele não tem lances legais.",
+          more: [
+            { label: "Uso", text: "O rei não está em xeque, mas o jogador não tem nenhum lance possível. Resulta em empate, e não em vitória." },
+            { label: "Outro sentido", text: "impasse.", example: "The talks reached a stalemate.", exampleTranslation: "As negociações chegaram a um impasse." },
+          ],
         },
         {
           term: "standard",
@@ -5739,6 +6082,16 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "straight",
+          translation: "reto, em linha reta; direto",
+          example: "The rook moves in straight lines.",
+          exampleTranslation: "A torre se move em linhas retas.",
+          more: [
+            { label: "Advérbio", text: "straight = direto, sem desvio.", example: "Go straight home after school.", exampleTranslation: "Vai direto pra casa depois da escola." },
+            { label: "Expressão", text: "straight away = imediatamente.", example: "I'll do it straight away.", exampleTranslation: "Vou fazer isso imediatamente." },
+          ],
+        },
+        {
           term: "strategic",
           translation: "estratégico",
           example: "a strategic decision",
@@ -5746,6 +6099,15 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Substantivo", text: "strategy = estratégia.", example: "We need a better strategy.", exampleTranslation: "A gente precisa de uma estratégia melhor." },
             { label: "Oposto", text: "tactical = tático." },
+          ],
+        },
+        {
+          term: "strategy",
+          translation: "estratégia",
+          example: "Good strategy wins long games.",
+          exampleTranslation: "Uma boa estratégia ganha partidas longas.",
+          more: [
+            { label: "Diferença", text: "strategy é o plano de longo prazo; tactics são as combinações de lances." },
           ],
         },
         {
@@ -5862,6 +6224,16 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Adicione duas colheres de sopa de açúcar.",
           more: [
             { label: "Observação", text: "em receitas, tbsp = tablespoon." },
+          ],
+        },
+        {
+          term: "tactic",
+          translation: "tática (combinação de lances)",
+          example: "I'm practicing chess tactics every day.",
+          exampleTranslation: "Estou treinando táticas de xadrez todo dia.",
+          more: [
+            { label: "Uso", text: "No xadrez, quase sempre aparece no plural: tactics." },
+            { label: "Diferença", text: "Pra falar de plano de longo prazo, use strategy (estratégia)." },
           ],
         },
         {
@@ -6838,6 +7210,16 @@ export const inglesVocabularioGeral: TopicData = {
           conjugation: { base: "whisk", past: "whisked", participle: "whisked", irregular: false },
           more: [
             { label: "Verbo", text: "whisk = bater (com batedor).", example: "Whisk the eggs and the sugar.", exampleTranslation: "Bata os ovos com o açúcar." },
+          ],
+        },
+        {
+          term: "white",
+          translation: "branco / as brancas (xadrez)",
+          example: "I'm playing white.",
+          exampleTranslation: "Eu estou jogando de brancas.",
+          more: [
+            { label: "Uso", text: "As brancas sempre começam." },
+            { label: "Outro sentido", text: "branco (cor).", example: "The walls are white.", exampleTranslation: "As paredes são brancas." },
           ],
         },
         {
