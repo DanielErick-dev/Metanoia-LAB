@@ -127,6 +127,14 @@ export const categories: CategoryData[] = [
     accent: "#2dd4bf",
   },
   {
+    slug: "dicas",
+    title: "Dicas",
+    subtitle: "Aplicativos, sites e conteúdos pra estudar inglês que eu uso e recomendo",
+    accent: "#facc15",
+    parentSlug: "ingles",
+    status: "em-breve",
+  },
+  {
     slug: "designing-web-apis",
     title: "Designing Web APIs",
     subtitle: "Resenha do livro Designing Web APIs (O'Reilly) — do conceito de API até como desenhar, gerenciar e construir um ecossistema em torno dela",
