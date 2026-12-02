@@ -132,7 +132,7 @@ export interface Slide {
 }
 
 export interface TopicObjectives {
-  style: "checklist" | "terminal" | "roadmap" | "cards" | "tree" | "pytest";
+  style: "checklist" | "terminal" | "roadmap" | "cards" | "tree" | "pytest" | "sql";
   items: string[];
 }
 

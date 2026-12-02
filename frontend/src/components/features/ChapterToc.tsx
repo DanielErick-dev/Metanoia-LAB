@@ -15,9 +15,16 @@ interface ChapterTocProps {
 export function ChapterToc({ items, accent }: ChapterTocProps) {
   const [activeId, setActiveId] = useState(items[0]?.id);
   const listRef = useRef<HTMLDivElement>(null);
+  const clickedRef = useRef<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom && items.length > 0) {
+        setActiveId(clickedRef.current ?? items[items.length - 1].id);
+        return;
+      }
       let current = items[0]?.id;
       for (const item of items) {
         const el = document.getElementById(item.id);
@@ -25,9 +32,20 @@ export function ChapterToc({ items, accent }: ChapterTocProps) {
       }
       setActiveId(current);
     };
+    const clearClicked = () => {
+      clickedRef.current = null;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("wheel", clearClicked, { passive: true });
+    window.addEventListener("touchstart", clearClicked, { passive: true });
+    window.addEventListener("keydown", clearClicked);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", clearClicked);
+      window.removeEventListener("touchstart", clearClicked);
+      window.removeEventListener("keydown", clearClicked);
+    };
   }, [items]);
 
   useEffect(() => {
@@ -54,6 +72,10 @@ export function ChapterToc({ items, accent }: ChapterTocProps) {
               key={item.id}
               href={`#${item.id}`}
               data-toc={item.id}
+              onClick={() => {
+                clickedRef.current = item.id;
+                setActiveId(item.id);
+              }}
               className="block -ml-px border-l py-1.5 pl-4 text-[0.8125rem] leading-snug transition-colors hover:text-stone-200"
               style={{
                 borderColor: active ? accent : "transparent",

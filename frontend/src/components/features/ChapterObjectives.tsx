@@ -207,6 +207,41 @@ function Pytest({ items, accent }: { items: string[]; accent: string }) {
   );
 }
 
+function Sql({ items, accent }: { items: string[]; accent: string }) {
+  return (
+    <div className="rounded-xl border border-stone-800 bg-[#0a0a09] p-5 sm:p-6 font-mono text-[0.8125rem] leading-relaxed overflow-x-auto">
+      <p className="text-stone-500 mb-4">
+        <span style={{ color: accent }}>metanoia=#</span>{" "}
+        <span className="text-stone-300">SELECT</span> id, objetivo <span className="text-stone-300">FROM</span> capitulo_7
+        <span className="text-stone-300">;</span>
+      </p>
+      <table className="w-full border-collapse">
+        <thead>
+          <tr className="border-b border-stone-700 text-left">
+            <th className="w-12 pb-2 pr-4 text-right font-semibold" style={{ color: accent }}>
+              id
+            </th>
+            <th className="pb-2 pl-4 border-l border-stone-700 font-semibold" style={{ color: accent }}>
+              objetivo
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item, i) => (
+            <tr key={i} className="align-baseline">
+              <td className="pt-2.5 pr-4 text-right text-stone-600">{i + 1}</td>
+              <td className="pt-2.5 pl-4 border-l border-stone-700 text-stone-300" style={sans}>
+                {item}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-4 text-stone-500">({items.length} rows)</p>
+    </div>
+  );
+}
+
 export function ChapterObjectives({ objectives, accent }: ChapterObjectivesProps) {
   const { style, items } = objectives;
   return (
@@ -217,6 +252,7 @@ export function ChapterObjectives({ objectives, accent }: ChapterObjectivesProps
       {style === "cards" && <Cards items={items} accent={accent} />}
       {style === "tree" && <Tree items={items} accent={accent} />}
       {style === "pytest" && <Pytest items={items} accent={accent} />}
+      {style === "sql" && <Sql items={items} accent={accent} />}
     </section>
   );
 }
