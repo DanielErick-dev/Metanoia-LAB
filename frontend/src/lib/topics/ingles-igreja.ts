@@ -138,7 +138,7 @@ export const inglesIgreja: TopicData = {
       heading: "O culto",
       body: "Palavras que aparecem em volta da igreja.",
       reusesVocabulary: true,
-      vocabList: pick(["sing","welcome","anoint","faith","wedding","Sunday","leader"]),
+      vocabList: pick(["sing","welcome","anoint","faith","wedding","Sunday","leader","elder","holy"]),
     },
   ],
   relatedSlugs: ["verbos", "geral"],

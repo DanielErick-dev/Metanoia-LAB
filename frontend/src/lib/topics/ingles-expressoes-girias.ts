@@ -49,6 +49,13 @@ export const inglesExpressoesGirias: TopicData = {
           exampleTranslation: "As respostas resumem-se a saber se a API cumpre o que deveria.",
         },
         {
+          phrase: "bollocks!",
+          translation: "droga! merda! / que besteira!",
+          explanation: "Britânico e vulgar, mais forte que shoot. O americano diria bullshit ou crap.",
+          example: "That's a load of bollocks!",
+          exampleTranslation: "Isso é uma grande bobagem!",
+        },
+        {
           phrase: "bugger",
           translation: "droga, caramba",
           explanation: "Xingamento leve, comum na gíria britânica.",
@@ -197,6 +204,13 @@ export const inglesExpressoesGirias: TopicData = {
           exampleTranslation: "Fica parado, eu vou tirar a foto.",
         },
         {
+          phrase: "holy hell",
+          translation: "caramba!",
+          explanation: "Usada pra surpresa, como holy cow, holy crap e holy moly. Pode soar pesada pra gente religiosa.",
+          example: "Holy hell, that's huge!",
+          exampleTranslation: "Caramba, isso é enorme!",
+        },
+        {
           phrase: "I know what it's like",
           translation: "eu sei como é",
           example: "I know what it's like to be nervous.",
@@ -278,12 +292,6 @@ export const inglesExpressoesGirias: TopicData = {
           exampleTranslation: "Você trouxe café para todo mundo? Que gentil da sua parte.",
         },
         {
-          phrase: "no big deal",
-          translation: "nada demais, sem problema",
-          example: "“Sorry I'm late!” “No big deal.”",
-          exampleTranslation: "“Desculpa o atraso!” “Sem problema.”",
-        },
-        {
           phrase: "no sweat",
           translation: "sem problema, de boa",
           explanation: "Um pouco mais antiga que no problem, mas ainda usada.",
@@ -336,6 +344,13 @@ export const inglesExpressoesGirias: TopicData = {
           exampleTranslation: "Ela terminou a corrida rápido como uma bala.",
         },
         {
+          phrase: "scare the bejesus out of",
+          translation: "dar um susto dos infernos",
+          explanation: "Informal. Também existe beat the bejesus out of = dar uma surra enorme.",
+          example: "It scared the bejesus out of me.",
+          exampleTranslation: "Isso me deu um susto dos infernos.",
+        },
+        {
           phrase: "shoot!",
           translation: "poxa! droga!",
           explanation: "Palavrão suavizado, bom pra qualquer ambiente.",
@@ -379,6 +394,13 @@ export const inglesExpressoesGirias: TopicData = {
           explanation: "Versão mais suave de thank God.",
           example: "Thank goodness you're okay.",
           exampleTranslation: "Graças a Deus você está bem.",
+        },
+        {
+          phrase: "that's wild!",
+          translation: "que loucura!",
+          explanation: "Gíria pra algo surpreendente ou incrível.",
+          example: "You met him at the airport? That's wild!",
+          exampleTranslation: "Você encontrou ele no aeroporto? Que loucura!",
         },
         {
           phrase: "then / after that",
@@ -506,13 +528,6 @@ export const inglesExpressoesGirias: TopicData = {
           explanation: "Usado como ânimo, ou ansiedade positiva, pra algum evento futuro.",
           example: "I'm looking forward to my English class tomorrow.",
           exampleTranslation: "Estou ansioso pela minha aula de inglês amanhã.",
-        },
-        {
-          phrase: "it's not a big deal",
-          translation: "não é grande coisa",
-          explanation: "Geralmente usada de forma positiva, pra acalmar ou despreocupar alguém de que aquilo não é um problema tão grande.",
-          example: "Don't worry about being late, it's not a big deal.",
-          exampleTranslation: "Não se preocupe em estar atrasado, não é grande coisa.",
         },
         {
           phrase: "let me think about it",

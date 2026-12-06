@@ -1076,6 +1076,16 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "enslave",
+          translation: "escravizar",
+          example: "The people were enslaved for years.",
+          exampleTranslation: "As pessoas foram escravizadas por anos.",
+          conjugation: { base: "enslave", past: "enslaved", participle: "enslaved", irregular: false },
+          more: [
+            { label: "Palavra relacionada", text: "slave = escravo; slavery = escravidão.", example: "Slavery was abolished in Brazil in 1888.", exampleTranslation: "A escravidão foi abolida no Brasil em 1888." },
+          ],
+        },
+        {
           term: "ensure",
           translation: "garantir",
           example: "She ensured everything was ready.",
@@ -1242,6 +1252,7 @@ export const inglesVerbos: TopicData = {
             { label: "Expressão", text: "feel like = ter a sensação de que; estar com vontade de.", example: "I feel like I'm going to throw up.", exampleTranslation: "Sinto que vou vomitar." },
             { label: "Expressão", text: "feel like + -ing = estar com vontade de.", example: "I feel like eating pizza.", exampleTranslation: "Tô com vontade de comer pizza." },
             { label: "Substantivo", text: "feeling = sentimento, sensação.", example: "I have a feeling we're lost.", exampleTranslation: "Tenho a sensação de que a gente tá perdido." },
+            { label: "Gíria", text: "the feels = emoção forte, sentimento à flor da pele.", example: "That movie gave me all the feels.", exampleTranslation: "Aquele filme mexeu demais comigo." },
           ],
         },
         {
@@ -1722,6 +1733,17 @@ export const inglesVerbos: TopicData = {
           conjugation: { base: "interrupt", past: "interrupted", participle: "interrupted", irregular: false },
         },
         {
+          term: "introduce",
+          translation: "apresentar (pessoas), introduzir",
+          example: "Let me introduce my friend.",
+          exampleTranslation: "Deixa eu te apresentar meu amigo.",
+          conjugation: { base: "introduce", past: "introduced", participle: "introduced", irregular: false },
+          more: [
+            { label: "Outro sentido", text: "introduce = lançar, trazer algo novo.", example: "They introduced a new feature.", exampleTranslation: "Eles lançaram um recurso novo." },
+            { label: "Substantivo", text: "introduction = apresentação, introdução.", example: "The book has a short introduction.", exampleTranslation: "O livro tem uma introdução curta." },
+          ],
+        },
+        {
           term: "invent",
           translation: "inventar",
           example: "Don’t invent your own system.",
@@ -1961,6 +1983,17 @@ export const inglesVerbos: TopicData = {
             { label: "Phrasal verb", text: "make up = fazer as pazes; inventar.", example: "They had a fight, but they made up.", exampleTranslation: "Eles brigaram, mas fizeram as pazes." },
             { label: "Diferença", text: "make é criar ou produzir algo (make a cake); do é realizar uma tarefa (do homework)." },
             { label: "Phrasal verb", text: "make out = se beijar, se pegar.", example: "They were making out in the car.", exampleTranslation: "Eles tavam se pegando no carro." },
+          ],
+        },
+        {
+          term: "manage",
+          translation: "conseguir (fazer algo); gerenciar, administrar",
+          example: "She managed to escape.",
+          exampleTranslation: "Ela conseguiu escapar.",
+          conjugation: { base: "manage", past: "managed", participle: "managed", irregular: false },
+          more: [
+            { label: "Uso", text: "manage to + verbo = conseguir, apesar da dificuldade. Com to + verbo, quase sempre é esse sentido.", example: "I finally managed to fix the bug.", exampleTranslation: "Finalmente consegui corrigir o bug." },
+            { label: "Outro sentido", text: "manage = gerenciar, administrar.", example: "She manages a team of ten people.", exampleTranslation: "Ela gerencia uma equipe de dez pessoas." },
           ],
         },
         {
@@ -2436,6 +2469,17 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "relinquish",
+          translation: "renunciar, abrir mão (formal)",
+          example: "She had to relinquish the throne.",
+          exampleTranslation: "Ela teve que abrir mão do trono.",
+          conjugation: { base: "relinquish", past: "relinquished", participle: "relinquished", irregular: false },
+          more: [
+            { label: "Uso", text: "Palavra formal, mais de livro. No dia a dia se diz give up.", example: "He refused to relinquish control of the company.", exampleTranslation: "Ele se recusou a abrir mão do controle da empresa." },
+            { label: "Substantivo", text: "relinquishment = renúncia (raro)." },
+          ],
+        },
+        {
           term: "rely",
           translation: "depender, confiar",
           example: "These methods rely on developers.",
@@ -2672,6 +2716,17 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "scare",
+          translation: "assustar / susto",
+          example: "It scared the bejesus out of me.",
+          exampleTranslation: "Isso me deu um susto dos infernos.",
+          conjugation: { base: "scare", past: "scared", participle: "scared", irregular: false },
+          more: [
+            { label: "Adjetivo", text: "scared = com medo, assustado.", example: "I'm scared of the dark.", exampleTranslation: "Tenho medo do escuro." },
+            { label: "Substantivo", text: "scare = susto.", example: "You gave me a scare!", exampleTranslation: "Você me deu um susto!" },
+          ],
+        },
+        {
           term: "screw",
           translation: "parafusar / parafuso",
           example: "Screw the shelf to the wall.",
@@ -2891,6 +2946,18 @@ export const inglesVerbos: TopicData = {
           conjugation: { base: "slice", past: "sliced", participle: "sliced", irregular: false },
           more: [
             { label: "Substantivo", text: "a slice of cake = uma fatia de bolo.", example: "Can I have a slice of cake?", exampleTranslation: "Posso comer uma fatia de bolo?" },
+          ],
+        },
+        {
+          term: "smooth",
+          translation: "alisar, suavizar / liso, suave",
+          example: "They smoothed out the problems.",
+          exampleTranslation: "Eles resolveram os problemas.",
+          conjugation: { base: "smooth", past: "smoothed", participle: "smoothed", irregular: false },
+          more: [
+            { label: "Phrasal verb", text: "smooth out = alisar; resolver as arestas.", example: "She smoothed out the wrinkles in her dress.", exampleTranslation: "Ela alisou as rugas do vestido." },
+            { label: "Adjetivo", text: "smooth = liso, suave.", example: "The road is smooth.", exampleTranslation: "A estrada é lisa." },
+            { label: "Advérbio", text: "smoothly = sem problemas, tranquilamente.", example: "Everything went smoothly.", exampleTranslation: "Tudo correu bem." },
           ],
         },
         {

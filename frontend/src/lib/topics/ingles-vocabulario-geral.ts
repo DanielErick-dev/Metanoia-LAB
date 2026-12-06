@@ -736,6 +736,16 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "bejesus",
+          translation: "expressão de ênfase (tipo \"dos infernos\")",
+          example: "It scared the bejesus out of me.",
+          exampleTranslation: "Isso me deu um susto dos infernos.",
+          more: [
+            { label: "Expressão", text: "scare/beat the bejesus out of = dar um susto/surra enorme.", example: "That movie scared the bejesus out of the kids.", exampleTranslation: "Aquele filme deu um susto enorme nas crianças." },
+            { label: "Uso", text: "Informal. Soa meio religioso (vem de by Jesus), mas é só intensificador." },
+          ],
+        },
+        {
           term: "beloved",
           translation: "amado, querido",
           example: "She wrote to her beloved sister.",
@@ -789,7 +799,6 @@ export const inglesVocabularioGeral: TopicData = {
           example: "It's a big house.",
           exampleTranslation: "É uma casa grande.",
           more: [
-            { label: "Expressão", text: "not a big deal = nada demais.", example: "Don't worry about being late, it's not a big deal.", exampleTranslation: "Não se preocupa com o atraso, não é nada demais." },
             { label: "Parecido", text: "huge, mais forte." },
             { label: "Forma", text: "bigger = maior; biggest = o maior. Dobra o g.", example: "A bigger problem.", exampleTranslation: "Um problema maior." },
           ],
@@ -905,6 +914,18 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Aquela foi uma decisão ousada.",
         },
         {
+          term: "bollocks",
+          translation: "besteira; droga! (vulgar)",
+          british: true,
+          example: "That's a load of bollocks!",
+          exampleTranslation: "Isso é uma grande bobagem!",
+          more: [
+            { label: "Interjeição", text: "Bollocks! = Merda! Droga!", example: "Bollocks! I missed the train.", exampleTranslation: "Droga! Perdi o trem." },
+            { label: "Outro sentido", text: "bollocks = testículos (vulgar)." },
+            { label: "Uso", text: "Mais forte que shoot. O americano diria bullshit ou crap." },
+          ],
+        },
+        {
           term: "bonkers",
           translation: "maluco, doido (informal)",
           british: true,
@@ -922,6 +943,15 @@ export const inglesVocabularioGeral: TopicData = {
           conjugation: { base: "book", past: "booked", participle: "booked", irregular: false },
           more: [
             { label: "Verbo", text: "book = reservar.", example: "I booked a table.", exampleTranslation: "Reservei uma mesa." },
+          ],
+        },
+        {
+          term: "boring",
+          translation: "chato, entediante",
+          example: "The lecture was boring.",
+          exampleTranslation: "A palestra foi chata.",
+          more: [
+            { label: "Adjetivo", text: "bored = entediado. boring descreve a coisa, bored descreve você.", example: "I'm bored, let's go out.", exampleTranslation: "Tô entediado, vamos sair." },
           ],
         },
         {
@@ -971,6 +1001,15 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Você pode pegar pão no caminho de casa?",
         },
         {
+          term: "briar",
+          translation: "espinheiro, arbusto de espinhos",
+          example: "She got scratched by the briar.",
+          exampleTranslation: "Ela se arranhou no espinheiro.",
+          more: [
+            { label: "Curiosidade", text: "Briar Rose é o nome da Bela Adormecida em alguns contos em inglês." },
+          ],
+        },
+        {
           term: "brief",
           translation: "breve",
           example: "We took a few brief trips last year.",
@@ -978,6 +1017,7 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Expressão", text: "in brief = resumindo.", example: "In brief, the project is late.", exampleTranslation: "Resumindo, o projeto tá atrasado." },
             { label: "Substantivo", text: "briefing = reunião rápida de instruções.", example: "We have a short briefing before every shift.", exampleTranslation: "A gente tem uma reunião rápida de instruções antes de cada turno." },
+            { label: "Advérbio", text: "briefly = brevemente.", example: "Let me explain briefly.", exampleTranslation: "Deixa eu explicar rapidamente." },
           ],
         },
         {
@@ -985,6 +1025,15 @@ export const inglesVocabularioGeral: TopicData = {
           translation: "reunião rápida de instruções",
           example: "The manager gave us a briefing before the launch.",
           exampleTranslation: "O gerente fez uma reunião rápida de instruções com a gente antes do lançamento.",
+        },
+        {
+          term: "briefly",
+          translation: "brevemente, rapidamente",
+          example: "Let me explain briefly.",
+          exampleTranslation: "Deixa eu explicar rapidamente.",
+          more: [
+            { label: "Origem", text: "brief (breve) + -ly." },
+          ],
         },
         {
           term: "broad",
@@ -1231,6 +1280,17 @@ export const inglesVocabularioGeral: TopicData = {
             { label: "Adjetivo", text: "cautious = cauteloso.", example: "Be cautious when you deploy on a Friday.", exampleTranslation: "Seja cauteloso quando fizer deploy numa sexta." },
             { label: "Expressão", text: "throw caution to the wind = jogar a cautela pro alto.", example: "She threw caution to the wind and quit her job.", exampleTranslation: "Ela jogou a cautela pro alto e largou o emprego." },
             { label: "Outro sentido", text: "aviso de perigo, em placas.", example: "Caution: wet floor.", exampleTranslation: "Cuidado: piso molhado." },
+          ],
+        },
+        {
+          term: "cave",
+          translation: "caverna / ceder, desabar",
+          example: "They hid in a cave.",
+          exampleTranslation: "Eles se esconderam numa caverna.",
+          conjugation: { base: "cave", past: "caved", participle: "caved", irregular: false },
+          more: [
+            { label: "Phrasal verb", text: "cave in = desabar.", example: "The roof caved in.", exampleTranslation: "O telhado desabou." },
+            { label: "Phrasal verb", text: "cave in = ceder à pressão.", example: "He finally caved in.", exampleTranslation: "Ele finalmente cedeu." },
           ],
         },
         {
@@ -1565,6 +1625,15 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "crowd",
+          translation: "multidão, público",
+          example: "A crowd gathered in the square.",
+          exampleTranslation: "Uma multidão se reuniu na praça.",
+          more: [
+            { label: "Adjetivo", text: "crowded = lotado.", example: "The bus is crowded.", exampleTranslation: "O ônibus tá lotado." },
+          ],
+        },
+        {
           term: "cumbersome",
           translation: "trabalhoso, desajeitado, pesado",
           example: "OAuth is cumbersome for developers.",
@@ -1703,8 +1772,9 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Fechado!",
           conjugation: { base: "deal", past: "dealt", participle: "dealt", irregular: true },
           more: [
-            { label: "Expressão", text: "a big deal = algo importante.", example: "Don't worry about being late, it's not a big deal.", exampleTranslation: "Não se preocupa com o atraso, não é nada demais." },
             { label: "Verbo", text: "deal with = lidar com.", example: "I'll deal with it.", exampleTranslation: "Eu resolvo isso." },
+            { label: "Expressão", text: "a big deal = algo importante.", example: "Passing the exam was a big deal for her.", exampleTranslation: "Passar na prova foi algo importante pra ela." },
+            { label: "Expressão", text: "it's not a big deal = não é grande coisa. Geralmente usada pra acalmar alguém, dizendo que aquilo não é um problema tão grande.", example: "Don't worry about being late, it's not a big deal.", exampleTranslation: "Não se preocupa com o atraso, não é grande coisa." },
             { label: "Expressão", text: "no big deal = nada demais, sem problema.", example: "“Sorry I'm late!” “No big deal.”", exampleTranslation: "“Desculpa o atraso!” “Sem problema.”" },
           ],
         },
@@ -2018,6 +2088,17 @@ export const inglesVocabularioGeral: TopicData = {
             { label: "Outro sentido", text: "um dos dois, qualquer um dos dois.", example: "You can use either token.", exampleTranslation: "Você pode usar qualquer um dos dois tokens." },
             { label: "Oposto", text: "neither = nenhum dos dois." },
             { label: "Expressão", text: "either way = de qualquer jeito.", example: "Either way, we need to leave.", exampleTranslation: "De qualquer jeito, precisamos sair." },
+          ],
+        },
+        {
+          term: "elder",
+          translation: "os mais velhos, ancião",
+          example: "The elders of the village decided.",
+          exampleTranslation: "Os anciãos da vila decidiram.",
+          more: [
+            { label: "Outro sentido", text: "elder = presbítero, ancião (cargo na igreja).", example: "He was ordained as an elder of the church.", exampleTranslation: "Ele foi ordenado presbítero da igreja." },
+            { label: "Adjetivo", text: "elder = mais velho (entre irmãos).", example: "My elder sister lives abroad.", exampleTranslation: "Minha irmã mais velha mora fora." },
+            { label: "Uso", text: "Mais respeitoso que old people.", example: "We should listen to our elders.", exampleTranslation: "A gente devia ouvir os mais velhos." },
           ],
         },
         {
@@ -2432,6 +2513,16 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "O checkout é um fluxo em várias etapas: carrinho, endereço, pagamento.",
         },
         {
+          term: "folks",
+          translation: "pessoal, gente (informal)",
+          example: "Hey, folks, let's get started.",
+          exampleTranslation: "Pessoal, vamos começar.",
+          more: [
+            { label: "Outro sentido", text: "my folks = meus pais, minha família.", example: "I'm visiting my folks this weekend.", exampleTranslation: "Vou visitar meus pais no fim de semana." },
+            { label: "Uso", text: "Mais calorosa que people." },
+          ],
+        },
+        {
           term: "for instance",
           translation: "por exemplo",
           example: "For instance, Twitter offers three scope levels.",
@@ -2637,6 +2728,17 @@ export const inglesVocabularioGeral: TopicData = {
           translation: "reunião, encontro",
           example: "There was a small gathering at my house.",
           exampleTranslation: "Teve um encontro pequeno lá em casa.",
+        },
+        {
+          term: "geezer",
+          translation: "velhote; cara, sujeito (informal)",
+          british: true,
+          example: "Those old geezers sit at the pub all day.",
+          exampleTranslation: "Aqueles velhotes passam o dia no bar.",
+          more: [
+            { label: "Outro sentido", text: "geezer = cara, sujeito.", example: "He's a nice geezer.", exampleTranslation: "Ele é um cara gente boa." },
+            { label: "Uso", text: "Pode ser debochado, mas entre amigos às vezes é carinhoso." },
+          ],
         },
         {
           term: "generally",
@@ -2965,7 +3067,6 @@ export const inglesVocabularioGeral: TopicData = {
           example: "Oh great, what fresh hell is this?",
           exampleTranslation: "Ah, ótimo, que novo inferno é esse?",
           more: [
-            { label: "Expressão", text: "Bloody hell! = Que droga!", example: "Bloody hell, it's freezing out here!", exampleTranslation: "Que droga, tá um gelo aqui fora!" },
             { label: "Expressão", text: "what the hell? = que diabos?", example: "What the hell is going on here?", exampleTranslation: "Que diabos tá acontecendo aqui?" },
           ],
         },
@@ -3058,10 +3159,32 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "holder",
+          translation: "quem segura; portador, titular; suporte",
+          example: "Put your drink in the cup holder.",
+          exampleTranslation: "Coloca sua bebida no porta-copos.",
+          more: [
+            { label: "Expressão", text: "card holder = titular de cartão.", example: "Only the card holder can use it.", exampleTranslation: "Só o titular do cartão pode usar." },
+            { label: "Expressão", text: "record holder = recordista.", example: "She is the world record holder.", exampleTranslation: "Ela é a recordista mundial." },
+            { label: "Origem", text: "hold (segurar) + -er." },
+          ],
+        },
+        {
           term: "hole",
           translation: "buraco",
           example: "Look out! There's a hole in the ground.",
           exampleTranslation: "Cuidado! Tem um buraco no chão.",
+        },
+        {
+          term: "holy",
+          translation: "santo, sagrado",
+          example: "The Bible is a holy book.",
+          exampleTranslation: "A Bíblia é um livro sagrado.",
+          more: [
+            { label: "Expressão", text: "holy hell = caramba!", example: "Holy hell, that's huge!", exampleTranslation: "Caramba, isso é enorme!" },
+            { label: "Expressão", text: "holy cow / holy moly = caramba! (mais leves).", example: "Holy cow, look at that!", exampleTranslation: "Caramba, olha aquilo!" },
+            { label: "Uso", text: "holy hell e holy crap podem soar pesadas pra gente religiosa, então evite na igreja." },
+          ],
         },
         {
           term: "home",
@@ -3869,7 +3992,6 @@ export const inglesVocabularioGeral: TopicData = {
           conjugation: { base: "mess", past: "messed", participle: "messed", irregular: false },
           more: [
             { label: "Phrasal verb", text: "mess up = estragar, fazer besteira.", example: "Don't mess up this time.", exampleTranslation: "Não estraga dessa vez." },
-            { label: "Expressão", text: "a bloody mess = uma bagunça dos infernos.", example: "After the party, the kitchen was a bloody mess.", exampleTranslation: "Depois da festa, a cozinha tava uma bagunça dos infernos." },
           ],
         },
         {
@@ -5325,6 +5447,16 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "rogue",
+          translation: "fora de controle, rebelde / trapaceiro",
+          example: "A rogue agent went missing.",
+          exampleTranslation: "Um agente rebelde sumiu.",
+          more: [
+            { label: "Expressão", text: "rogue process = processo fora de controle (em tech).", example: "A rogue process was using all the memory.", exampleTranslation: "Um processo fora de controle tava usando toda a memória." },
+            { label: "Outro sentido", text: "rogue = ladino (classe de RPG).", example: "I always play as a rogue.", exampleTranslation: "Eu sempre jogo de ladino." },
+          ],
+        },
+        {
           term: "rook",
           translation: "torre",
           example: "The rook moves in straight lines.",
@@ -5341,6 +5473,16 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Observação", text: "Não é só 'quarto' (isso é bedroom). Room é qualquer cômodo, e também espaço/margem." },
             { label: "Exemplo", example: "Chop chop! To your rooms!", exampleTranslation: "Anda logo! Pros seus quartos!" },
+          ],
+        },
+        {
+          term: "rough",
+          translation: "áspero, difícil, bruto",
+          example: "I had a rough day.",
+          exampleTranslation: "Tive um dia difícil.",
+          more: [
+            { label: "Outro sentido", text: "rough = áspero.", example: "His hands were rough from work.", exampleTranslation: "As mãos dele estavam ásperas do trabalho." },
+            { label: "Outro sentido", text: "rough = aproximado.", example: "Can you give me a rough estimate?", exampleTranslation: "Você me dá uma estimativa aproximada?" },
           ],
         },
         {
@@ -5727,6 +5869,16 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "slave",
+          translation: "escravo",
+          example: "He was sold as a slave.",
+          exampleTranslation: "Ele foi vendido como escravo.",
+          more: [
+            { label: "Substantivo", text: "slavery = escravidão.", example: "Slavery was abolished in Brazil in 1888.", exampleTranslation: "A escravidão foi abolida no Brasil em 1888." },
+            { label: "Verbo", text: "enslave = escravizar.", example: "The people were enslaved for years.", exampleTranslation: "As pessoas foram escravizadas por anos." },
+          ],
+        },
+        {
           term: "sleuth",
           translation: "detetive / investigar",
           example: "The sleuth followed the clues.",
@@ -6092,21 +6244,14 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
-          term: "strategic",
-          translation: "estratégico",
-          example: "a strategic decision",
-          exampleTranslation: "uma decisão estratégica",
-          more: [
-            { label: "Substantivo", text: "strategy = estratégia.", example: "We need a better strategy.", exampleTranslation: "A gente precisa de uma estratégia melhor." },
-            { label: "Oposto", text: "tactical = tático." },
-          ],
-        },
-        {
           term: "strategy",
           translation: "estratégia",
           example: "Good strategy wins long games.",
           exampleTranslation: "Uma boa estratégia ganha partidas longas.",
           more: [
+            { label: "Exemplo", example: "We need a better strategy.", exampleTranslation: "A gente precisa de uma estratégia melhor." },
+            { label: "Adjetivo", text: "strategic = estratégico.", example: "a strategic decision", exampleTranslation: "uma decisão estratégica" },
+            { label: "Oposto", text: "tactical = tático.", example: "a tactical move", exampleTranslation: "um lance tático" },
             { label: "Diferença", text: "strategy é o plano de longo prazo; tactics são as combinações de lances." },
           ],
         },
@@ -6533,6 +6678,17 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Expressão", text: "tired of = cansado de, de saco cheio de.", example: "I’m tired of this crap job.", exampleTranslation: "Estou cansado desse trabalho de merda." },
             { label: "Expressão", text: "dog tired = morto de cansado.", example: "I'm dog tired after work.", exampleTranslation: "Tô morto de cansado depois do trabalho." },
+          ],
+        },
+        {
+          term: "tit",
+          translation: "seio (vulgar)",
+          example: "After that ending, I'm tits deep in the feels.",
+          exampleTranslation: "Depois daquele final, tô até o pescoço de emoção.",
+          more: [
+            { label: "Expressão", text: "tits deep in the feels = mergulhado nas emoções, até o pescoço de sentimento. Tits entra como intensificador vulgar." },
+            { label: "Uso", text: "Vulgar. Não use em contexto educado." },
+            { label: "Outro sentido", text: "tit = chapim (pássaro), sem nada de vulgar.", example: "A blue tit landed on the window.", exampleTranslation: "Um chapim-azul pousou na janela." },
           ],
         },
         {
@@ -7251,6 +7407,16 @@ export const inglesVocabularioGeral: TopicData = {
             { label: "Expressão", text: "widely known = amplamente conhecido.", example: "It's widely known that sugar is bad for you.", exampleTranslation: "É amplamente conhecido que açúcar faz mal." },
             { label: "Expressão", text: "widely adopted = amplamente adotado.", example: "Python is widely adopted in data science.", exampleTranslation: "O Python é amplamente adotado em ciência de dados." },
             { label: "Exemplo", example: "The door isn't wide enough for the couch.", exampleTranslation: "A porta não é larga o suficiente pro sofá." },
+          ],
+        },
+        {
+          term: "wild",
+          translation: "selvagem, louco, intenso",
+          example: "The party was wild.",
+          exampleTranslation: "A festa foi uma loucura.",
+          more: [
+            { label: "Expressão", text: "wild animals = animais selvagens.", example: "Wild animals live in the forest.", exampleTranslation: "Animais selvagens vivem na floresta." },
+            { label: "Gíria", text: "That's wild! = Que loucura! Incrível!", example: "You met him at the airport? That's wild!", exampleTranslation: "Você encontrou ele no aeroporto? Que loucura!" },
           ],
         },
         {
