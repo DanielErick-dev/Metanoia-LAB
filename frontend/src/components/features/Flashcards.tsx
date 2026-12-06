@@ -8,7 +8,7 @@ import { AnswerVerdict, checkAnswer } from "@/lib/answer-match";
 import { normalize } from "@/lib/text-match";
 import { SCENES, SceneConfig, sceneObjectFor } from "./scenes";
 import { SpeakButton } from "./SpeakButton";
-import { SceneZoom } from "./SceneZoom";
+import { CardImage } from "./CardImage";
 import { Fireworks } from "./Fireworks";
 import styles from "./Flashcards.module.css";
 
@@ -17,6 +17,7 @@ interface FlashcardsProps {
   accent: string;
   storageKey: string;
   scene?: TopicData["scene"];
+  images?: Record<string, string>;
 }
 
 interface CardState {
@@ -172,7 +173,7 @@ function sessionLabel(mode: Mode, difficulty: Difficulty | undefined): string {
   return difficulty === "hard" ? `${MODE_LABEL[mode]} · Difícil` : MODE_LABEL[mode];
 }
 
-export function Flashcards({ cards, accent, storageKey, scene }: FlashcardsProps) {
+export function Flashcards({ cards, accent, storageKey, scene, images = {} }: FlashcardsProps) {
   const historyKey = `${storageKey}:history`;
   const sceneConfig = scene ? SCENES[scene] : undefined;
   const [started, setStarted] = useState(false);
@@ -438,7 +439,11 @@ export function Flashcards({ cards, accent, storageKey, scene }: FlashcardsProps
         return h.correct / h.total > acc.correct / acc.total ? h : acc;
       }, null);
     const difficulties: { id: Difficulty; label: string; hint: string }[] = [
-      { id: "easy", label: "Fácil", hint: "Palavra em inglês, opções em português" },
+      {
+        id: "easy",
+        label: "Fácil",
+        hint: sceneConfig ? "Palavra em inglês com a imagem; opções em português" : "Palavra em inglês, opções em português",
+      },
       {
         id: "hard",
         label: "Difícil",
@@ -448,9 +453,13 @@ export function Flashcards({ cards, accent, storageKey, scene }: FlashcardsProps
       },
     ];
     return (
-      <div className="rounded-3xl border p-5 sm:p-8" style={{ ...stageStyle, ...SANS }}>
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <div>
+      <div
+        className="rounded-3xl border p-5 sm:p-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10"
+        style={{ ...stageStyle, ...SANS }}
+      >
+        <div className="lg:border-r lg:border-[#2a2420] lg:pr-10">
+          <div className="flex flex-wrap items-end justify-between gap-4 lg:block">
+            <div>
             <p className="text-4xl font-semibold text-white" style={SERIF}>
               {cards.length}
               <span className="text-lg text-stone-400 font-normal ml-2">{cards.length === 1 ? "cartão" : "cartões"}</span>
@@ -459,106 +468,109 @@ export function Flashcards({ cards, accent, storageKey, scene }: FlashcardsProps
               Repetição espaçada: você revê cada cartão pouco antes de esquecer. O que você erra volta mais cedo.
             </p>
           </div>
-          {audioButton}
-        </div>
-
-        <p className="text-xs tracking-widest uppercase mb-3" style={{ color: accent }}>
-          Como praticar
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
-          {MODES.map((m) => {
-            const active = loaded && mode === m.id;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => chooseMode(m.id)}
-                aria-pressed={active}
-                className={`${styles.option} cursor-pointer text-left p-4 rounded-2xl border flex sm:flex-col gap-3`}
-                style={
-                  active
-                    ? { borderColor: accent, backgroundColor: `${accent}14` }
-                    : { borderColor: "#2e2925", backgroundColor: "#1a161380" }
-                }
-              >
-                <span
-                  className="shrink-0 w-9 h-9 rounded-xl grid place-items-center"
-                  style={{ color: active ? "#17110c" : accent, backgroundColor: active ? accent : `${accent}18` }}
-                >
-                  <m.Icon size={18} />
-                </span>
-                <span>
-                  <span className="block text-sm font-medium" style={{ color: active ? accent : "#e7e5e4" }}>
-                    {m.label}
-                  </span>
-                  <span className="block text-xs text-stone-500 mt-1">{m.hint}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <p className="text-xs tracking-widest uppercase mb-3" style={{ color: accent }}>
-          Dificuldade
-        </p>
-        <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl border border-[#2e2925] bg-[#120f0d] mb-8" role="radiogroup" aria-label="Dificuldade">
-          {difficulties.map((d) => {
-            const active = loaded && difficulty === d.id;
-            return (
-              <button
-                key={d.id}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => chooseDifficulty(d.id)}
-                className="cursor-pointer text-left px-4 py-3 rounded-xl transition-colors"
-                style={active ? { backgroundColor: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}70` } : undefined}
-              >
-                <span className="flex items-center gap-2 text-sm font-medium" style={{ color: active ? accent : "#e7e5e4" }}>
-                  {d.id === "hard" && sceneConfig && <ImageIcon size={14} />}
-                  {d.label}
-                </span>
-                <span className="block text-xs text-stone-500 mt-1 leading-relaxed">{d.hint}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <button onClick={() => handleStart()} className={`${pillClass} w-full sm:w-auto`} style={solidStyle}>
-          Começar
-        </button>
-
-        {history.length > 0 && (
-          <div className="border-t border-[#2a2420] mt-8 pt-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-              <p className="text-xs text-stone-500 tracking-widest uppercase">Seus resultados</p>
-              {best && (
-                <p className="text-xs text-stone-500">
-                  Melhor em {sessionLabel(mode, difficulty)}:{" "}
-                  <span style={{ color: accent }}>{Math.round((best.correct / best.total) * 100)}%</span>
-                </p>
-              )}
-            </div>
-            <ul className="space-y-2">
-              {history.slice(0, 5).map((h) => {
-                const pct = Math.round((h.correct / h.total) * 100);
-                return (
-                  <li key={h.date} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 text-sm">
-                    <span className="text-stone-500 truncate">
-                      {formatDate(h.date)} · {sessionLabel(h.mode, h.difficulty)}
-                    </span>
-                    <span className="text-stone-300 tabular-nums">
-                      {h.correct}/{h.total} · {pct}%
-                    </span>
-                    <span className="col-span-2 h-1 rounded-full bg-[#221d19] overflow-hidden">
-                      <span className="block h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: `${accent}90` }} />
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="lg:mt-5">{audioButton}</div>
           </div>
-        )}
+
+          {history.length > 0 && (
+            <div className="border-t border-[#2a2420] mt-8 pt-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                <p className="text-xs text-stone-500 tracking-widest uppercase">Seus resultados</p>
+                {best && (
+                  <p className="text-xs text-stone-500">
+                    Melhor em {sessionLabel(mode, difficulty)}:{" "}
+                    <span style={{ color: accent }}>{Math.round((best.correct / best.total) * 100)}%</span>
+                  </p>
+                )}
+              </div>
+              <ul className="space-y-2">
+                {history.slice(0, 5).map((h) => {
+                  const pct = Math.round((h.correct / h.total) * 100);
+                  return (
+                    <li key={h.date} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 text-sm">
+                      <span className="text-stone-500 truncate">
+                        {formatDate(h.date)} · {sessionLabel(h.mode, h.difficulty)}
+                      </span>
+                      <span className="text-stone-300 tabular-nums">
+                        {h.correct}/{h.total} · {pct}%
+                      </span>
+                      <span className="col-span-2 h-1 rounded-full bg-[#221d19] overflow-hidden">
+                        <span className="block h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: `${accent}90` }} />
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <div>
+          <p className="text-xs tracking-widest uppercase mb-3" style={{ color: accent }}>
+            Como praticar
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+            {MODES.map((m) => {
+              const active = loaded && mode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => chooseMode(m.id)}
+                  aria-pressed={active}
+                  className={`${styles.option} cursor-pointer text-left p-4 rounded-2xl border flex sm:flex-col gap-3`}
+                  style={
+                    active
+                      ? { borderColor: accent, backgroundColor: `${accent}14` }
+                      : { borderColor: "#2e2925", backgroundColor: "#1a161380" }
+                  }
+                >
+                  <span
+                    className="shrink-0 w-9 h-9 rounded-xl grid place-items-center"
+                    style={{ color: active ? "#17110c" : accent, backgroundColor: active ? accent : `${accent}18` }}
+                  >
+                    <m.Icon size={18} />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-medium" style={{ color: active ? accent : "#e7e5e4" }}>
+                      {m.label}
+                    </span>
+                    <span className="block text-xs text-stone-500 mt-1">{m.hint}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="text-xs tracking-widest uppercase mb-3" style={{ color: accent }}>
+            Dificuldade
+          </p>
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl border border-[#2e2925] bg-[#120f0d] mb-8" role="radiogroup" aria-label="Dificuldade">
+            {difficulties.map((d) => {
+              const active = loaded && difficulty === d.id;
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => chooseDifficulty(d.id)}
+                  className="cursor-pointer text-left px-4 py-3 rounded-xl transition-colors"
+                  style={active ? { backgroundColor: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}70` } : undefined}
+                >
+                  <span className="flex items-center gap-2 text-sm font-medium" style={{ color: active ? accent : "#e7e5e4" }}>
+                    {d.id === "hard" && sceneConfig && <ImageIcon size={14} />}
+                    {d.label}
+                  </span>
+                  <span className="block text-xs text-stone-500 mt-1 leading-relaxed">{d.hint}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button onClick={() => handleStart()} className={`${pillClass} w-full sm:w-auto`} style={solidStyle}>
+            Começar
+          </button>
+        </div>
       </div>
     );
   }
@@ -655,7 +667,7 @@ export function Flashcards({ cards, accent, storageKey, scene }: FlashcardsProps
 
   const card = current.card;
   const correctCount = Object.values(firstTry).filter(Boolean).length;
-  const showImage = hard && sceneConfig && scene && !noImage[card.id];
+  const hasImage = Boolean(sceneConfig && scene && !noImage[card.id]);
   const result = answer ? (answer.verdict === "wrong" ? "wrong" : "right") : undefined;
   const expected = expectedOf(card);
 
@@ -703,203 +715,217 @@ export function Flashcards({ cards, accent, storageKey, scene }: FlashcardsProps
           />
         </div>
 
-        <div
-          key={`${index}-${card.id}`}
-          data-result={result}
-          className={`${styles.card} rounded-2xl border p-4 sm:p-8 min-h-56 flex flex-col items-center justify-center text-center`}
-          style={{
-            borderColor: result === "right" ? `${RIGHT}70` : result === "wrong" ? `${WRONG}60` : "#2e2925",
-            background: "linear-gradient(180deg, #1c1814, #161310)",
-            boxShadow: "inset 0 1px 0 #ffffff08",
-          }}
-        >
-          {showImage ? (
-            <div className="w-full max-w-xl">
-              <SceneZoom kind={scene} term={card.front} onMissing={markNoImage} />
-              {!revealed && <p className="mt-4 text-sm text-stone-400">Que palavra é essa em inglês?</p>}
-            </div>
-          ) : hard ? (
-            <div className={styles.rise}>
-              <p className="text-xs tracking-widest uppercase text-stone-500 mb-2">Em inglês</p>
-              <p className="text-2xl sm:text-3xl text-stone-100 break-words" style={SERIF}>
-                {card.translation}
-              </p>
-            </div>
-          ) : (
-            <div className={`${styles.rise} flex items-center gap-3`}>
-              <p className="text-3xl sm:text-4xl text-stone-50 break-words" style={SERIF}>
-                {card.front}
-              </p>
-              <SpeakButton text={card.front} accent={accent} />
-            </div>
-          )}
-
-          {revealed && (
-            <div className={`${styles.rise} w-full border-t border-[#2e2925] pt-5 mt-5 space-y-4`}>
-              {hard ? (
-                <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
-                  <span className="text-3xl text-stone-50" style={SERIF}>
+        <div className="grid gap-4 lg:gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
+          <div
+            key={`${index}-${card.id}`}
+            data-result={result}
+            className={`${styles.card} rounded-2xl border p-4 sm:p-6 min-h-56 flex flex-col items-center justify-center text-center`}
+            style={{
+              borderColor: result === "right" ? `${RIGHT}70` : result === "wrong" ? `${WRONG}60` : "#2e2925",
+              background: "linear-gradient(180deg, #1c1814, #161310)",
+              boxShadow: "inset 0 1px 0 #ffffff08",
+            }}
+          >
+            {hasImage && scene && hard ? (
+              <div className="w-full max-w-xl">
+                <CardImage kind={scene} term={card.front} images={images} onMissing={markNoImage} />
+                {!revealed && <p className="mt-4 text-sm text-stone-400">Que palavra é essa em inglês?</p>}
+              </div>
+            ) : hasImage && scene ? (
+              <div className={`${styles.rise} w-full max-w-xl`}>
+                <CardImage kind={scene} term={card.front} images={images} onMissing={markNoImage} />
+                <div className="mt-4 flex items-center justify-center gap-3">
+                  <p className="text-3xl sm:text-4xl text-stone-50 break-words" style={SERIF}>
                     {card.front}
-                  </span>
+                  </p>
                   <SpeakButton text={card.front} accent={accent} />
-                  <span className="text-lg" style={{ color: accent, ...SERIF }}>
-                    {card.translation}
-                  </span>
                 </div>
-              ) : (
-                <p className="text-xl" style={{ color: accent, ...SERIF }}>
+              </div>
+            ) : hard ? (
+              <div className={styles.rise}>
+                <p className="text-xs tracking-widest uppercase text-stone-500 mb-2">Em inglês</p>
+                <p className="text-2xl sm:text-3xl text-stone-100 break-words" style={SERIF}>
                   {card.translation}
                 </p>
-              )}
-              {card.note && <p className="text-sm text-stone-500 leading-relaxed">{card.note}</p>}
-              {card.example && (
-                <div className="pl-4 border-l-2 text-left" style={{ borderColor: `${accent}50` }}>
-                  <p className="italic text-stone-300 leading-relaxed flex items-baseline gap-2">
-                    <span>“{card.example}”</span>
-                    <SpeakButton text={card.example} accent={accent} />
-                  </p>
-                  {card.exampleTranslation && <p className="text-sm text-stone-500 mt-1">{card.exampleTranslation}</p>}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        {answer && mode !== "flip" && (
-          <div
-            className={`${styles.rise} mt-4 rounded-xl px-4 py-3 text-sm flex flex-wrap items-center gap-x-4 gap-y-2`}
-            style={
-              answer.verdict === "wrong"
-                ? { color: WRONG, backgroundColor: `${WRONG}10` }
-                : { color: RIGHT, backgroundColor: `${RIGHT}10` }
-            }
-          >
-            {answer.verdict === "correct" && (
-              <span className="inline-flex items-center gap-2">
-                <Check size={16} /> Acertou!
-              </span>
+              </div>
+            ) : (
+              <div className={`${styles.rise} flex items-center gap-3`}>
+                <p className="text-3xl sm:text-4xl text-stone-50 break-words" style={SERIF}>
+                  {card.front}
+                </p>
+                <SpeakButton text={card.front} accent={accent} />
+              </div>
             )}
-            {answer.verdict === "close" && <span>Quase perfeito, conta como acerto. Confira a grafia acima.</span>}
-            {answer.verdict === "wrong" && answer.skipped && (
-              <span className="text-stone-300">Sem problema: era «{expected}». Esse volta daqui a pouco.</span>
-            )}
-            {answer.verdict === "wrong" && !answer.skipped && <span>Não foi dessa vez: era «{expected}».</span>}
-            {answer.verdict === "wrong" && !answer.skipped && mode === "type" && (
-              <button
-                type="button"
-                onClick={overrideAsCorrect}
-                className="cursor-pointer text-xs text-stone-400 hover:text-stone-100 underline underline-offset-4"
-              >
-                Minha resposta também está certa
-              </button>
-            )}
-          </div>
-        )}
 
-        <div className="mt-4 flex justify-end">{audioButton}</div>
-
-        {mode === "choice" && (
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {current.options.map((option, i) => {
-              const isCorrect = option.value === expected;
-              const isPicked = answer?.picked === option.value;
-              let style: CSSProperties = { borderColor: "#2e2925", color: "#e7e5e4", backgroundColor: "#1a161399" };
-              if (answer && isCorrect) style = { borderColor: RIGHT, color: RIGHT, backgroundColor: `${RIGHT}12` };
-              else if (answer && isPicked) style = { borderColor: WRONG, color: WRONG, backgroundColor: `${WRONG}12` };
-              else if (answer) style = { borderColor: "#26211d", color: "#6b635c", backgroundColor: "transparent" };
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  disabled={answer !== null}
-                  onClick={() => handlePick(option.value)}
-                  className={`${styles.option} cursor-pointer disabled:cursor-default text-left px-4 py-3 rounded-xl border hover:enabled:border-stone-500 flex items-center gap-3`}
-                  style={style}
-                >
-                  <span
-                    className="shrink-0 w-6 h-6 rounded-md border grid place-items-center text-[11px] tabular-nums"
-                    style={{ borderColor: "currentColor", opacity: 0.55 }}
-                  >
-                    {answer && isCorrect ? <Check size={13} /> : answer && isPicked ? <X size={13} /> : i + 1}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm leading-relaxed" style={hard ? SERIF : undefined}>
-                      {option.value}
+            {revealed && (
+              <div className={`${styles.rise} w-full border-t border-[#2e2925] pt-4 mt-4 space-y-3`}>
+                {hard ? (
+                  <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+                    <span className="text-3xl text-stone-50" style={SERIF}>
+                      {card.front}
                     </span>
-                    {answer && <span className="block text-xs text-stone-500 mt-0.5">{option.hint}</span>}
-                  </span>
-                </button>
-              );
-            })}
+                    <SpeakButton text={card.front} accent={accent} />
+                    <span className="text-lg" style={{ color: accent, ...SERIF }}>
+                      {card.translation}
+                    </span>
+                  </div>
+                ) : (
+                  <p className="text-xl" style={{ color: accent, ...SERIF }}>
+                    {card.translation}
+                  </p>
+                )}
+                {card.note && <p className="text-sm text-stone-500 leading-relaxed">{card.note}</p>}
+                {card.example && (
+                  <div className="pl-4 border-l-2 text-left" style={{ borderColor: `${accent}50` }}>
+                    <p className="italic text-stone-300 leading-relaxed flex items-baseline gap-2">
+                      <span>“{card.example}”</span>
+                      <SpeakButton text={card.example} accent={accent} />
+                    </p>
+                    {card.exampleTranslation && <p className="text-sm text-stone-500 mt-1">{card.exampleTranslation}</p>}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
-        )}
 
-        {mode === "type" && (
-          <form onSubmit={handleType} className="mt-4">
-            <div className="flex flex-col sm:flex-row gap-3">
-              <input
-                ref={inputRef}
-                value={typed}
-                onChange={(e) => setTyped(e.target.value)}
-                disabled={answer !== null}
-                placeholder={hard ? "Palavra em inglês" : "Tradução em português"}
-                autoComplete="off"
-                autoCapitalize="off"
-                spellCheck={false}
-                className="flex-1 min-w-0 bg-[#120f0d] border rounded-xl px-4 py-3 text-stone-100 placeholder:text-stone-600 outline-none transition-colors focus:border-stone-500"
-                style={{ borderColor: answer?.verdict === "wrong" ? WRONG : answer ? RIGHT : "#3a3430" }}
-              />
-              {!answer && (
-                <button type="submit" disabled={!typed.trim()} className={pillClass} style={solidStyle}>
-                  Responder
+          <div className="flex flex-col">
+            {answer && mode !== "flip" && (
+              <div
+                className={`${styles.rise} mb-4 rounded-xl px-4 py-3 text-sm flex flex-wrap items-center gap-x-4 gap-y-2`}
+                style={
+                  answer.verdict === "wrong"
+                    ? { color: WRONG, backgroundColor: `${WRONG}10` }
+                    : { color: RIGHT, backgroundColor: `${RIGHT}10` }
+                }
+              >
+                {answer.verdict === "correct" && (
+                  <span className="inline-flex items-center gap-2">
+                    <Check size={16} /> Acertou!
+                  </span>
+                )}
+                {answer.verdict === "close" && <span>Quase perfeito, conta como acerto. Confira a grafia acima.</span>}
+                {answer.verdict === "wrong" && answer.skipped && (
+                  <span className="text-stone-300">Sem problema: era «{expected}». Esse volta daqui a pouco.</span>
+                )}
+                {answer.verdict === "wrong" && !answer.skipped && <span>Não foi dessa vez: era «{expected}».</span>}
+                {answer.verdict === "wrong" && !answer.skipped && mode === "type" && (
+                  <button
+                    type="button"
+                    onClick={overrideAsCorrect}
+                    className="cursor-pointer text-xs text-stone-400 hover:text-stone-100 underline underline-offset-4"
+                  >
+                    Minha resposta também está certa
+                  </button>
+                )}
+              </div>
+            )}
+
+            <div className="flex justify-end lg:order-last lg:mt-6">{audioButton}</div>
+
+            {mode === "choice" && (
+              <div className="mt-4 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                {current.options.map((option, i) => {
+                  const isCorrect = option.value === expected;
+                  const isPicked = answer?.picked === option.value;
+                  let style: CSSProperties = { borderColor: "#2e2925", color: "#e7e5e4", backgroundColor: "#1a161399" };
+                  if (answer && isCorrect) style = { borderColor: RIGHT, color: RIGHT, backgroundColor: `${RIGHT}12` };
+                  else if (answer && isPicked) style = { borderColor: WRONG, color: WRONG, backgroundColor: `${WRONG}12` };
+                  else if (answer) style = { borderColor: "#26211d", color: "#6b635c", backgroundColor: "transparent" };
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      disabled={answer !== null}
+                      onClick={() => handlePick(option.value)}
+                      className={`${styles.option} cursor-pointer disabled:cursor-default text-left px-4 py-3 rounded-xl border hover:enabled:border-stone-500 flex items-center gap-3`}
+                      style={style}
+                    >
+                      <span
+                        className="shrink-0 w-6 h-6 rounded-md border grid place-items-center text-[11px] tabular-nums"
+                        style={{ borderColor: "currentColor", opacity: 0.55 }}
+                      >
+                        {answer && isCorrect ? <Check size={13} /> : answer && isPicked ? <X size={13} /> : i + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm leading-relaxed" style={hard ? SERIF : undefined}>
+                          {option.value}
+                        </span>
+                        {answer && <span className="block text-xs text-stone-500 mt-0.5">{option.hint}</span>}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {mode === "type" && (
+              <form onSubmit={handleType} className="mt-4 lg:mt-0">
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
+                  <input
+                    ref={inputRef}
+                    value={typed}
+                    onChange={(e) => setTyped(e.target.value)}
+                    disabled={answer !== null}
+                    placeholder={hard ? "Palavra em inglês" : "Tradução em português"}
+                    autoComplete="off"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                    className="flex-1 min-w-0 bg-[#120f0d] border rounded-xl px-4 py-3 text-stone-100 placeholder:text-stone-600 outline-none transition-colors focus:border-stone-500"
+                    style={{ borderColor: answer?.verdict === "wrong" ? WRONG : answer ? RIGHT : "#3a3430" }}
+                  />
+                  {!answer && (
+                    <button type="submit" disabled={!typed.trim()} className={pillClass} style={solidStyle}>
+                      Responder
+                    </button>
+                  )}
+                </div>
+              </form>
+            )}
+
+            {mode !== "flip" && !answer && (
+              <div className="mt-4 flex justify-center">
+                <button
+                  type="button"
+                  onClick={handleSkip}
+                  className="cursor-pointer text-sm text-stone-500 hover:text-stone-200 transition-colors px-4 py-2 rounded-full border border-transparent hover:border-[#3a3430]"
+                >
+                  Não sei
+                  {mode === "choice" && <span className="hidden sm:inline text-xs text-stone-600 ml-2">(tecla 0)</span>}
+                </button>
+              </div>
+            )}
+
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              {mode === "flip" && !flipped && (
+                <button onClick={() => setFlipped(true)} className={pillClass} style={solidStyle}>
+                  Virar cartão
+                </button>
+              )}
+              {mode === "flip" && flipped && (
+                <>
+                  <button
+                    onClick={() => handleFlipGrade(false)}
+                    className={pillClass}
+                    style={{ color: WRONG, borderColor: `${WRONG}40`, backgroundColor: `${WRONG}12` }}
+                  >
+                    Não lembrei
+                  </button>
+                  <button
+                    onClick={() => handleFlipGrade(true)}
+                    className={pillClass}
+                    style={{ color: RIGHT, borderColor: `${RIGHT}40`, backgroundColor: `${RIGHT}12` }}
+                  >
+                    Lembrei
+                  </button>
+                </>
+              )}
+              {mode !== "flip" && answer && (
+                <button ref={nextRef} onClick={() => advance(answer.verdict !== "wrong")} className={pillClass} style={solidStyle}>
+                  Próximo →
                 </button>
               )}
             </div>
-          </form>
-        )}
-
-        {mode !== "flip" && !answer && (
-          <div className="mt-4 flex justify-center">
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="cursor-pointer text-sm text-stone-500 hover:text-stone-200 transition-colors px-4 py-2 rounded-full border border-transparent hover:border-[#3a3430]"
-            >
-              Não sei
-              {mode === "choice" && <span className="hidden sm:inline text-xs text-stone-600 ml-2">(tecla 0)</span>}
-            </button>
           </div>
-        )}
-
-        <div className="mt-5 flex flex-wrap justify-center gap-3">
-          {mode === "flip" && !flipped && (
-            <button onClick={() => setFlipped(true)} className={pillClass} style={solidStyle}>
-              Virar cartão
-            </button>
-          )}
-          {mode === "flip" && flipped && (
-            <>
-              <button
-                onClick={() => handleFlipGrade(false)}
-                className={pillClass}
-                style={{ color: WRONG, borderColor: `${WRONG}40`, backgroundColor: `${WRONG}12` }}
-              >
-                Não lembrei
-              </button>
-              <button
-                onClick={() => handleFlipGrade(true)}
-                className={pillClass}
-                style={{ color: RIGHT, borderColor: `${RIGHT}40`, backgroundColor: `${RIGHT}12` }}
-              >
-                Lembrei
-              </button>
-            </>
-          )}
-          {mode !== "flip" && answer && (
-            <button ref={nextRef} onClick={() => advance(answer.verdict !== "wrong")} className={pillClass} style={solidStyle}>
-              Próximo →
-            </button>
-          )}
         </div>
       </div>
     </div>
