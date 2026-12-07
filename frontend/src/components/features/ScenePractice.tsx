@@ -11,33 +11,29 @@ const SANS = { fontFamily: "var(--font-dm-sans), sans-serif" };
 const SERIF = { fontFamily: "var(--font-lora), Georgia, serif" };
 const NEXT_DELAY = 1600;
 
-type Clue = "en" | "pt" | "audio";
-type Mode = "mix" | Clue;
+type Clue = "word" | "audio";
 type Exercise = "objects" | "actions";
 type Phase = "setup" | "playing" | "done";
 type Feedback = { kind: "wrong"; term: string } | { kind: "right" } | { kind: "reveal" } | null;
+type Toast = { id: number; tone: "right" | "wrong" | "reveal"; text: string };
 
 interface Item {
   key: string;
   prompt: string;
-  translation: string;
   answers: string[];
   action: string | null;
 }
 
 interface Round {
   queue: Item[];
-  clues: Clue[];
   index: number;
   misses: number;
   firstTry: number;
   missed: Item[];
 }
 
-const MODES: { value: Mode; label: string; note: string }[] = [
-  { value: "mix", label: "Misturado", note: "Ora a palavra em inglês, ora em português" },
-  { value: "en", label: "Inglês", note: "A palavra em inglês, com a pronúncia" },
-  { value: "pt", label: "Português", note: "A tradução, você lembra o objeto" },
+const CLUES: { value: Clue; label: string; note: string }[] = [
+  { value: "word", label: "Palavra", note: "A palavra em inglês na tela; a voz confirma quando você acerta" },
   { value: "audio", label: "Só áudio", note: "Difícil: só a voz, sem a palavra" },
 ];
 
@@ -57,14 +53,11 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
-function clueFor(mode: Mode): Clue {
-  if (mode !== "mix") return mode;
-  return Math.random() < 0.5 ? "en" : "pt";
-}
-
-function announce(item: Item, clue: Clue) {
-  if (clue !== "pt") speak(item.prompt);
-}
+const TOAST_STYLE: Record<Toast["tone"], { icon: string; color: string; border: string }> = {
+  right: { icon: "✓", color: "#34d399", border: "#34d39966" },
+  wrong: { icon: "✕", color: "#f87171", border: "#f8717166" },
+  reveal: { icon: "↓", color: "#fbbf24", border: "#fbbf2466" },
+};
 
 function Highlight({ text, word, accent }: { text: string; word: string; accent: string }) {
   const at = text.toLowerCase().indexOf(word.toLowerCase());
@@ -114,13 +107,13 @@ export function ScenePractice({
   const startButton = useRef<HTMLButtonElement>(null);
   const [phase, setPhase] = useState<Phase>("setup");
   const [exercise, setExercise] = useState<Exercise>("objects");
-  const [mode, setMode] = useState<Mode>("mix");
+  const [clue, setClue] = useState<Clue>("word");
+  const [toast, setToast] = useState<Toast | null>(null);
   const [size, setSize] = useState(10);
   const [round, setRound] = useState<Round | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);
 
   const target = round && phase === "playing" ? round.queue[round.index] : null;
-  const clue = round && phase === "playing" ? round.clues[round.index] : null;
   const isRepeat = round !== null && target !== null && round.queue.indexOf(target) < round.index;
   const isMission = exercise === "actions";
   const heading = isMission ? "Ações" : "Where is…?";
@@ -152,9 +145,15 @@ export function ScenePractice({
     if (phase === "setup") startButton.current?.focus();
   }, [phase]);
 
-  function translationOf(term: string) {
-    return entries.find((item) => item.term === term)?.translation ?? "";
+  function notify(tone: Toast["tone"], text: string) {
+    setToast({ id: Date.now(), tone, text });
   }
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), toast.tone === "reveal" ? 2800 : 1700);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   function buildPool(): Item[] {
     const onScreen = new Set(
@@ -166,7 +165,6 @@ export function ScenePractice({
         .map((mission) => ({
           key: mission.verb,
           prompt: mission.sentence,
-          translation: mission.translation,
           answers: mission.answers.filter((answer) => onScreen.has(answer)),
           action: config.actions.has(mission.verb) ? mission.verb : null,
         }));
@@ -177,7 +175,6 @@ export function ScenePractice({
       .map((entry) => ({
         key: entry.term,
         prompt: entry.term,
-        translation: entry.translation,
         answers: [entry.term],
         action: sceneActionFor(config, entry.term),
       }));
@@ -185,11 +182,11 @@ export function ScenePractice({
 
   function start() {
     const queue = shuffle(buildPool()).slice(0, size);
-    const clues = queue.map(() => clueFor(mode));
-    setRound({ queue, clues, index: 0, misses: 0, firstTry: 0, missed: [] });
+    setRound({ queue, index: 0, misses: 0, firstTry: 0, missed: [] });
     setFeedback(null);
+    setToast(null);
     setPhase("playing");
-    announce(queue[0], clues[0]);
+    if (clue === "audio" && queue[0]) speak(queue[0].prompt);
   }
 
   function advance() {
@@ -201,7 +198,7 @@ export function ScenePractice({
       return;
     }
     setRound({ ...round, index, misses: 0 });
-    announce(round.queue[index], round.clues[index]);
+    if (clue === "audio") speak(round.queue[index].prompt);
   }
 
   const advanceRef = useRef(advance);
@@ -218,7 +215,8 @@ export function ScenePractice({
   function choose(term: string) {
     if (!round || !target || revealed) return;
     if (target.answers.includes(term)) {
-      speak(target.prompt);
+      if (clue === "word") speak(target.prompt);
+      notify("right", `Correct! ${term}`);
       const firstTry = round.misses === 0 && !isRepeat && !round.missed.includes(target);
       setRound({ ...round, firstTry: round.firstTry + (firstTry ? 1 : 0) });
       setFeedback({ kind: "right" });
@@ -228,21 +226,22 @@ export function ScenePractice({
     const missed = round.missed.includes(target) ? round.missed : [...round.missed, target];
     if (misses >= 2) {
       const queue = isRepeat ? round.queue : [...round.queue, target];
-      const clues = isRepeat ? round.clues : [...round.clues, clueFor(mode)];
-      setRound({ ...round, misses, missed, queue, clues });
+      setRound({ ...round, misses, missed, queue });
       setFeedback({ kind: "reveal" });
+      notify("reveal", isMission ? `Use: ${target.answers.join(" or ")}` : `Here it is: ${target.prompt}`);
       centerOn(scroller.current, config, target.answers[0], true);
       return;
     }
     setRound({ ...round, misses, missed });
     setFeedback({ kind: "wrong", term });
+    notify("wrong", `Not this one: ${term}`);
   }
 
   const active = revealed && target ? target.answers[0] : feedback?.kind === "wrong" ? feedback.term : null;
   const action = feedback?.kind === "right" && target ? target.action : null;
   const total = round ? new Set(round.queue.map((item) => item.key)).size : 0;
   const position = round ? Math.min(round.index + 1, round.queue.length) : 0;
-  const showWord = clue === "en" || revealed;
+  const showWord = clue === "word" || revealed;
 
   return (
     <div
@@ -259,7 +258,7 @@ export function ScenePractice({
         <div className="flex items-center gap-4">
           {phase === "playing" && round && (
             <span className="text-xs uppercase tracking-[0.14em] text-stone-400">
-              {isRepeat ? "De novo" : `${position} de ${round.queue.length}`} · {round.firstTry} de primeira
+              {isRepeat ? "Again" : `${position} / ${round.queue.length}`} · {round.firstTry} first try
             </span>
           )}
           <button
@@ -274,25 +273,19 @@ export function ScenePractice({
       </div>
 
       {phase === "playing" && round && target && (
-        <div aria-live="polite" className="px-4 sm:px-8 pt-5 pb-4 flex flex-col items-center text-center gap-2 min-h-[9.5rem]">
-          <span className="text-sm text-stone-400">
-            {isMission ? (clue === "pt" && !revealed ? "O que você usaria pra…" : "What would you use to…") : clue === "pt" && !revealed ? "Onde está…" : "Where is…"}
-          </span>
+        <div className="px-4 sm:px-8 pt-5 pb-4 flex flex-col items-center text-center gap-2">
+          <span className="text-sm text-stone-400">{isMission ? "What would you use?" : "Where is…"}</span>
           <div className="flex items-center gap-3">
             {showWord ? (
               <span className={`${isMission ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"} font-semibold text-white`} style={SERIF}>
                 {isMission ? <Highlight text={target.prompt} word={target.key} accent={accent} /> : target.prompt}
-              </span>
-            ) : clue === "pt" ? (
-              <span className={`${isMission ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"} font-semibold text-white`} style={SERIF}>
-                {target.translation}
               </span>
             ) : (
               <span className="text-4xl sm:text-5xl font-semibold text-stone-600" style={SERIF}>
                 ? ? ?
               </span>
             )}
-            {clue !== "pt" && (
+            {clue === "audio" && (
               <button
                 type="button"
                 onClick={() => speak(target.prompt)}
@@ -308,36 +301,17 @@ export function ScenePractice({
               </button>
             )}
           </div>
-
-          {feedback === null && (
-            <p className="text-sm text-stone-500">{isMission ? "Clique no que você usaria na cozinha." : "Clique no objeto na cozinha."}</p>
-          )}
-          {feedback?.kind === "wrong" && (
-            <p className="text-stone-300">
-              Não é esse: você clicou em <strong className="text-white">{feedback.term}</strong>
-              {translationOf(feedback.term) && <> ({translationOf(feedback.term)})</>}. Tente de novo.
-            </p>
-          )}
-          {feedback?.kind === "right" && (
-            <p className="text-emerald-400">
-              Isso! <span className="text-stone-300">{target.translation}</span>
-            </p>
-          )}
-          {feedback?.kind === "reveal" && (
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <p className="text-amber-300">
-                {isMission ? `Use: ${target.answers.join(" ou ")}` : "Está destacado na cena"}:{" "}
-                <span className="text-stone-300">{target.translation}</span>. Volta no fim.
-              </p>
-              <button
-                type="button"
-                onClick={advance}
-                className="text-sm font-semibold px-5 py-2 rounded-full cursor-pointer transition-opacity hover:opacity-85"
-                style={{ backgroundColor: accent, color: "#14100c" }}
-              >
-                Próxima
-              </button>
-            </div>
+          {feedback?.kind === "reveal" ? (
+            <button
+              type="button"
+              onClick={advance}
+              className="text-sm font-semibold px-5 py-2 rounded-full cursor-pointer transition-opacity hover:opacity-85"
+              style={{ backgroundColor: accent, color: "#14100c" }}
+            >
+              Next
+            </button>
+          ) : (
+            <p className="text-sm text-stone-500">{isMission ? "Click what you would use." : "Find it in the kitchen."}</p>
           )}
         </div>
       )}
@@ -349,6 +323,23 @@ export function ScenePractice({
           >
             <Scene action={action} />
           </SceneContext.Provider>
+        </div>
+
+        <div aria-live="polite" className="pointer-events-none absolute top-4 inset-x-0 flex justify-center px-4">
+          {toast && (
+            <div
+              key={toast.id}
+              className={`${styles.toast} flex items-center gap-2 px-4 py-2 rounded-full border bg-stone-950/90 shadow-xl text-sm sm:text-base`}
+              style={{ borderColor: TOAST_STYLE[toast.tone].border }}
+            >
+              <span className="font-bold" style={{ color: TOAST_STYLE[toast.tone].color }}>
+                {TOAST_STYLE[toast.tone].icon}
+              </span>
+              <span className="text-stone-100" style={SERIF}>
+                {toast.text}
+              </span>
+            </div>
+          )}
         </div>
 
         {phase !== "playing" && (
@@ -382,9 +373,9 @@ export function ScenePractice({
                   <div>
                     <p className="text-xs uppercase tracking-[0.14em] text-stone-500 mb-2">Pista</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="radiogroup" aria-label="Tipo de pista">
-                      {MODES.map((option) => (
-                        <Choice key={option.value} on={option.value === mode} accent={accent} onClick={() => setMode(option.value)}>
-                          <span className="block text-sm font-semibold" style={{ color: option.value === mode ? accent : "#e7e5e4" }}>
+                      {CLUES.map((option) => (
+                        <Choice key={option.value} on={option.value === clue} accent={accent} onClick={() => setClue(option.value)}>
+                          <span className="block text-sm font-semibold" style={{ color: option.value === clue ? accent : "#e7e5e4" }}>
                             {option.label}
                           </span>
                           <span className="block text-xs text-stone-400 mt-0.5">{option.note}</span>
@@ -433,8 +424,7 @@ export function ScenePractice({
                         {round.missed.map((item) => (
                           <li key={item.key} style={SERIF}>
                             <span className="text-white">{item.prompt}</span>
-                            <span className="text-stone-400"> · {item.translation}</span>
-                            {isMission && <span className="text-stone-500"> ({item.answers.join(" / ")})</span>}
+                            {isMission && <span className="text-stone-500"> · {item.answers.join(" / ")}</span>}
                           </li>
                         ))}
                       </ul>
