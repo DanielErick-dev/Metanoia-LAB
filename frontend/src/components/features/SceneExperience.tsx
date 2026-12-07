@@ -29,10 +29,12 @@ export function SceneExperience({
   kind,
   sections,
   accent,
+  title,
 }: {
   kind: keyof typeof SCENES;
   sections: TopicSection[];
   accent: string;
+  title: string;
 }) {
   const config = SCENES[kind];
   const { Scene } = config;
@@ -45,8 +47,8 @@ export function SceneExperience({
   const entry = entries.find((item) => item.term === selected) ?? entries[0];
 
   useEffect(() => {
-    if (!practicing) centerOn(scroller.current, config, config.firstWord, false);
-  }, [config, practicing]);
+    centerOn(scroller.current, config, config.firstWord, false);
+  }, [config]);
 
   function select(term: string) {
     setSelected(term);
@@ -54,12 +56,11 @@ export function SceneExperience({
     centerOn(scroller.current, config, term, true);
   }
 
-  if (practicing) {
-    return <ScenePractice config={config} entries={entries} accent={accent} onExit={() => setPracticing(false)} />;
-  }
-
   return (
     <div>
+      {practicing && (
+        <ScenePractice config={config} entries={entries} accent={accent} title={title} onExit={() => setPracticing(false)} />
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <p className="text-sm text-stone-400" style={SANS}>
           <span className="lg:hidden">Arraste a cena pros lados e toque num objeto. </span>

@@ -13,7 +13,14 @@ export interface SceneConfig {
   actions: Set<string>;
   standIns: Record<string, string>;
   actionPlaces: Record<string, string>;
-  practice?: { skip: string[] };
+  practice?: { skip: string[]; missions: SceneMission[] };
+}
+
+export interface SceneMission {
+  verb: string;
+  sentence: string;
+  translation: string;
+  answers: string[];
 }
 
 export const SCENES: Record<NonNullable<TopicData["scene"]>, SceneConfig> = {
@@ -76,7 +83,34 @@ export const SCENES: Record<NonNullable<TopicData["scene"]>, SceneConfig> = {
       rinse: "faucet",
       blend: "blender",
     },
-    practice: { skip: ["kitchen"] },
+    practice: {
+      skip: ["kitchen"],
+      missions: [
+        { verb: "boil", sentence: "Boil some water.", translation: "Ferva um pouco de água.", answers: ["pot", "kettle"] },
+        { verb: "cook", sentence: "Cook the rice.", translation: "Cozinhe o arroz.", answers: ["pot", "saucepan"] },
+        { verb: "simmer", sentence: "Let the soup simmer.", translation: "Deixe a sopa cozinhar em fogo baixo.", answers: ["pot", "saucepan"] },
+        { verb: "stir", sentence: "Stir the soup.", translation: "Mexa a sopa.", answers: ["pot", "saucepan"] },
+        { verb: "drain", sentence: "Drain the pasta.", translation: "Escorra o macarrão.", answers: ["pot", "colander"] },
+        { verb: "fry", sentence: "Fry an egg.", translation: "Frite um ovo.", answers: ["pan"] },
+        { verb: "preheat", sentence: "Preheat the oven.", translation: "Preaqueça o forno.", answers: ["oven"] },
+        { verb: "bake", sentence: "Bake a cake.", translation: "Asse um bolo.", answers: ["oven"] },
+        { verb: "roast", sentence: "Roast the chicken.", translation: "Asse o frango.", answers: ["oven"] },
+        { verb: "microwave", sentence: "Microwave the leftovers.", translation: "Esquente as sobras no micro-ondas.", answers: ["microwave"] },
+        { verb: "cut", sentence: "Cut the onion in half.", translation: "Corte a cebola ao meio.", answers: ["knife"] },
+        { verb: "chop", sentence: "Chop the lettuce.", translation: "Pique a alface.", answers: ["knife", "cleaver"] },
+        { verb: "slice", sentence: "Slice the bread.", translation: "Fatie o pão.", answers: ["knife", "slicer"] },
+        { verb: "dice", sentence: "Dice the onion.", translation: "Corte a cebola em cubinhos.", answers: ["knife"] },
+        { verb: "carve", sentence: "Carve the chicken.", translation: "Trinche o frango.", answers: ["knife"] },
+        { verb: "grate", sentence: "Grate the cheese.", translation: "Rale o queijo.", answers: ["grater"] },
+        { verb: "peel", sentence: "Peel the potatoes.", translation: "Descasque as batatas.", answers: ["peeler"] },
+        { verb: "mix", sentence: "Mix the flour and the eggs.", translation: "Misture a farinha e os ovos.", answers: ["bowl", "whisk"] },
+        { verb: "blend", sentence: "Blend the fruit.", translation: "Bata a fruta no liquidificador.", answers: ["blender"] },
+        { verb: "toast", sentence: "Toast the bread.", translation: "Toste o pão.", answers: ["toaster"] },
+        { verb: "wash", sentence: "Wash the dishes.", translation: "Lave a louça.", answers: ["sink"] },
+        { verb: "rinse", sentence: "Rinse the vegetables.", translation: "Enxágue os legumes.", answers: ["faucet", "sink"] },
+        { verb: "dry", sentence: "Dry your hands.", translation: "Seque as mãos.", answers: ["towel", "cloth"] },
+      ],
+    },
   },
   church: {
     Scene: ChurchScene,

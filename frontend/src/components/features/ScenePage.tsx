@@ -69,7 +69,7 @@ export function ScenePage({
           )}
         </div>
 
-        <SceneExperience kind={kind} sections={topic.sections} accent={topic.accent} />
+        <SceneExperience kind={kind} sections={topic.sections} accent={topic.accent} title={topic.title} />
 
         {relatedTopics.length > 0 && (
           <nav className="mt-14 pt-6 border-t border-stone-800 flex flex-wrap items-center gap-x-5 gap-y-2" style={SANS}>
