@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TopicSection, VocabEntry, VocabMore } from "@/lib/types/topic";
-import { SCENES, SceneConfig, sceneObjectFor } from "./scenes";
+import { SCENES, centerOn } from "./scenes";
+import { ScenePractice } from "./ScenePractice";
 import { SceneContext } from "./SceneSpot";
 import { VocabDetails } from "./VocabDetails";
 import { SpeakButton } from "./SpeakButton";
@@ -24,17 +25,6 @@ function stationOf(sections: TopicSection[], term: string): string {
   return owner?.heading ?? sections[0].heading;
 }
 
-function centerOn(scroller: HTMLDivElement | null, config: SceneConfig, term: string, smooth: boolean) {
-  if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return;
-  const target = scroller.querySelector(`[aria-label="${sceneObjectFor(config, term)}"]`);
-  if (!target) return;
-  const box = target.getBoundingClientRect();
-  const frame = scroller.getBoundingClientRect();
-  const left = scroller.scrollLeft + box.left + box.width / 2 - frame.left - frame.width / 2;
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  scroller.scrollTo({ left, behavior: smooth && !calm ? "smooth" : "auto" });
-}
-
 export function SceneExperience({
   kind,
   sections,
@@ -50,17 +40,22 @@ export function SceneExperience({
   const [selected, setSelected] = useState(config.firstWord);
   const [station, setStation] = useState(() => stationOf(sections, config.firstWord));
   const [showLabels, setShowLabels] = useState(true);
+  const [practicing, setPracticing] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const entry = entries.find((item) => item.term === selected) ?? entries[0];
 
   useEffect(() => {
-    centerOn(scroller.current, config, config.firstWord, false);
-  }, [config]);
+    if (!practicing) centerOn(scroller.current, config, config.firstWord, false);
+  }, [config, practicing]);
 
   function select(term: string) {
     setSelected(term);
     setStation(stationOf(sections, term));
     centerOn(scroller.current, config, term, true);
+  }
+
+  if (practicing) {
+    return <ScenePractice config={config} entries={entries} accent={accent} onExit={() => setPracticing(false)} />;
   }
 
   return (
@@ -71,15 +66,27 @@ export function SceneExperience({
           <span className="hidden lg:inline">Clique num objeto. </span>
           {config.hint}
         </p>
-        <button
-          type="button"
-          onClick={() => setShowLabels((value) => !value)}
-          aria-pressed={showLabels}
-          className="text-xs tracking-wide px-3 py-1.5 rounded-full border border-stone-700 text-stone-300 hover:border-stone-500 cursor-pointer transition-colors"
-          style={SANS}
-        >
-          {showLabels ? "Esconder os nomes" : "Mostrar os nomes"}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowLabels((value) => !value)}
+            aria-pressed={showLabels}
+            className="text-xs tracking-wide px-3 py-1.5 rounded-full border border-stone-700 text-stone-300 hover:border-stone-500 cursor-pointer transition-colors"
+            style={SANS}
+          >
+            {showLabels ? "Esconder os nomes" : "Mostrar os nomes"}
+          </button>
+          {config.practice && (
+            <button
+              type="button"
+              onClick={() => setPracticing(true)}
+              className="text-xs font-semibold tracking-wide px-3 py-1.5 rounded-full cursor-pointer transition-opacity hover:opacity-85"
+              style={{ ...SANS, backgroundColor: accent, color: "#14100c" }}
+            >
+              Praticar
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="rounded-3xl overflow-hidden border border-stone-800">

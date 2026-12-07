@@ -13,6 +13,7 @@ export interface SceneConfig {
   actions: Set<string>;
   standIns: Record<string, string>;
   actionPlaces: Record<string, string>;
+  practice?: { skip: string[] };
 }
 
 export const SCENES: Record<NonNullable<TopicData["scene"]>, SceneConfig> = {
@@ -75,6 +76,7 @@ export const SCENES: Record<NonNullable<TopicData["scene"]>, SceneConfig> = {
       rinse: "faucet",
       blend: "blender",
     },
+    practice: { skip: ["kitchen"] },
   },
   church: {
     Scene: ChurchScene,
@@ -191,4 +193,20 @@ export const SCENES: Record<NonNullable<TopicData["scene"]>, SceneConfig> = {
 
 export function sceneObjectFor(config: SceneConfig, term: string): string {
   return config.standIns[term] ?? config.actionPlaces[term] ?? term;
+}
+
+export function sceneActionFor(config: SceneConfig, term: string): string | null {
+  if (config.actions.has(term)) return term;
+  return Object.keys(config.actionPlaces).find((action) => config.actionPlaces[action] === term && config.actions.has(action)) ?? null;
+}
+
+export function centerOn(scroller: HTMLDivElement | null, config: SceneConfig, term: string, smooth: boolean) {
+  if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return;
+  const target = scroller.querySelector(`[aria-label="${sceneObjectFor(config, term)}"]`);
+  if (!target) return;
+  const box = target.getBoundingClientRect();
+  const frame = scroller.getBoundingClientRect();
+  const left = scroller.scrollLeft + box.left + box.width / 2 - frame.left - frame.width / 2;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  scroller.scrollTo({ left, behavior: smooth && !calm ? "smooth" : "auto" });
 }
