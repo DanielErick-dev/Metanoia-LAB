@@ -353,6 +353,16 @@ export const inglesVocabularioGeral: TopicData = {
             { label: "Oposto", text: "unambiguous." },
           ],
         },
+{
+          term: "amends",
+          translation: "reparação, retratação",
+          example: "He tried to make amends for what he said.",
+          exampleTranslation: "Ele tentou se redimir pelo que disse.",
+          more: [
+            { label: "Expressão", text: "make amends = reparar o erro, se redimir.", example: "I want to make amends with my sister.", exampleTranslation: "Quero me redimir com a minha irmã." },
+            { label: "Uso", text: "Quase sempre no plural." },
+          ],
+        },
         {
           term: "among",
           translation: "entre",
@@ -360,6 +370,17 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "O prêmio foi dividido entre os três vencedores.",
           more: [
             { label: "Diferença", text: "Usado quando o grupo tem 3 pessoas ou mais — diferente de between, usado num grupo de 2." },
+          ],
+        },
+{
+          term: "angry",
+          translation: "com raiva, bravo, irritado",
+          example: "Why are you so angry?",
+          exampleTranslation: "Por que você está com tanta raiva?",
+          more: [
+            { label: "Expressão", text: "get angry = ficar com raiva.", example: "He gets angry when he loses.", exampleTranslation: "Ele fica com raiva quando perde." },
+            { label: "Expressão", text: "angry at / angry with someone = bravo com alguém.", example: "Are you angry with me?", exampleTranslation: "Você tá bravo comigo?" },
+            { label: "Substantivo", text: "anger = raiva.", example: "She couldn't hide her anger.", exampleTranslation: "Ela não conseguiu esconder a raiva." },
           ],
         },
         {
@@ -1337,6 +1358,16 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "cheeky",
+          british: true,
+          translation: "atrevido, petulante",
+          example: "Don't get cheeky with me.",
+          exampleTranslation: "Não seja atrevido comigo.",
+          more: [
+            { label: "Uso", text: "Informal. Pode ser um aviso sério ou só brincadeira, depende do tom.", example: "He gave me a cheeky smile.", exampleTranslation: "Ele me deu um sorriso atrevido." },
+          ],
+        },
+        {
           term: "cheese",
           translation: "queijo",
           example: "I'd like a cheese sandwich.",
@@ -1383,6 +1414,16 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Ela come sushi com hashi.",
           more: [
             { label: "Uso", text: "Quase sempre no plural. Um só é a chopstick.", example: "I dropped a chopstick on the floor.", exampleTranslation: "Deixei cair um hashi no chão." },
+          ],
+        },
+        {
+          term: "circumstance",
+          translation: "circunstância",
+          example: "It depends on the circumstances.",
+          exampleTranslation: "Depende das circunstâncias.",
+          more: [
+            { label: "Expressão", text: "given the circumstances = dadas as circunstâncias.", example: "Given the circumstances, she did well.", exampleTranslation: "Dadas as circunstâncias, ela se saiu bem." },
+            { label: "Expressão", text: "under the circumstances = nessas circunstâncias.", example: "Under the circumstances, we had no choice.", exampleTranslation: "Nessas circunstâncias, não tínhamos escolha." },
           ],
         },
         {
@@ -2000,6 +2041,10 @@ export const inglesVocabularioGeral: TopicData = {
           translation: "cara, mano",
           example: "Dude, you won't believe this!",
           exampleTranslation: "Cara, você não vai acreditar!",
+          more: [
+            { label: "Exemplo", example: "Dude, that's awesome!", exampleTranslation: "Cara, isso é demais!" },
+            { label: "Uso", text: "Informal, americano. Parecidos: bro, man." },
+          ],
         },
         {
           term: "due",
@@ -3480,6 +3525,8 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Relaxa, é só um jogo.",
           more: [
             { label: "Outro sentido", text: "acabou de.", example: "I just arrived.", exampleTranslation: "Acabei de chegar." },
+            { label: "Exemplo", example: "I just got home.", exampleTranslation: "Eu acabei de chegar em casa." },
+            { label: "Variação", british: true, text: "I've just + particípio (present perfect).", example: "I've just arrived.", exampleTranslation: "Acabei de chegar." },
             { label: "Adjetivo", text: "just = justo.", example: "It was a just decision.", exampleTranslation: "Foi uma decisão justa." },
           ],
         },
@@ -4223,6 +4270,17 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "Eu quase esqueci minhas chaves.",
         },
         {
+          term: "neighbor",
+          translation: "vizinho",
+          example: "Our neighbors are really noisy.",
+          exampleTranslation: "Nossos vizinhos são muito barulhentos.",
+          more: [
+            { label: "Expressão", text: "next-door neighbor = vizinho de porta, do lado.", example: "My next-door neighbor has three dogs.", exampleTranslation: "Meu vizinho do lado tem três cachorros." },
+            { label: "Substantivo", text: "neighborhood = vizinhança, bairro.", example: "I grew up in a quiet neighborhood.", exampleTranslation: "Eu cresci num bairro tranquilo." },
+            { label: "Variação", british: true, text: "neighbour, neighbourhood.", example: "She's a lovely neighbour.", exampleTranslation: "Ela é uma vizinha muito querida." },
+          ],
+        },
+        {
           term: "nerve",
           translation: "nervo",
           example: "The dentist hit a nerve.",
@@ -4515,6 +4573,7 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Uso", text: "Aparece em muitos phrasal verbs: check out, find out, figure out, run out, pass out, watch out." },
             { label: "Expressão", text: "out of = sem (run out of milk); fora de.", example: "We ran out of milk again.", exampleTranslation: "Acabou o leite de novo." },
+            { label: "Expressão", text: "be out of = estar sem.", example: "We're out of juice.", exampleTranslation: "Estamos sem suco." },
             { label: "Expressão", text: "out with it = desembucha, fala logo.", example: "Something’s wrong. Out with it!", exampleTranslation: "Tem algo errado. Desembucha!" },
           ],
         },
@@ -5599,6 +5658,17 @@ export const inglesVocabularioGeral: TopicData = {
           ],
         },
         {
+          term: "scout",
+          translation: "batedor, olheiro, explorador / explorar",
+          example: "The scouts went ahead to check the road.",
+          exampleTranslation: "Os batedores foram à frente checar a estrada.",
+          more: [
+            { label: "Expressão", text: "Boy Scouts = escoteiros.", example: "He was in the Boy Scouts as a kid.", exampleTranslation: "Ele foi escoteiro quando criança." },
+            { label: "Expressão", text: "talent scout = olheiro.", example: "A talent scout came to watch the game.", exampleTranslation: "Um olheiro veio assistir ao jogo." },
+            { label: "Verbo", text: "scout ahead = ir à frente fazer reconhecimento.", example: "Two soldiers scouted ahead.", exampleTranslation: "Dois soldados foram à frente fazer o reconhecimento." },
+          ],
+        },
+        {
           term: "scrutiny",
           translation: "escrutínio, exame minucioso",
           example: "The company came under scrutiny.",
@@ -6251,6 +6321,7 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Exemplo", example: "We need a better strategy.", exampleTranslation: "A gente precisa de uma estratégia melhor." },
             { label: "Adjetivo", text: "strategic = estratégico.", example: "a strategic decision", exampleTranslation: "uma decisão estratégica" },
+            { label: "Verbo", text: "strategize = traçar estratégia.", example: "We need to strategize before the meeting.", exampleTranslation: "Precisamos traçar uma estratégia antes da reunião." },
             { label: "Oposto", text: "tactical = tático.", example: "a tactical move", exampleTranslation: "um lance tático" },
             { label: "Diferença", text: "strategy é o plano de longo prazo; tactics são as combinações de lances." },
           ],
@@ -7133,6 +7204,16 @@ export const inglesVocabularioGeral: TopicData = {
           exampleTranslation: "O vilão mandou os capangas.",
         },
         {
+          term: "vindictive",
+          translation: "vingativo, rancoroso",
+          example: "He's a vindictive person.",
+          exampleTranslation: "Ele é uma pessoa vingativa.",
+          more: [
+            { label: "Sinônimo", text: "vengeful = vingativo.", example: "She was cold and vengeful.", exampleTranslation: "Ela era fria e vingativa." },
+            { label: "Substantivo", text: "vengeance, revenge = vingança.", example: "He swore revenge.", exampleTranslation: "Ele jurou vingança." },
+          ],
+        },
+        {
           term: "violence",
           translation: "violência",
           example: "mindless violence",
@@ -7395,6 +7476,16 @@ export const inglesVocabularioGeral: TopicData = {
           more: [
             { label: "Expressão", text: "To whom it may concern = A quem possa interessar.", example: "The letter started with \"To whom it may concern.\"", exampleTranslation: "A carta começava com \"A quem possa interessar\"." },
             { label: "Uso", text: "who = sujeito, whom = objeto." },
+          ],
+        },
+        {
+          term: "why",
+          translation: "por que / motivo",
+          example: "Why are you late?",
+          exampleTranslation: "Por que você está atrasado?",
+          more: [
+            { label: "Expressão", text: "that's why = por isso.", example: "I was tired. That's why I left early.", exampleTranslation: "Eu estava cansado. Por isso saí mais cedo." },
+            { label: "Uso", text: "Equivalentes de that's why: for that reason, because of that. Because for that não existe." },
           ],
         },
         {

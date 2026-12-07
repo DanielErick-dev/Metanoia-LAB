@@ -357,6 +357,10 @@ export const inglesVerbos: TopicData = {
           conjugation: { base: "bother", past: "bothered", participle: "bothered", irregular: false },
           more: [
             { label: "Expressão", text: "Don't bother = nem se dê ao trabalho.", example: "Don't bother, I'll do it myself.", exampleTranslation: "Nem se dê ao trabalho, eu mesmo faço." },
+            { label: "Exemplo", example: "Does it bother you?", exampleTranslation: "Isso te incomoda?" },
+            { label: "Adjetivo", text: "bothered = incomodado, preocupado.", example: "He seemed bothered by the noise.", exampleTranslation: "Ele parecia incomodado com o barulho." },
+            { label: "Expressão", british: true, text: "I'm not bothered = tanto faz.", example: "Pizza or pasta? I'm not bothered.", exampleTranslation: "Pizza ou macarrão? Tanto faz." },
+            { label: "Expressão", text: "I can't be bothered = não tô com saco.", example: "I can't be bothered to cook tonight.", exampleTranslation: "Não tô com saco de cozinhar hoje." },
           ],
         },
         {
@@ -800,6 +804,18 @@ export const inglesVerbos: TopicData = {
             { label: "Adjetivo", text: "dazzling = deslumbrante, ofuscante.", example: "A dazzling smile.", exampleTranslation: "Um sorriso deslumbrante." },
           ],
         },
+{
+          term: "debate",
+          translation: "debater / debate",
+          example: "We debated the topic for hours.",
+          exampleTranslation: "Debatemos o assunto por horas.",
+          conjugation: { base: "debate", past: "debated", participle: "debated", irregular: false },
+          more: [
+            { label: "Substantivo", text: "debate = debate, discussão.", example: "The debate lasted two hours.", exampleTranslation: "O debate durou duas horas." },
+            { label: "Adjetivo", text: "debatable = discutível.", example: "That's debatable.", exampleTranslation: "Isso é discutível." },
+            { label: "Expressão", text: "It's debatable whether... = É discutível se...", example: "It's debatable whether he was right.", exampleTranslation: "É discutível se ele estava certo." },
+          ],
+        },
         {
           term: "decide",
           translation: "decidir",
@@ -1063,6 +1079,18 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "end",
+          translation: "acabar, terminar, chegar ao fim / fim",
+          example: "The movie ended.",
+          exampleTranslation: "O filme acabou.",
+          conjugation: { base: "end", past: "ended", participle: "ended", irregular: false },
+          more: [
+            { label: "Exemplo", example: "The class ended at five.", exampleTranslation: "A aula acabou às cinco." },
+            { label: "Outro sentido", text: "encerrar (alguém encerra algo).", example: "She ended the call.", exampleTranslation: "Ela encerrou a ligação." },
+            { label: "Substantivo", text: "end = fim, final.", example: "I didn't like the end of the movie.", exampleTranslation: "Não gostei do final do filme." },
+          ],
+        },
+        {
           term: "enforce",
           translation: "impor, fazer cumprir",
           example: "The server enforces rate limits.",
@@ -1306,6 +1334,7 @@ export const inglesVerbos: TopicData = {
           conjugation: { base: "finish", past: "finished", participle: "finished", irregular: false },
           more: [
             { label: "Exemplo", example: "You finished the marathon? That's amazing!", exampleTranslation: "Você terminou a maratona? Que incrível!" },
+            { label: "Exemplo", example: "I finished my homework.", exampleTranslation: "Eu terminei minha lição de casa." },
             { label: "Substantivo", text: "finish = acabamento; linha de chegada.", example: "She was the first to cross the finish line.", exampleTranslation: "Ela foi a primeira a cruzar a linha de chegada." },
           ],
         },
@@ -1637,6 +1666,18 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "honor",
+          translation: "honrar / honra",
+          example: "We honor those who came before us.",
+          exampleTranslation: "Honramos os que vieram antes de nós.",
+          conjugation: { base: "honor", past: "honored", participle: "honored", irregular: false },
+          more: [
+            { label: "Substantivo", text: "honors = honrarias, honras.", example: "He received many honors for his work.", exampleTranslation: "Ele recebeu muitas honrarias pelo trabalho dele." },
+            { label: "Expressão", text: "graduate with honors = formar-se com distinção.", example: "She graduated with honors.", exampleTranslation: "Ela se formou com distinção." },
+            { label: "Variação", british: true, text: "honour, honours.", example: "It's an honour to meet you.", exampleTranslation: "É uma honra te conhecer." },
+          ],
+        },
+        {
           term: "hope",
           translation: "esperar / esperança",
           example: "I hope you feel better soon.",
@@ -1858,6 +1899,7 @@ export const inglesVerbos: TopicData = {
             { label: "Expressão", text: "be about to leave = estar prestes a sair.", example: "I'm about to leave.", exampleTranslation: "Tô prestes a sair." },
             { label: "Expressão", text: "leave something behind = deixar algo pra trás.", example: "Don't leave your phone behind again.", exampleTranslation: "Não deixa o celular pra trás de novo." },
             { label: "Substantivo", text: "leave = licença (do trabalho).", example: "She's on maternity leave.", exampleTranslation: "Ela está de licença-maternidade." },
+            { label: "Expressão", text: "be left = sobrar, restar.", example: "There are five minutes left.", exampleTranslation: "Faltam cinco minutos." },
           ],
         },
         {
@@ -2073,6 +2115,9 @@ export const inglesVerbos: TopicData = {
           more: [
             { label: "Adjetivo", text: "missing = faltando, desaparecido.", example: "The error happened due to a missing scope.", exampleTranslation: "O erro aconteceu devido a um scope faltando." },
             { label: "Outro sentido", text: "sentir falta.", example: "I miss you.", exampleTranslation: "Sinto sua falta." },
+            { label: "Expressão", text: "miss class = faltar na aula.", example: "I missed class.", exampleTranslation: "Eu faltei na aula." },
+            { label: "Expressão", text: "miss the bus = perder o ônibus.", example: "I missed my bus.", exampleTranslation: "Perdi meu ônibus." },
+            { label: "Exemplo", example: "A piece is missing.", exampleTranslation: "Está faltando uma peça." },
           ],
         },
         {
@@ -2149,6 +2194,7 @@ export const inglesVerbos: TopicData = {
           conjugation: { base: "need", past: "needed", participle: "needed", irregular: false },
           more: [
             { label: "Substantivo", text: "need = necessidade.", example: "There's no need to shout.", exampleTranslation: "Não tem necessidade de gritar." },
+            { label: "Outro sentido", text: "estar faltando (algo pra ficar bom).", example: "It needs salt.", exampleTranslation: "Está faltando sal." },
           ],
         },
         {
@@ -2295,6 +2341,16 @@ export const inglesVerbos: TopicData = {
           more: [
             { label: "Variação", text: "No britânico, o verbo é practise e o substantivo é practice.", example: "You should practise every day.", exampleTranslation: "Você devia praticar todo dia." },
             { label: "Expressão", text: "Practice makes perfect = a prática leva à perfeição.", example: "Keep going. Practice makes perfect.", exampleTranslation: "Continua. A prática leva à perfeição." },
+          ],
+        },
+        {
+          term: "prance",
+          translation: "saltitar; desfilar de forma exibida",
+          example: "The horse pranced across the field.",
+          exampleTranslation: "O cavalo saiu saltitando pelo campo.",
+          conjugation: { base: "prance", past: "pranced", participle: "pranced", irregular: false },
+          more: [
+            { label: "Expressão", text: "prance around = desfilar pra lá e pra cá, se exibindo.", example: "She was prancing around in her new dress.", exampleTranslation: "Ela desfilava pra lá e pra cá com o vestido novo." },
           ],
         },
         {
@@ -2672,6 +2728,7 @@ export const inglesVerbos: TopicData = {
             { label: "Em tecnologia", text: "run the code = rodar o código.", example: "Save the file before you run the code.", exampleTranslation: "Salva o arquivo antes de rodar o código." },
             { label: "Phrasal verb", text: "run out (of) = ficar sem, acabar.", example: "We ran out of milk.", exampleTranslation: "Acabou o leite." },
             { label: "Exemplo", example: "I ran out of time to finish the report.", exampleTranslation: "Fiquei sem tempo pra terminar o relatório." },
+            { label: "Exemplo", example: "We ran out of juice.", exampleTranslation: "O suco acabou." },
           ],
         },
         {
@@ -2697,12 +2754,17 @@ export const inglesVerbos: TopicData = {
         },
         {
           term: "save",
-          translation: "salvar, guardar; economizar",
-          example: "The app saves its current state.",
-          exampleTranslation: "O app salva o seu estado atual.",
+          translation: "salvar; guardar; economizar",
+          example: "He saved my life.",
+          exampleTranslation: "Ele salvou minha vida.",
           conjugation: { base: "save", past: "saved", participle: "saved", irregular: false },
           more: [
-            { label: "Outro sentido", text: "economizar.", example: "It saves a lot of time.", exampleTranslation: "Isso economiza muito tempo." },
+            { label: "Outro sentido", text: "guardar, reservar pra depois.", example: "Save me a seat.", exampleTranslation: "Guarda um lugar pra mim." },
+            { label: "Exemplo", example: "Save some cake for me.", exampleTranslation: "Guarda um pedaço de bolo pra mim." },
+            { label: "Em tecnologia", text: "salvar (arquivo, estado).", example: "Save the file before you close it.", exampleTranslation: "Salva o arquivo antes de fechar." },
+            { label: "Exemplo", example: "The app saves its current state.", exampleTranslation: "O app salva o seu estado atual." },
+            { label: "Outro sentido", text: "economizar (dinheiro, tempo).", example: "I'm saving money for a trip.", exampleTranslation: "Tô economizando dinheiro pra uma viagem." },
+            { label: "Exemplo", example: "It saves a lot of time.", exampleTranslation: "Isso economiza muito tempo." },
           ],
         },
         {
@@ -2928,6 +2990,18 @@ export const inglesVerbos: TopicData = {
           ],
         },
         {
+          term: "slaughter",
+          translation: "abater; massacrar / massacre",
+          example: "We got slaughtered in the game.",
+          exampleTranslation: "Fomos massacrados no jogo.",
+          conjugation: { base: "slaughter", past: "slaughtered", participle: "slaughtered", irregular: false },
+          more: [
+            { label: "Outro sentido", text: "abater (animais).", example: "The farmer slaughtered a pig for the feast.", exampleTranslation: "O fazendeiro abateu um porco pra festa." },
+            { label: "Substantivo", text: "slaughter = massacre; abate.", example: "The battle ended in slaughter.", exampleTranslation: "A batalha terminou em massacre." },
+            { label: "Substantivo", text: "slaughterhouse = matadouro.", example: "The cattle were taken to the slaughterhouse.", exampleTranslation: "O gado foi levado pro matadouro." },
+          ],
+        },
+        {
           term: "sleep",
           translation: "dormir / sono",
           example: "Turn off the TV before you sleep.",
@@ -3036,6 +3110,8 @@ export const inglesVerbos: TopicData = {
             { label: "Phrasal verb", text: "stand up = levantar-se.", example: "He stood up and left the room.", exampleTranslation: "Ele se levantou e saiu da sala." },
             { label: "Outro sentido", text: "aguentar, suportar.", example: "I can't stand him.", exampleTranslation: "Não suporto ele." },
             { label: "Expressão", text: "stand for = significar (sigla).", example: "RPC stands for Remote Procedure Call.", exampleTranslation: "RPC significa Remote Procedure Call." },
+            { label: "Phrasal verb", text: "stand back = afastar-se, recuar.", example: "Stand back!", exampleTranslation: "Afastem-se!" },
+            { label: "Expressão", text: "stand back and watch = ficar de fora, só observar.", example: "I can't just stand back and watch.", exampleTranslation: "Não dá pra eu só ficar de fora olhando." },
           ],
         },
         {
@@ -3090,6 +3166,17 @@ export const inglesVerbos: TopicData = {
           more: [
             { label: "Uso", text: "stop + -ing = parar de fazer; stop to + verbo = parar para fazer." },
             { label: "Substantivo", text: "stop = parada (bus stop = ponto de ônibus).", example: "I'll wait for you at the bus stop.", exampleTranslation: "Te espero no ponto de ônibus." },
+          ],
+        },
+        {
+          term: "strategize",
+          translation: "traçar estratégia, planejar",
+          example: "We need to strategize before the meeting.",
+          exampleTranslation: "Precisamos traçar uma estratégia antes da reunião.",
+          conjugation: { base: "strategize", past: "strategized", participle: "strategized", irregular: false },
+          more: [
+            { label: "Substantivo", text: "strategy = estratégia.", example: "We need a better strategy.", exampleTranslation: "A gente precisa de uma estratégia melhor." },
+            { label: "Variação", british: true, text: "strategise.", example: "Let's strategise before the match.", exampleTranslation: "Vamos traçar uma estratégia antes da partida." },
           ],
         },
         {
