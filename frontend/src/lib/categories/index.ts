@@ -132,7 +132,7 @@ export const categories: CategoryData[] = [
     subtitle: "Aplicativos, sites e conteúdos pra estudar inglês que eu uso e recomendo",
     accent: "#facc15",
     parentSlug: "ingles",
-    status: "em-breve",
+    status: "em-construcao",
   },
   {
     slug: "designing-web-apis",

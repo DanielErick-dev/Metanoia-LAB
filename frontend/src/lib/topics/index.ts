@@ -41,6 +41,7 @@ import { someAnyNo } from "./some-any-no";
 import { inglesPresentPerfectContinuous } from "./ingles-present-perfect-continuous";
 import { inglesFaltar } from "./ingles-faltar";
 import { inglesAcabar } from "./ingles-acabar";
+import { inglesDicasPodcasts } from "./ingles-dicas-podcasts";
 import { designingWebApisCap1 } from "./designing-web-apis-o-que-e-uma-api";
 import { designingWebApisCap2 } from "./designing-web-apis-paradigmas";
 import { designingWebApisCap3 } from "./designing-web-apis-seguranca";
@@ -96,6 +97,7 @@ export const topics: TopicData[] = [
   inglesPresentPerfectContinuous,
   inglesFaltar,
   inglesAcabar,
+  inglesDicasPodcasts,
   designingWebApisCap1,
   designingWebApisCap2,
   designingWebApisCap3,
