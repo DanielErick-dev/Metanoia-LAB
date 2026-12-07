@@ -39,6 +39,8 @@ import { inglesCozinha } from "./ingles-cozinha";
 import { inglesXadrez } from "./ingles-xadrez";
 import { someAnyNo } from "./some-any-no";
 import { inglesPresentPerfectContinuous } from "./ingles-present-perfect-continuous";
+import { inglesFaltar } from "./ingles-faltar";
+import { inglesAcabar } from "./ingles-acabar";
 import { designingWebApisCap1 } from "./designing-web-apis-o-que-e-uma-api";
 import { designingWebApisCap2 } from "./designing-web-apis-paradigmas";
 import { designingWebApisCap3 } from "./designing-web-apis-seguranca";
@@ -92,6 +94,8 @@ export const topics: TopicData[] = [
   pytestDjangoConftest,
   someAnyNo,
   inglesPresentPerfectContinuous,
+  inglesFaltar,
+  inglesAcabar,
   designingWebApisCap1,
   designingWebApisCap2,
   designingWebApisCap3,
