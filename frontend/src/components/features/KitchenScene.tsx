@@ -155,14 +155,21 @@ export function KitchenScene({ action }: SceneProps) {
 
       <Hanging x={885}>
         <Spot term="ladle" labelX={0} labelY={100}>
-          <rect x="-3" y="132" width="6" height="74" fill="#a8a29e" />
-          <path d="M-20 206 h40 q-2 26 -20 26 q-18 0 -20 -26 z" fill="#a8a29e" />
+          <path d="M0 132 v66 q0 8 -8 10" stroke="#a8a29e" strokeWidth="6" strokeLinecap="round" fill="none" />
+          <path d="M-22 206 a22 24 0 0 0 44 0 z" fill="url(#kitchen-steel)" />
+          <ellipse cx="0" cy="206" rx="22" ry="5" fill="#d6d3d1" />
+          <ellipse cx="0" cy="206" rx="18" ry="3" fill="#44403c" />
         </Spot>
       </Hanging>
       <Hanging x={935}>
         <Spot term="scoop" labelX={0} labelY={100}>
-          <rect x="-3" y="132" width="6" height="58" fill="#d6d3d1" />
-          <circle cx="0" cy="203" r="17" fill="#d6d3d1" />
+          <rect x="-5" y="132" width="10" height="42" rx="5" fill="#dc2626" />
+          <rect x="-3" y="172" width="6" height="14" fill="#d6d3d1" />
+          <path d="M4 176 l11 -12" stroke="#d6d3d1" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="0" cy="190" r="14" fill="#fbcfe8" />
+          <circle cx="-5" cy="185" r="3" fill="#fdf2f8" />
+          <path d="M-17 194 a17 16 0 0 0 34 0 z" fill="url(#kitchen-steel)" />
+          <ellipse cx="0" cy="194" rx="17" ry="3" fill="#d6d3d1" />
         </Spot>
       </Hanging>
       <Hanging x={985}>
@@ -191,8 +198,12 @@ export function KitchenScene({ action }: SceneProps) {
       </Hanging>
       <Hanging x={1160}>
         <Spot term="cleaver" labelX={0} labelY={86}>
-          <rect x="-4" y="132" width="8" height="42" fill="#451a03" />
-          <rect x="-22" y="174" width="44" height="62" rx="3" fill="url(#kitchen-steel)" />
+          <rect x="-5" y="132" width="10" height="42" rx="3" fill="#451a03" />
+          <circle cx="0" cy="144" r="1.8" fill="#d6d3d1" />
+          <circle cx="0" cy="161" r="1.8" fill="#d6d3d1" />
+          <path d="M-8 174 h30 v62 h-42 v-48 q0 -14 12 -14 z" fill="url(#kitchen-steel)" />
+          <rect x="-20" y="190" width="5" height="46" fill="#e7e5e4" />
+          <circle cx="12" cy="186" r="5" fill="#261b14" />
         </Spot>
       </Hanging>
 
@@ -354,20 +365,42 @@ export function KitchenScene({ action }: SceneProps) {
       </Spot>
 
       <Spot term="flour" labelX={1505} labelY={48}>
-        <path d="M1482 132 v-52 l6 -8 h34 l6 8 v52 z" fill="#f5f5f4" />
-        <rect x="1482" y="96" width="46" height="10" fill="#fbbf24" />
+        <path d="M1482 132 v-50 l4 -6 h38 l4 6 v50 z" fill="#f5f5f4" />
+        <path d="M1486 76 l4 -8 h30 l4 8 z" fill="#e7e5e4" />
+        <path d="M1490 68 l3 -4 h24 l3 4" stroke="#d6d3d1" strokeWidth="2" fill="none" />
+        <path d="M1505 124 v-30" stroke="#d97706" strokeWidth="2" />
+        <g fill="#f59e0b">
+          <ellipse cx="1500" cy="104" rx="3" ry="6" transform="rotate(-25 1500 104)" />
+          <ellipse cx="1510" cy="104" rx="3" ry="6" transform="rotate(25 1510 104)" />
+          <ellipse cx="1500" cy="114" rx="3" ry="6" transform="rotate(-25 1500 114)" />
+          <ellipse cx="1510" cy="114" rx="3" ry="6" transform="rotate(25 1510 114)" />
+          <ellipse cx="1505" cy="94" rx="3" ry="6" />
+        </g>
+        <path d="M1476 132 q4 -4 8 0 M1526 132 q4 -5 9 0" stroke="#f5f5f4" strokeWidth="3" fill="none" />
       </Spot>
       <Spot term="oats" labelX={1565} labelY={34}>
-        <rect x="1545" y="84" width="40" height="48" rx="6" fill="#92400e" />
-        <rect x="1542" y="76" width="46" height="10" rx="3" fill="#fde68a" />
+        <rect x="1545" y="84" width="40" height="48" rx="4" fill="#92400e" />
+        <ellipse cx="1565" cy="84" rx="22" ry="6" fill="#fde68a" />
+        <ellipse cx="1565" cy="82" rx="22" ry="6" fill="#fef3c7" />
+        <circle cx="1565" cy="108" r="13" fill="#fef3c7" />
+        <g fill="#d6b16a">
+          <ellipse cx="1560" cy="104" rx="4" ry="2.5" transform="rotate(-20 1560 104)" />
+          <ellipse cx="1570" cy="103" rx="4" ry="2.5" transform="rotate(25 1570 103)" />
+          <ellipse cx="1565" cy="111" rx="4" ry="2.5" />
+          <ellipse cx="1558" cy="113" rx="3.5" ry="2.2" transform="rotate(30 1558 113)" />
+          <ellipse cx="1572" cy="112" rx="3.5" ry="2.2" transform="rotate(-30 1572 112)" />
+        </g>
       </Spot>
       <Spot term="oil" labelX={1622} labelY={48}>
         <path d="M1612 132 v-40 q0 -9 7 -13 v-12 h8 v12 q7 4 7 13 v40 z" fill="#eab308" opacity="0.85" />
         <rect x="1618" y="61" width="10" height="7" rx="2" fill="#15803d" />
       </Spot>
       <Spot term="margarine" labelX={1686} labelY={34}>
-        <path d="M1662 132 l-4 -28 h56 l-4 28 z" fill="#fde047" />
-        <rect x="1655" y="96" width="62" height="9" rx="3" fill="#ca8a04" />
+        <path d="M1662 132 l-4 -26 h56 l-4 26 z" fill="#f5f5f4" />
+        <rect x="1658" y="112" width="56" height="10" fill="#facc15" />
+        <path d="M1662 106 q24 -8 48 0 z" fill="#fde047" />
+        <path d="M1694 104 l12 -10" stroke="#a8a29e" strokeWidth="3" strokeLinecap="round" />
+        <rect x="1650" y="86" width="62" height="8" rx="3" fill="#ca8a04" transform="rotate(-14 1681 90)" />
       </Spot>
       <Spot term="wheat" labelX={1750} labelY={48}>
         <path d="M1738 132 l-3 -24 h30 l-3 24 z" fill="#a16207" />
@@ -414,48 +447,71 @@ export function KitchenScene({ action }: SceneProps) {
       </Spot>
       <Spot term="poultry" labelX={1800} labelY={204}>
         <ellipse cx="1800" cy="258" rx="30" ry="4" fill="#e7e5e4" />
-        <path d="M1780 255 q0 -24 22 -24 q20 0 20 24 z" fill="#fca5a5" />
-        <path d="M1784 248 l-10 -8 M1818 248 l10 -8" stroke="#fca5a5" strokeWidth="7" strokeLinecap="round" />
-        <circle cx="1772" cy="239" r="4" fill="#fef2f2" />
-        <circle cx="1830" cy="239" r="4" fill="#fef2f2" />
+        <path d="M1776 256 q-2 -26 24 -28 q26 2 24 28 z" fill="#d97706" />
+        <path d="M1786 238 q10 -7 22 -4" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.8" />
+        <path d="M1784 250 q-10 -6 -11 -16 M1816 250 q10 -6 11 -16" stroke="#b45309" strokeWidth="10" strokeLinecap="round" fill="none" />
+        <g fill="#fef2f2">
+          <circle cx="1770" cy="230" r="3.5" />
+          <circle cx="1776" cy="228" r="3.5" />
+          <circle cx="1830" cy="230" r="3.5" />
+          <circle cx="1824" cy="228" r="3.5" />
+        </g>
       </Spot>
 
       <Hanging x={1875}>
         <Spot term="spatula" labelX={0} labelY={100}>
-          <rect x="-3" y="132" width="6" height="60" fill="#1c1917" />
-          <rect x="-14" y="190" width="28" height="36" rx="4" fill="#f97316" />
+          <rect x="-4" y="132" width="8" height="52" rx="4" fill="#1c1917" />
+          <rect x="-2" y="182" width="4" height="10" fill="#a8a29e" />
+          <path d="M-15 192 h30 l4 34 q-19 6 -38 0 z" fill="#f97316" />
+          <g fill="#7c2d12">
+            <rect x="-9" y="198" width="3" height="22" rx="1.5" />
+            <rect x="-1.5" y="198" width="3" height="22" rx="1.5" />
+            <rect x="6" y="198" width="3" height="22" rx="1.5" />
+          </g>
         </Spot>
       </Hanging>
       <Hanging x={1925}>
         <Spot term="tongs" labelX={0} labelY={86}>
-          <path d="M-3 132 L-11 226 M3 132 L11 226" stroke="url(#kitchen-steel)" strokeWidth="6" strokeLinecap="round" fill="none" />
-          <rect x="-6" y="130" width="12" height="10" rx="3" fill="#44403c" />
+          <circle cx="0" cy="138" r="6" fill="none" stroke="#44403c" strokeWidth="3" />
+          <path d="M-2 142 L-13 214 M2 142 L13 214" stroke="url(#kitchen-steel)" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <rect x="-9" y="160" width="18" height="5" rx="2" fill="#44403c" />
+          <path d="M-18 210 h10 l-1 18 l-3 -3 l-3 3 l-3 -3 z" fill="#ef4444" />
+          <path d="M18 210 h-10 l1 18 l3 -3 l3 3 l3 -3 z" fill="#ef4444" />
         </Spot>
       </Hanging>
       <Hanging x={1975}>
         <Spot term="whisk" labelX={0} labelY={100}>
-          <rect x="-4" y="132" width="8" height="42" rx="3" fill="#a8a29e" />
-          <path d="M0 172 q-20 32 0 62 q20 -30 0 -62 M0 172 q-9 32 0 62 q9 -30 0 -62" stroke="#d6d3d1" strokeWidth="2.5" fill="none" />
+          <rect x="-4" y="132" width="8" height="42" rx="4" fill="#57534e" />
+          <rect x="-5" y="172" width="10" height="7" rx="2" fill="#a8a29e" />
+          <g stroke="#d6d3d1" strokeWidth="2" fill="none">
+            <path d="M-3 179 C -24 200 -22 238 0 238 C 22 238 24 200 3 179" />
+            <path d="M-2 179 C -16 202 -14 238 0 238 C 14 238 16 202 2 179" />
+            <path d="M-1 179 C -7 204 -6 238 0 238 C 6 238 7 204 1 179" />
+          </g>
         </Spot>
       </Hanging>
       <Hanging x={2030}>
         <Spot term="peeler" labelX={0} labelY={86}>
-          <rect x="-5" y="132" width="10" height="46" rx="4" fill="#16a34a" />
-          <rect x="-10" y="178" width="20" height="28" rx="3" fill="none" stroke="#d6d3d1" strokeWidth="3" />
-          <line x1="0" y1="181" x2="0" y2="203" stroke="#d6d3d1" strokeWidth="2" />
+          <rect x="-5" y="132" width="10" height="46" rx="5" fill="#16a34a" />
+          <path d="M-3 176 L-14 196 M3 176 L14 196" stroke="#a8a29e" strokeWidth="4" strokeLinecap="round" fill="none" />
+          <rect x="-16" y="194" width="32" height="8" rx="2" fill="url(#kitchen-steel)" />
+          <line x1="-12" y1="198" x2="12" y2="198" stroke="#292524" strokeWidth="1.5" />
+          <path d="M12 202 q12 6 4 14 q-7 7 3 13" stroke="#f97316" strokeWidth="3" strokeLinecap="round" fill="none" />
         </Spot>
       </Hanging>
       <Hanging x={2085}>
         <Spot term="shears" labelX={0} labelY={100}>
-          <circle cx="-8" cy="142" r="8" fill="none" stroke="#dc2626" strokeWidth="4" />
-          <circle cx="8" cy="142" r="8" fill="none" stroke="#dc2626" strokeWidth="4" />
-          <path d="M-5 150 L5 222 M5 150 L-5 222" stroke="url(#kitchen-steel)" strokeWidth="5" strokeLinecap="round" />
+          <ellipse cx="-9" cy="146" rx="8" ry="11" fill="none" stroke="#dc2626" strokeWidth="5" />
+          <ellipse cx="9" cy="146" rx="8" ry="11" fill="none" stroke="#dc2626" strokeWidth="5" />
+          <path d="M-6 158 L13 226 M6 158 L-13 226" stroke="url(#kitchen-steel)" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="0" cy="180" r="3" fill="#44403c" />
         </Spot>
       </Hanging>
       <Hanging x={2145}>
         <Spot term="corkscrew" labelX={0} labelY={86}>
-          <rect x="-18" y="132" width="36" height="9" rx="4" fill="#92400e" />
-          <path d="M0 141 v8 q9 4 0 8 q-9 4 0 8 q9 4 0 8 q-9 4 0 8 q9 4 0 8 v8" stroke="#d6d3d1" strokeWidth="3" fill="none" />
+          <rect x="-20" y="132" width="40" height="11" rx="5" fill="#92400e" />
+          <rect x="-3" y="143" width="6" height="8" fill="#a8a29e" />
+          <path d="M0 151 q10 4 0 9 q-10 4 0 9 q10 4 0 9 q-10 4 0 9 q10 4 0 9 q-10 4 0 9 l0 6" stroke="#d6d3d1" strokeWidth="3.5" strokeLinecap="round" fill="none" />
         </Spot>
       </Hanging>
 
@@ -484,18 +540,36 @@ export function KitchenScene({ action }: SceneProps) {
         <rect x="1440" y="366" width="16" height="5" rx="2" fill="#e7e5e4" />
       </Spot>
       <Spot term="sponge" labelX={1487} labelY={404}>
-        <rect x="1468" y="414" width="38" height="16" rx="3" fill="#facc15" />
-        <rect x="1468" y="414" width="38" height="5" rx="2" fill="#16a34a" />
+        <rect x="1468" y="412" width="38" height="18" rx="3" fill="#facc15" />
+        <rect x="1468" y="412" width="38" height="6" rx="2" fill="#16a34a" />
+        <g fill="#ca8a04">
+          <circle cx="1475" cy="423" r="1.5" />
+          <circle cx="1483" cy="426" r="1.2" />
+          <circle cx="1490" cy="422" r="1.6" />
+          <circle cx="1498" cy="426" r="1.2" />
+          <circle cx="1501" cy="421" r="1.2" />
+        </g>
+        <g fill="#f5f5f4" opacity="0.8">
+          <circle cx="1478" cy="406" r="3" />
+          <circle cx="1490" cy="403" r="4" />
+          <circle cx="1500" cy="407" r="2.5" />
+        </g>
       </Spot>
       <Spot term="colander" labelX={1555} labelY={382}>
-        <path d="M1520 400 h70 q-4 30 -35 30 q-31 0 -35 -30 z" fill="#e11d48" />
-        <rect x="1512" y="398" width="86" height="5" rx="2" fill="#be123c" />
+        <path d="M1543 430 h24 l-3 -6 h-18 z" fill="#be123c" />
+        <path d="M1520 400 h70 q-4 26 -35 26 q-31 0 -35 -26 z" fill="#e11d48" />
+        <rect x="1516" y="396" width="78" height="6" rx="2" fill="#be123c" />
+        <path d="M1516 399 q-12 0 -10 8 M1594 399 q12 0 10 8" stroke="#be123c" strokeWidth="4" strokeLinecap="round" fill="none" />
         <g fill="#261b14">
-          <circle cx="1540" cy="412" r="2.5" />
-          <circle cx="1555" cy="414" r="2.5" />
-          <circle cx="1570" cy="412" r="2.5" />
-          <circle cx="1547" cy="422" r="2.5" />
-          <circle cx="1563" cy="422" r="2.5" />
+          <circle cx="1532" cy="408" r="2" />
+          <circle cx="1543" cy="410" r="2" />
+          <circle cx="1555" cy="411" r="2" />
+          <circle cx="1567" cy="410" r="2" />
+          <circle cx="1578" cy="408" r="2" />
+          <circle cx="1540" cy="418" r="2" />
+          <circle cx="1551" cy="420" r="2" />
+          <circle cx="1562" cy="420" r="2" />
+          <circle cx="1572" cy="418" r="2" />
         </g>
       </Spot>
 
@@ -520,38 +594,57 @@ export function KitchenScene({ action }: SceneProps) {
         <rect x="1724" y="318" width="56" height="8" rx="3" fill="#1c1917" />
       </Spot>
       <Spot term="juicer" labelX={1815} labelY={382}>
-        <path d="M1792 430 q0 -16 23 -16 q23 0 23 16 z" fill="#fbbf24" />
-        <path d="M1804 416 l11 -22 l11 22 z" fill="#fde68a" />
+        <path d="M1792 430 q0 -14 23 -14 q23 0 23 14 z" fill="#e7e5e4" />
+        <path d="M1838 420 l9 -3 v6 z" fill="#e7e5e4" />
+        <ellipse cx="1815" cy="416" rx="25" ry="4" fill="#f5f5f4" />
+        <path d="M1802 416 q3 -18 13 -26 q10 8 13 26 z" fill="#fde047" />
+        <path d="M1808 414 l6 -21 M1815 414 v-23 M1822 414 l-6 -21" stroke="#ca8a04" strokeWidth="1.3" fill="none" />
       </Spot>
       <Spot term="juice" labelX={1872} labelY={356}>
         <path d="M1857 430 l-3 -48 h36 l-3 48 z" fill="#bae6fd" opacity="0.5" />
         <path d="M1856 404 h34 l-2 26 h-30 z" fill="#fb923c" />
       </Spot>
       <Spot term="grater" labelX={1925} labelY={352}>
-        <path d="M1908 430 l4 -60 h26 l4 60 z" fill="url(#kitchen-steel)" />
-        <rect x="1916" y="362" width="18" height="7" rx="3" fill="#1c1917" />
-        <g fill="#44403c">
-          <circle cx="1918" cy="390" r="1.6" />
-          <circle cx="1925" cy="390" r="1.6" />
-          <circle cx="1932" cy="390" r="1.6" />
-          <circle cx="1918" cy="402" r="1.6" />
-          <circle cx="1925" cy="402" r="1.6" />
-          <circle cx="1932" cy="402" r="1.6" />
-          <circle cx="1918" cy="414" r="1.6" />
-          <circle cx="1925" cy="414" r="1.6" />
-          <circle cx="1932" cy="414" r="1.6" />
+        <path d="M1940 430 l-4 -58 l9 5 l5 53 z" fill="#57534e" />
+        <path d="M1906 430 l6 -58 h24 l4 58 z" fill="url(#kitchen-steel)" />
+        <path d="M1914 372 q10 -18 20 0" stroke="#1c1917" strokeWidth="5" strokeLinecap="round" fill="none" />
+        <g stroke="#292524" strokeWidth="1.6" strokeLinecap="round" fill="none">
+          <path d="M1915 386 q2 -3 4 0 M1923 386 q2 -3 4 0 M1931 386 q2 -3 4 0" />
+          <path d="M1914 397 q2 -3 4 0 M1922 397 q2 -3 4 0 M1930 397 q2 -3 4 0" />
+          <path d="M1913 408 q2 -3 4 0 M1921 408 q2 -3 4 0 M1929 408 q2 -3 4 0" />
+          <path d="M1912 419 q2 -3 4 0 M1920 419 q2 -3 4 0 M1928 419 q2 -3 4 0" />
+        </g>
+        <g stroke="#facc15" strokeWidth="2" strokeLinecap="round">
+          <path d="M1894 429 l6 -2 M1896 425 l5 1 M1899 430 l4 -3" />
         </g>
       </Spot>
       <Spot term="tray" labelX={2010} labelY={402}>
-        <rect x="1960" y="423" width="100" height="7" rx="2" fill="#78716c" />
+        <rect x="1950" y="421" width="12" height="4" rx="2" fill="#57534e" />
+        <rect x="2058" y="421" width="12" height="4" rx="2" fill="#57534e" />
+        <path d="M1958 430 l5 -12 h94 l5 12 z" fill="#78716c" />
+        <path d="M1963 418 h94" stroke="#a8a29e" strokeWidth="3" strokeLinecap="round" />
         <g fill="#b45309">
-          <ellipse cx="1980" cy="420" rx="9" ry="4" />
-          <ellipse cx="2005" cy="420" rx="9" ry="4" />
-          <ellipse cx="2030" cy="420" rx="9" ry="4" />
+          <path d="M1972 419 q11 -12 22 0 z" />
+          <path d="M1999 419 q11 -12 22 0 z" />
+          <path d="M2026 419 q11 -12 22 0 z" />
+        </g>
+        <g fill="#451a03">
+          <circle cx="1980" cy="414" r="1.5" />
+          <circle cx="1987" cy="416" r="1.3" />
+          <circle cx="2007" cy="415" r="1.5" />
+          <circle cx="2013" cy="413" r="1.3" />
+          <circle cx="2034" cy="414" r="1.5" />
+          <circle cx="2041" cy="416" r="1.3" />
         </g>
       </Spot>
       <Spot term="roll" labelX={2130} labelY={392}>
         <ellipse cx="2128" cy="426" rx="46" ry="5" fill="#fef3c7" />
+        <g fill="#f5f5f4" opacity="0.8">
+          <circle cx="2082" cy="428" r="1.5" />
+          <circle cx="2172" cy="427" r="1.5" />
+          <circle cx="2178" cy="430" r="1.2" />
+          <circle cx="2088" cy="430" r="1.2" />
+        </g>
         <rect x="2090" y="406" width="76" height="14" rx="7" fill="#d4a373" />
         <rect x="2074" y="410" width="18" height="6" rx="3" fill="#92400e" />
         <rect x="2164" y="410" width="18" height="6" rx="3" fill="#92400e" />
