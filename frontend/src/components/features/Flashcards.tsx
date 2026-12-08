@@ -12,6 +12,8 @@ import { SpeakButton } from "./SpeakButton";
 import { CardImage } from "./CardImage";
 import { Fireworks } from "./Fireworks";
 import styles from "./Flashcards.module.css";
+import { shuffle } from "@/lib/random";
+import { SANS, SERIF } from "@/lib/fonts";
 
 interface FlashcardsProps {
   cards: Flashcard[];
@@ -65,8 +67,6 @@ const DIFFICULTY_KEY = "metanoia:flashcards:difficulty";
 const HISTORY_LIMIT = 10;
 const RIGHT = "#4ade80";
 const WRONG = "#f87171";
-const SANS = { fontFamily: "var(--font-dm-sans), sans-serif" };
-const SERIF = { fontFamily: "var(--font-lora), Georgia, serif" };
 
 const MODES: { id: Mode; label: string; hint: string; Icon: typeof ListChecks }[] = [
   { id: "choice", label: "Múltipla escolha", hint: "Escolha a resposta entre 4 opções", Icon: ListChecks },
@@ -97,15 +97,6 @@ function writeStorage(key: string, value: unknown) {
   } catch {
     return;
   }
-}
-
-function shuffle<T>(list: T[]): T[] {
-  const arr = [...list];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
 }
 
 function dueCards(cards: Flashcard[], progress: Progress): Flashcard[] {

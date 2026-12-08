@@ -4,6 +4,7 @@ import { CSSProperties } from "react";
 import shared from "./Scene.module.css";
 import styles from "./ChessScene.module.css";
 import { SceneProps, SceneSpot as Spot } from "./SceneSpot";
+import { SANS_FAMILY as SANS, SERIF_FAMILY as SERIF } from "@/lib/fonts";
 
 type Kind = "K" | "Q" | "R" | "B" | "N" | "P";
 type Side = "w" | "b";
@@ -14,8 +15,6 @@ const DISTANCE = 6;
 const CENTER_X = 600;
 const HORIZON = 40;
 const FILES = "abcdefgh";
-const SERIF = "var(--font-lora), Georgia, serif";
-const SANS = "var(--font-dm-sans), sans-serif";
 
 export const CHESS_PHRASES = [
   "Good luck, have fun!",

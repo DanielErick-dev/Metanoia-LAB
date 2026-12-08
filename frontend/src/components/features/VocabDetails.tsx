@@ -5,6 +5,7 @@ import { VocabConjugation, VocabMore } from "@/lib/types/topic";
 import { matchesQuery } from "@/lib/text-match";
 import { SpeakButton } from "./SpeakButton";
 import { BritishTag } from "./BritishTag";
+import { SANS, SERIF } from "@/lib/fonts";
 
 interface VocabDetailsProps {
   conjugation?: VocabConjugation;
@@ -15,8 +16,6 @@ interface VocabDetailsProps {
   query?: string;
 }
 
-const SANS = { fontFamily: "var(--font-dm-sans), sans-serif" };
-const SERIF = { fontFamily: "var(--font-lora), Georgia, serif" };
 const MIN_GROUPS_FOR_FILTER = 3;
 const ALL = "__tudo";
 const FOUND = "__encontrados";

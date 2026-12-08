@@ -3,6 +3,9 @@
 import { useState, type CSSProperties } from "react";
 import { InterrogationEntry } from "@/lib/types/topic";
 import { typewriter } from "./caseFonts";
+import { shuffle } from "@/lib/random";
+
+const shuffleIndices = (length: number) => shuffle(Array.from({ length }, (_, i) => i));
 
 interface InterrogationProps {
   entries: InterrogationEntry[];
@@ -11,15 +14,6 @@ interface InterrogationProps {
 }
 
 const MONO = typewriter.style.fontFamily;
-
-function shuffledIndices(length: number): number[] {
-  const indices = Array.from({ length }, (_, i) => i);
-  for (let i = indices.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [indices[i], indices[j]] = [indices[j], indices[i]];
-  }
-  return indices;
-}
 
 function isCorrect(entry: InterrogationEntry, guess: string): boolean {
   return [entry.answer, ...(entry.accept ?? [])].includes(guess);
@@ -37,7 +31,7 @@ export function Interrogation({ entries, suspects, accent }: InterrogationProps)
   const [score, setScore] = useState(0);
 
   function start() {
-    setOrder(shuffledIndices(entries.length));
+    setOrder(shuffleIndices(entries.length));
     setStep(0);
     setGuess(null);
     setScore(0);

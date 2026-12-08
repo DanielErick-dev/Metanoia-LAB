@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { QuizData } from "@/lib/types/quiz";
+import { shuffle } from "@/lib/random";
+
+const shuffleIndices = (length: number) => shuffle(Array.from({ length }, (_, i) => i));
 
 interface QuizProps {
   quiz: QuizData;
@@ -10,15 +13,6 @@ interface QuizProps {
 interface ToastState {
   type: "correct" | "incorrect";
   message: string;
-}
-
-function shuffledIndices(length: number): number[] {
-  const indices = Array.from({ length }, (_, i) => i);
-  for (let i = indices.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [indices[i], indices[j]] = [indices[j], indices[i]];
-  }
-  return indices;
 }
 
 export function Quiz({ quiz }: QuizProps) {
@@ -33,7 +27,7 @@ export function Quiz({ quiz }: QuizProps) {
   const [toast, setToast] = useState<ToastState | null>(null);
 
   function handleStart() {
-    setOrder(shuffledIndices(quiz.questions.length));
+    setOrder(shuffleIndices(quiz.questions.length));
     setStarted(true);
   }
 
@@ -67,7 +61,7 @@ export function Quiz({ quiz }: QuizProps) {
   }
 
   function handleRestart() {
-    setOrder(shuffledIndices(quiz.questions.length));
+    setOrder(shuffleIndices(quiz.questions.length));
     setStep(0);
     setSelected(null);
     setScore(0);

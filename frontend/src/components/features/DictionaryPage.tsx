@@ -12,6 +12,7 @@ import { SpeakButton } from "./SpeakButton";
 import { BritishTag } from "./BritishTag";
 import { VocabDetails } from "./VocabDetails";
 import { ScrollToTopButton } from "./ScrollToTopButton";
+import { SANS, SERIF } from "@/lib/fonts";
 
 interface DictionaryPageProps {
   category: CategoryData;
@@ -26,8 +27,6 @@ const KINDS: { value: Kind; label: string }[] = [
   { value: "expressoes", label: "Expressões" },
 ];
 
-const SANS = { fontFamily: "var(--font-dm-sans), sans-serif" };
-const SERIF = { fontFamily: "var(--font-lora), Georgia, serif" };
 const AUTO_OPEN_LIMIT = 3;
 
 function groupByLetter(entries: DictionaryEntry[]): [string, DictionaryEntry[]][] {

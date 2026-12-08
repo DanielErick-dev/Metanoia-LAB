@@ -4,14 +4,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { TopicSection, VocabEntry, VocabMore } from "@/lib/types/topic";
 import { SCENES, centerOn } from "./scenes";
 import { ScenePractice } from "./ScenePractice";
+import { AccentButton } from "./AccentButton";
 import { SceneContext } from "./SceneSpot";
 import { VocabDetails } from "./VocabDetails";
 import { SpeakButton } from "./SpeakButton";
 import { BritishTag } from "./BritishTag";
 import styles from "./Scene.module.css";
-
-const SANS = { fontFamily: "var(--font-dm-sans), sans-serif" };
-const SERIF = { fontFamily: "var(--font-lora), Georgia, serif" };
+import { SANS, SERIF } from "@/lib/fonts";
 
 function detailsOf(entry: VocabEntry): VocabMore[] {
   const example: VocabMore[] = entry.example
@@ -78,14 +77,9 @@ export function SceneExperience({
             {showLabels ? "Esconder os nomes" : "Mostrar os nomes"}
           </button>
           {config.practice && (
-            <button
-              type="button"
-              onClick={() => setPracticing(true)}
-              className="text-xs font-semibold tracking-wide px-3 py-1.5 rounded-full cursor-pointer transition-opacity hover:opacity-85"
-              style={{ ...SANS, backgroundColor: accent, color: "#14100c" }}
-            >
+            <AccentButton accent={accent} onClick={() => setPracticing(true)} className="text-xs tracking-wide px-3 py-1.5" style={SANS}>
               Praticar
-            </button>
+            </AccentButton>
           )}
         </div>
       </div>

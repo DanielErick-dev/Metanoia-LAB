@@ -4,9 +4,8 @@ import { getCategoryBySlug, getCategoryChain, getCategoryPath } from "@/lib/cate
 import { getFlashcardsPath, getTopicPath } from "@/lib/topics";
 import { getFlashcardsForTopic } from "@/lib/flashcards";
 import { Breadcrumb } from "./Breadcrumb";
+import { SANS, SERIF } from "@/lib/fonts";
 
-const SANS = { fontFamily: "var(--font-dm-sans), sans-serif" };
-const SERIF = { fontFamily: "var(--font-lora), Georgia, serif" };
 export function ScenePage({
   topic,
   background,
