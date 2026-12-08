@@ -1,0 +1,181 @@
+import { VocabEntry } from "@/lib/types/topic";
+
+export const entries: VocabEntry[] = [
+  {
+    term: "accomplish",
+    translation: "realizar, conseguir, alcançar",
+    example: "We accomplished all the goals this month.",
+    exampleTranslation: "Nós alcançamos todas as metas este mês.",
+    conjugation: { base: "accomplish", past: "accomplished", participle: "accomplished", irregular: false },
+    more: [
+      { label: "Substantivo", text: "accomplishment = conquista.", example: "Finishing the marathon was a big accomplishment.", exampleTranslation: "Terminar a maratona foi uma grande conquista." },
+      { label: "Parecido", text: "achieve." },
+    ],
+  },
+  {
+    term: "achieve",
+    translation: "alcançar, atingir ou cumprir",
+    example: "She achieved her goal.",
+    exampleTranslation: "Ela alcançou seu objetivo/meta.",
+    conjugation: { base: "achieve", past: "achieved", participle: "achieved", irregular: false },
+  },
+  {
+    term: "add",
+    translation: "adicionar, acrescentar",
+    example: "Add a layer of security.",
+    exampleTranslation: "Adicione uma camada de segurança.",
+    conjugation: { base: "add", past: "added", participle: "added", irregular: false },
+    more: [
+      { label: "Substantivo", text: "addition = adição, acréscimo.", example: "In addition to documents, tutorials help.", exampleTranslation: "Além dos documentos, tutoriais ajudam." },
+    ],
+  },
+  {
+    term: "address",
+    translation: "resolver, tratar",
+    example: "We need to address this bug before the release.",
+    exampleTranslation: "Precisamos resolver esse bug antes do lançamento.",
+    conjugation: { base: "address", past: "addressed", participle: "addressed", irregular: false },
+    more: [
+      { label: "Substantivo", text: "endereço.", example: "What’s your email address?", exampleTranslation: "Qual é o seu endereço de e-mail?" },
+      { label: "Expressão", text: "IP address = endereço IP.", example: "What's the IP address of the server?", exampleTranslation: "Qual é o endereço IP do servidor?" },
+      { label: "Expressão", text: "address the audience = dirigir-se ao público.", example: "She addressed the audience with confidence.", exampleTranslation: "Ela se dirigiu ao público com confiança." },
+    ],
+  },
+  {
+    term: "adopt",
+    translation: "adotar",
+    example: "The API began to be widely adopted.",
+    exampleTranslation: "A API começou a ser amplamente adotada.",
+    conjugation: { base: "adopt", past: "adopted", participle: "adopted", irregular: false },
+    more: [
+      { label: "Expressão", text: "adopt a new tool = adotar uma ferramenta nova.", example: "Our team adopted a new tool for testing.", exampleTranslation: "Nosso time adotou uma ferramenta nova pra testes." },
+      { label: "Outro sentido", text: "adotar uma criança.", example: "They adopted a baby girl.", exampleTranslation: "Eles adotaram uma menininha." },
+      { label: "Adjetivo", text: "adopted = adotado(a).", example: "He's their adopted son.", exampleTranslation: "Ele é o filho adotado deles." },
+      { label: "Substantivo", text: "adoption = adoção.", example: "Adoption of the new framework was slow.", exampleTranslation: "A adoção do framework novo foi lenta." },
+    ],
+  },
+  {
+    term: "advertise",
+    translation: "anunciar, divulgar",
+    example: "They advertise on social media.",
+    exampleTranslation: "Eles anunciam nas redes sociais.",
+    conjugation: { base: "advertise", past: "advertised", participle: "advertised", irregular: false },
+    more: [
+      { label: "Substantivo", text: "advertising = publicidade, propaganda.", example: "Advertising pays for free apps.", exampleTranslation: "A publicidade paga os apps gratuitos." },
+      { label: "Substantivo", text: "ad (advertisement) = anúncio.", example: "I hate ads in the middle of videos.", exampleTranslation: "Odeio anúncio no meio dos vídeos." },
+      { label: "Diferença", text: "advertising é publicidade; advertir, avisar é warn (warning = aviso)." },
+    ],
+  },
+  {
+    term: "agree",
+    translation: "concordar; aceitar",
+    example: "The customer must know what they agree to.",
+    exampleTranslation: "O cliente precisa saber o que está aceitando.",
+    conjugation: { base: "agree", past: "agreed", participle: "agreed", irregular: false },
+    more: [
+      { label: "Expressão", text: "agree to = aceitar (termos, condições); agree with = concordar com alguém.", example: "I agree with you, but I won't agree to these terms.", exampleTranslation: "Eu concordo com você, mas não vou aceitar esses termos." },
+      { label: "Exemplo", example: "We both agree.", exampleTranslation: "Nós dois concordamos." },
+      { label: "Substantivo", text: "agreement = acordo.", example: "We finally reached an agreement.", exampleTranslation: "A gente finalmente chegou a um acordo." },
+    ],
+  },
+  {
+    term: "allow",
+    translation: "permitir, deixar",
+    example: "My parents don't allow me to go out late.",
+    exampleTranslation: "Meus pais não me deixam sair tarde.",
+    conjugation: { base: "allow", past: "allowed", participle: "allowed", irregular: false },
+    more: [
+      { label: "Em tecnologia", text: "allow list = lista de permissões; Allow é também o header HTTP que lista os métodos aceitos.", example: "The server only allows GET requests.", exampleTranslation: "O servidor só permite requisições GET." },
+      { label: "Expressão", text: "be allowed to = ter permissão para.", example: "You're not allowed to smoke here.", exampleTranslation: "Não é permitido fumar aqui." },
+      { label: "Parecido", text: "let, mais informal (let me go = me deixa ir); enable, mais técnico." },
+    ],
+  },
+  {
+    term: "anoint",
+    translation: "ungir",
+    example: "They anointed the new queen.",
+    exampleTranslation: "Eles ungiram a nova rainha.",
+    conjugation: { base: "anoint", past: "anointed", participle: "anointed", irregular: false },
+    more: [
+      { label: "Expressão", text: "the Lord’s anointed = o ungido do Senhor.", example: "David was the Lord’s anointed.", exampleTranslation: "Davi era o ungido do Senhor." },
+    ],
+  },
+  {
+    term: "apologize",
+    translation: "pedir desculpas",
+    example: "If I were you, I would apologize.",
+    exampleTranslation: "Se eu fosse você, eu pediria desculpas.",
+    conjugation: { base: "apologize", past: "apologized", participle: "apologized", irregular: false },
+    more: [
+      { label: "Expressão", text: "apologize for = pedir desculpas por.", example: "I apologize for the delay.", exampleTranslation: "Peço desculpas pela demora." },
+      { label: "Variação", british: true, text: "apologise.", example: "I apologise for the confusion.", exampleTranslation: "Peço desculpas pela confusão." },
+      { label: "Substantivo", text: "apology = pedido de desculpas.", example: "I owe you an apology.", exampleTranslation: "Te devo um pedido de desculpas." },
+    ],
+  },
+  {
+    term: "appear",
+    translation: "aparecer; parecer",
+    example: "It appears as though the server is down.",
+    exampleTranslation: "Parece que o servidor está fora do ar.",
+    conjugation: { base: "appear", past: "appeared", participle: "appeared", irregular: false },
+    more: [
+      { label: "Expressão", text: "appear as though = parecer que (formal). Mais informal: it seems like.", example: "It appears as though nobody read the email.", exampleTranslation: "Parece que ninguém leu o e-mail." },
+      { label: "Outro sentido", text: "aparecer, surgir.", example: "A message appeared on the screen.", exampleTranslation: "Uma mensagem apareceu na tela." },
+      { label: "Substantivo", text: "appearance = aparência; aparição.", example: "Don't judge people by their appearance.", exampleTranslation: "Não julgue as pessoas pela aparência." },
+    ],
+  },
+  {
+    term: "apply",
+    translation: "aplicar, mas também valer para e se candidatar",
+    conjugation: { base: "apply", past: "applied", participle: "applied", irregular: false },
+    more: [
+      { label: "Expressão", text: "apply to = valer para / ser válido para.", example: "This rule applies to all users.", exampleTranslation: "Essa regra vale para todos os usuários." },
+      { label: "Expressão", text: "apply for = se candidatar a.", example: "I applied for a developer job.", exampleTranslation: "Eu me candidatei a uma vaga de desenvolvedor." },
+      { label: "Expressão", text: "apply a patch = aplicar uma correção.", example: "We need to apply a patch to the server.", exampleTranslation: "A gente precisa aplicar uma correção no servidor." },
+      { label: "Substantivo", text: "application (aplicação, candidatura).", example: "I sent my application yesterday.", exampleTranslation: "Mandei minha candidatura ontem." },
+    ],
+  },
+  {
+    term: "appoint",
+    translation: "nomear alguém para uma função",
+    example: "They decided to appoint her as team leader.",
+    exampleTranslation: "Eles decidiram nomeá-la líder da equipe.",
+    conjugation: { base: "appoint", past: "appointed", participle: "appointed", irregular: false },
+    more: [
+      { label: "Exemplo", example: "He was appointed manager last year.", exampleTranslation: "Ele foi nomeado gerente no ano passado." },
+      { label: "Adjetivo", text: "appointed = nomeado.", example: "The newly appointed manager starts on Monday.", exampleTranslation: "O gerente recém-nomeado começa na segunda." },
+      { label: "Substantivo", text: "appointment = compromisso marcado, consulta (no médico, no dentista).", example: "I have a dentist appointment today.", exampleTranslation: "Tenho consulta no dentista hoje." },
+    ],
+  },
+  {
+    term: "arrive",
+    translation: "chegar",
+    example: "I didn't hear you arrive.",
+    exampleTranslation: "Não te ouvi chegar.",
+    conjugation: { base: "arrive", past: "arrived", participle: "arrived", irregular: false },
+    more: [
+      { label: "Uso", text: "arrive at + lugar pequeno (arrive at the airport); arrive in + cidade ou país (arrive in Brazil)." },
+      { label: "Substantivo", text: "arrival = chegada.", example: "Check the arrival time of the flight.", exampleTranslation: "Confere o horário de chegada do voo." },
+    ],
+  },
+  {
+    term: "assure",
+    translation: "assegurar, garantir (a alguém)",
+    example: "I assure you, it's safe.",
+    exampleTranslation: "Eu te garanto, é seguro.",
+    conjugation: { base: "assure", past: "assured", participle: "assured", irregular: false },
+    more: [
+      { label: "Diferença", text: "assure é convencer alguém; ensure é garantir que algo aconteça." },
+    ],
+  },
+  {
+    term: "avoid",
+    translation: "evitar",
+    example: "Avoid sending secrets in payloads.",
+    exampleTranslation: "Evite mandar segredos nos payloads.",
+    conjugation: { base: "avoid", past: "avoided", participle: "avoided", irregular: false },
+    more: [
+      { label: "Uso", text: "avoid + verbo-ing, nunca avoid to.", example: "Avoid using weak passwords.", exampleTranslation: "Evite usar senhas fracas." },
+    ],
+  },
+];
