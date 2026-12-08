@@ -18,7 +18,8 @@ export interface DialogueNode {
 
 export interface Dialogue {
   character: string;
-  place: string;
+  characterIntro: string;
+  enterLabel: string;
   goal: string;
   start: string;
   nodes: Record<string, DialogueNode>;

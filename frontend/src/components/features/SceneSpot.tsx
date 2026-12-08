@@ -41,6 +41,7 @@ export function SceneSpot({
       role="button"
       tabIndex={0}
       aria-label={term}
+      data-spot={term}
       aria-pressed={isActive}
       onClick={() => onSelect(term)}
       onKeyDown={(event) => {

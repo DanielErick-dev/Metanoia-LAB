@@ -40,7 +40,7 @@ export function SceneZoom({
   useLayoutEffect(() => {
     const host = frame.current;
     const svg = host?.querySelector("svg");
-    const spot = svg?.querySelector<SVGGraphicsElement>(`[aria-label="${CSS.escape(target)}"]`);
+    const spot = svg?.querySelector<SVGGraphicsElement>(`[data-spot="${CSS.escape(target)}"]`);
     const screen = svg?.getScreenCTM();
     const local = spot?.getScreenCTM();
     if (!host || !svg || !spot || !screen || !local) {

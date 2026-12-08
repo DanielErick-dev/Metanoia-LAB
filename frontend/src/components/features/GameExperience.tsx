@@ -24,7 +24,7 @@ export function GameExperience({ kind, title, accent }: { kind: keyof typeof GAM
           className="text-base font-semibold px-7 py-3 rounded-full cursor-pointer transition-opacity hover:opacity-85"
           style={{ backgroundColor: accent, color: "#14100c", fontFamily: "var(--font-dm-sans), sans-serif" }}
         >
-          Entrar na {game.dialogue.place}
+          {game.dialogue.enterLabel}
         </button>
       </div>
       {playing && <DialogueGame game={game} background={background} title={title} accent={accent} onExit={() => setPlaying(false)} />}

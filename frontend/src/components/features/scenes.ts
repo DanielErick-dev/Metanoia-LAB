@@ -13,7 +13,7 @@ export interface SceneConfig {
   actions: Set<string>;
   standIns: Record<string, string>;
   actionPlaces: Record<string, string>;
-  practice?: { skip: string[]; missions: SceneMission[] };
+  practice?: { place: string; enterLabel: string; skip: string[]; missions: SceneMission[] };
 }
 
 export interface SceneMission {
@@ -83,6 +83,8 @@ export const SCENES: Record<NonNullable<TopicData["scene"]>, SceneConfig> = {
       blend: "blender",
     },
     practice: {
+      place: "kitchen",
+      enterLabel: "Entrar na cozinha",
       skip: ["kitchen"],
       missions: [
         { verb: "boil", sentence: "Boil some water.", answers: ["pot", "kettle"] },
@@ -235,7 +237,7 @@ export function sceneActionFor(config: SceneConfig, term: string): string | null
 
 export function centerOn(scroller: HTMLDivElement | null, config: SceneConfig, term: string, smooth: boolean) {
   if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return;
-  const target = scroller.querySelector(`[aria-label="${CSS.escape(sceneObjectFor(config, term))}"]`);
+  const target = scroller.querySelector(`[data-spot="${CSS.escape(sceneObjectFor(config, term))}"]`);
   if (!target) return;
   const box = target.getBoundingClientRect();
   const frame = scroller.getBoundingClientRect();

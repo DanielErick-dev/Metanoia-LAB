@@ -41,7 +41,8 @@ function capitalize(text: string): string {
 
 export const cafeDialogue: Dialogue = {
   character: "Barista",
-  place: "cafeteria",
+  characterIntro: "a barista",
+  enterLabel: "Entrar na cafeteria",
   goal: "Peça um café do começo ao fim: bebida, tamanho, leite, pra viagem ou não, nome e pagamento.",
   start: "greet",
   nodes: {
