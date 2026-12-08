@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { CategoryData } from "@/lib/types/category";
 import { getCategoryBySlug, getCategoryChain, getCategoryPath } from "@/lib/categories";
-import { DictionaryEntry, dictionary, searchDictionary } from "@/lib/dictionary";
+import type { DictionaryEntry } from "@/lib/dictionary";
+import { searchDictionary } from "@/lib/dictionary-search";
 import { normalize } from "@/lib/text-match";
 import { Breadcrumb } from "./Breadcrumb";
 import { SpeakButton } from "./SpeakButton";
@@ -14,6 +15,7 @@ import { ScrollToTopButton } from "./ScrollToTopButton";
 
 interface DictionaryPageProps {
   category: CategoryData;
+  entries: DictionaryEntry[];
 }
 
 type Kind = "todas" | "palavras" | "expressoes";
@@ -36,7 +38,7 @@ function groupByLetter(entries: DictionaryEntry[]): [string, DictionaryEntry[]][
   return [...groups.entries()];
 }
 
-export function DictionaryPage({ category }: DictionaryPageProps) {
+export function DictionaryPage({ category, entries }: DictionaryPageProps) {
   const [search, setSearch] = useState("");
   const [kind, setKind] = useState<Kind>("todas");
   const [open, setOpen] = useState<Set<string>>(new Set());
@@ -51,10 +53,10 @@ export function DictionaryPage({ category }: DictionaryPageProps) {
 
   const byKind = useMemo(
     () =>
-      dictionary.filter((e) =>
+      entries.filter((e) =>
         kind === "todas" ? true : kind === "expressoes" ? e.isPhrase : !e.isPhrase
       ),
-    [kind]
+    [entries, kind]
   );
   const results = useMemo(() => searchDictionary(byKind, search), [byKind, search]);
   const searching = search.trim().length > 0;
@@ -201,7 +203,7 @@ export function DictionaryPage({ category }: DictionaryPageProps) {
         </div>
 
         <p className="text-xs tracking-widest uppercase font-medium mb-3" style={{ ...SANS, color: accent }}>
-          {dictionary.length} verbetes
+          {entries.length} verbetes
         </p>
         <h1 className="text-4xl sm:text-5xl font-semibold text-white mb-3" style={SERIF}>
           {category.title}

@@ -11,6 +11,7 @@ import {
 import { getFlashcardsForTopic } from "@/lib/flashcards";
 import { categories, getCategoryBySlug, getCategoryPath } from "@/lib/categories";
 import { getQuizByPath, getQuizPath, quizzes } from "@/lib/quizzes";
+import { dictionary } from "@/lib/dictionary";
 import { TopicPage } from "@/components/features/TopicPage";
 import { ScenePage } from "@/components/features/ScenePage";
 import { SceneExperience } from "@/components/features/SceneExperience";
@@ -148,7 +149,7 @@ export default async function Page({ params }: PageProps) {
       if (firstChapter) redirect(`/${getTopicPath(firstChapter)}`);
     }
     if (category.layout === "dictionary") {
-      return <DictionaryPage category={category} />;
+      return <DictionaryPage category={category} entries={dictionary} />;
     }
     return <CategoryPage category={category} />;
   }

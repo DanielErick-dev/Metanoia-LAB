@@ -1,5 +1,5 @@
 import { TopicData } from "../types/topic";
-import { getCategoryPath } from "../categories";
+import { FLASHCARDS_SUFFIX, PRESENTATION_SUFFIX, getTopicPath } from "./paths";
 import { getFlashcardsForTopic } from "../flashcards";
 import  { trindade } from "./trindade";
 import { epicteto } from "./epicteto";
@@ -58,6 +58,8 @@ import { fastapiCrudBancoDeDados } from "./fastapi-crud-banco-de-dados";
 import { fastapiCrudUsuarios } from "./fastapi-crud-usuarios";
 import { fastapiCrudMarcasCarros } from "./fastapi-crud-marcas-carros";
 import { fastapiProgramacaoAssincrona } from "./fastapi-programacao-assincrona";
+
+export { getFlashcardsPath, getPresentationPath, getTopicPath } from "./paths";
 
 export const topics: TopicData[] = [
   trindade,
@@ -121,18 +123,8 @@ export function getTopicBySlug(slug: string): TopicData | undefined {
   return topics.find((t) => t.slug === slug);
 }
 
-export function getTopicPath(topic: TopicData): string {
-  return `${getCategoryPath(topic.categorySlug)}/${topic.slug}`;
-}
-
 export function getTopicByPath(path: string): TopicData | undefined {
   return topics.find((t) => getTopicPath(t) === path);
-}
-
-const PRESENTATION_SUFFIX = "/apresentacao";
-
-export function getPresentationPath(topic: TopicData): string {
-  return `${getTopicPath(topic)}${PRESENTATION_SUFFIX}`;
 }
 
 export function getTopicByPresentationPath(path: string): TopicData | undefined {
@@ -140,12 +132,6 @@ export function getTopicByPresentationPath(path: string): TopicData | undefined 
   const topicPath = path.slice(0, -PRESENTATION_SUFFIX.length);
   const topic = getTopicByPath(topicPath);
   return topic?.slides ? topic : undefined;
-}
-
-const FLASHCARDS_SUFFIX = "/flashcards";
-
-export function getFlashcardsPath(topic: TopicData): string {
-  return `${getTopicPath(topic)}${FLASHCARDS_SUFFIX}`;
 }
 
 export function getTopicByFlashcardsPath(path: string): TopicData | undefined {

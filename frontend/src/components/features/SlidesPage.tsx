@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { TopicData } from "@/lib/types/topic";
-import { getTopicPath } from "@/lib/topics";
+import { getTopicPath } from "@/lib/topics/paths";
 
 interface SlidesPageProps {
   topic: TopicData;
