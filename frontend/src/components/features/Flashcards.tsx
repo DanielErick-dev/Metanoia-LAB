@@ -4,6 +4,7 @@ import { CSSProperties, FormEvent, useCallback, useEffect, useMemo, useRef, useS
 import { Check, Flame, Image as ImageIcon, Keyboard, Layers, ListChecks, Volume2, VolumeX, X } from "lucide-react";
 import { Flashcard } from "@/lib/flashcards";
 import { TopicData } from "@/lib/types/topic";
+import { speak } from "@/lib/speak";
 import { AnswerVerdict, checkAnswer } from "@/lib/answer-match";
 import { normalize } from "@/lib/text-match";
 import { SCENES, SceneConfig, sceneObjectFor } from "./scenes";
@@ -155,14 +156,6 @@ function buildHardOptions(card: Flashcard, all: Flashcard[], config: SceneConfig
     if (distractors.length === 3) break;
   }
   return shuffle([{ value: card.front, hint: card.translation }, ...distractors]);
-}
-
-function speak(text: string) {
-  if (typeof window === "undefined" || !window.speechSynthesis) return;
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-US";
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utterance);
 }
 
 function formatDate(iso: string): string {

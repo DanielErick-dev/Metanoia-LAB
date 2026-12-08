@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { VocabEntry } from "@/lib/types/topic";
-import { speak } from "@/lib/speak";
+import { speak, stopSpeaking } from "@/lib/speak";
 import { SceneConfig, centerOn, sceneActionFor } from "./scenes";
 import { SceneContext } from "./SceneSpot";
 import { GameToast, useToast } from "./GameToast";
@@ -119,7 +119,7 @@ export function ScenePractice({
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
-      window.speechSynthesis?.cancel();
+      stopSpeaking();
     };
   }, []);
 
@@ -167,6 +167,10 @@ export function ScenePractice({
 
   function start() {
     const queue = shuffle(buildPool()).slice(0, size);
+    if (queue.length === 0) {
+      setPhase("setup");
+      return;
+    }
     setRound({ queue, index: 0, misses: 0, firstTry: 0, missed: [] });
     setFeedback(null);
     clear();

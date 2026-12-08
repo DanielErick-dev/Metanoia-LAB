@@ -96,7 +96,14 @@ export function DialogueGame({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  function stopListening() {
+    recognition.current?.abort();
+    recognition.current = null;
+    setListening(false);
+  }
+
   function say(text: string) {
+    stopListening();
     setBubble(text);
     speak(text, { onStart: () => setTalking(true), onEnd: () => setTalking(false) });
   }
@@ -123,6 +130,7 @@ export function DialogueGame({
 
   function choose(option: DialogueOption) {
     if (finished) return;
+    stopListening();
     setReply(option.text);
     if (option.tone === "odd" || !option.next) {
       setAttempts(attempts + 1);
@@ -140,19 +148,23 @@ export function DialogueGame({
   }
 
   const chooseRef = useRef(choose);
+  const nodeRef = useRef(nodeId);
   useEffect(() => {
     chooseRef.current = choose;
+    nodeRef.current = nodeId;
   });
 
   function listen() {
     if (listening) {
-      recognition.current?.abort();
+      stopListening();
       return;
     }
     const instance = createRecognition();
     if (!instance) return;
     recognition.current = instance;
+    const askedAt = nodeId;
     instance.onresult = (event) => {
+      if (recognition.current !== instance || nodeRef.current !== askedAt) return;
       const heard = Array.from(event.results[0] ?? []).map((alternative) => alternative.transcript);
       const match = closestMatch(heard, options.map((option) => option.text));
       if (match.score >= MATCH_THRESHOLD) {
@@ -273,8 +285,8 @@ export function DialogueGame({
                   </div>
                   {toReview.length > 0 ? (
                     <ul className="space-y-3">
-                      {toReview.map((step) => (
-                        <li key={step.option.text} className="rounded-xl border border-stone-800 p-3" style={SERIF}>
+                      {toReview.map((step, index) => (
+                        <li key={index} className="rounded-xl border border-stone-800 p-3" style={SERIF}>
                           <p className="text-stone-400 text-sm">You said: “{step.option.text}”</p>
                           {step.natural.length > 0 && (
                             <p className="text-emerald-300">More natural: “{step.natural.map((item) => item.text).join("” or “")}”</p>

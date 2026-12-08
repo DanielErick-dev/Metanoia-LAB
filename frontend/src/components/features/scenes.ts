@@ -235,7 +235,7 @@ export function sceneActionFor(config: SceneConfig, term: string): string | null
 
 export function centerOn(scroller: HTMLDivElement | null, config: SceneConfig, term: string, smooth: boolean) {
   if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return;
-  const target = scroller.querySelector(`[aria-label="${sceneObjectFor(config, term)}"]`);
+  const target = scroller.querySelector(`[aria-label="${CSS.escape(sceneObjectFor(config, term))}"]`);
   if (!target) return;
   const box = target.getBoundingClientRect();
   const frame = scroller.getBoundingClientRect();

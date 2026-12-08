@@ -5,14 +5,21 @@ const SIZE_PRICES: Record<string, number> = { small: 0, medium: 0.5, large: 1 };
 const MILK_PRICES: Record<string, number> = { whole: 0, oat: 0.75, almond: 0.75 };
 const EXTRA_PRICES: Record<string, number> = { muffin: 3, none: 0 };
 
+function money(value: number): string {
+  return `$${value.toFixed(2)}`;
+}
+
 export const CAFE_MENU = [
-  ["Latte", "$4.50"],
-  ["Cappuccino", "$4.25"],
-  ["Americano", "$3.25"],
-  ["Blueberry muffin", "$3.00"],
+  ["Latte", money(DRINK_PRICES.latte)],
+  ["Cappuccino", money(DRINK_PRICES.cappuccino)],
+  ["Americano", money(DRINK_PRICES.americano)],
+  ["Blueberry muffin", money(EXTRA_PRICES.muffin)],
 ];
 
-export const CAFE_MENU_NOTES = ["Medium +$0.50 · Large +$1.00", "Oat or almond milk +$0.75"];
+export const CAFE_MENU_NOTES = [
+  `Medium +${money(SIZE_PRICES.medium)} · Large +${money(SIZE_PRICES.large)}`,
+  `Oat or almond milk +${money(MILK_PRICES.oat)}`,
+];
 
 function price(state: DialogueState): string {
   const total =
@@ -20,7 +27,7 @@ function price(state: DialogueState): string {
     (SIZE_PRICES[state.size] ?? 0) +
     (MILK_PRICES[state.milk] ?? 0) +
     (EXTRA_PRICES[state.extra] ?? 0);
-  return `$${total.toFixed(2)}`;
+  return money(total);
 }
 
 function drinkName(state: DialogueState): string {

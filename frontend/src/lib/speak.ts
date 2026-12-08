@@ -5,8 +5,22 @@ interface SpeakHandlers {
 
 const PREFERRED_VOICES = ["Samantha", "Google US English", "Microsoft Aria", "Microsoft Jenny"];
 
+let cachedVoices: SpeechSynthesisVoice[] = [];
+let watchingVoices = false;
+
+function englishVoices(): SpeechSynthesisVoice[] {
+  if (!watchingVoices) {
+    watchingVoices = true;
+    window.speechSynthesis.addEventListener("voiceschanged", () => {
+      cachedVoices = window.speechSynthesis.getVoices();
+    });
+  }
+  if (cachedVoices.length === 0) cachedVoices = window.speechSynthesis.getVoices();
+  return cachedVoices.filter((voice) => voice.lang.startsWith("en"));
+}
+
 function pickVoice(): SpeechSynthesisVoice | undefined {
-  const voices = window.speechSynthesis.getVoices().filter((voice) => voice.lang.startsWith("en"));
+  const voices = englishVoices();
   return PREFERRED_VOICES.map((name) => voices.find((voice) => voice.name.includes(name))).find(Boolean) ?? voices[0];
 }
 
