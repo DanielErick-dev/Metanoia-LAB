@@ -4,20 +4,19 @@ import { getCategoryBySlug, getCategoryChain, getCategoryPath } from "@/lib/cate
 import { getFlashcardsPath, getTopicPath } from "@/lib/topics";
 import { getFlashcardsForTopic } from "@/lib/flashcards";
 import { Breadcrumb } from "./Breadcrumb";
-import { SceneExperience } from "./SceneExperience";
 
 const SANS = { fontFamily: "var(--font-dm-sans), sans-serif" };
 const SERIF = { fontFamily: "var(--font-lora), Georgia, serif" };
-const BACKGROUNDS = { kitchen: "#14100c", church: "#100e18", chess: "#0d1210" };
-
 export function ScenePage({
   topic,
-  kind,
+  background,
   relatedTopics,
+  children,
 }: {
   topic: TopicData;
-  kind: keyof typeof BACKGROUNDS;
+  background: string;
   relatedTopics: TopicData[];
+  children: React.ReactNode;
 }) {
   const category = getCategoryBySlug(topic.categorySlug);
   const breadcrumbItems = [
@@ -27,7 +26,7 @@ export function ScenePage({
   const flashcardsCount = getFlashcardsForTopic(topic).length;
 
   return (
-    <main className="min-h-screen text-stone-100" style={{ backgroundColor: BACKGROUNDS[kind] }}>
+    <main className="min-h-screen text-stone-100" style={{ backgroundColor: background }}>
       <header className="px-4 sm:px-8 py-5 flex items-center justify-between max-w-6xl mx-auto">
         <Link href="/" className="flex items-center gap-3 group">
           <span className="text-emerald-400 text-xl">◈</span>
@@ -69,7 +68,7 @@ export function ScenePage({
           )}
         </div>
 
-        <SceneExperience kind={kind} sections={topic.sections} accent={topic.accent} title={topic.title} />
+        {children}
 
         {relatedTopics.length > 0 && (
           <nav className="mt-14 pt-6 border-t border-stone-800 flex flex-wrap items-center gap-x-5 gap-y-2" style={SANS}>

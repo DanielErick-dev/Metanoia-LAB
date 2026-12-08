@@ -1,0 +1,91 @@
+.barista {
+  animation: breathe 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.eyes {
+  animation: blink 5s infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.mouthTalk {
+  animation: talk 0.22s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.steam {
+  animation: steam 2.8s ease-out infinite;
+  transform-box: fill-box;
+}
+
+.steam:nth-of-type(2) {
+  animation-delay: 1.2s;
+}
+
+.served {
+  animation: slide-in 0.5s ease-out;
+}
+
+@keyframes breathe {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes talk {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barista,
+  .eyes,
+  .mouthTalk,
+  .steam,
+  .served {
+    animation: none;
+  }
+}

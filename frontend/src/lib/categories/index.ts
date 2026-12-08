@@ -113,6 +113,14 @@ export const categories: CategoryData[] = [
     status: "em-construcao",
   },
   {
+    slug: "situacoes",
+    title: "Situações",
+    subtitle: "Simulações do dia a dia pra praticar respondendo em inglês, como se estivesse lá",
+    accent: "#34d399",
+    parentSlug: "ingles",
+    status: "em-construcao",
+  },
+  {
     slug: "dicionario",
     title: "Dicionário",
     subtitle: "Todas as palavras e expressões que já anotei, num lugar só pra consultar",

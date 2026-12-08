@@ -5,6 +5,7 @@ import { VocabEntry } from "@/lib/types/topic";
 import { speak } from "@/lib/speak";
 import { SceneConfig, centerOn, sceneActionFor } from "./scenes";
 import { SceneContext } from "./SceneSpot";
+import { GameToast, useToast } from "./GameToast";
 import styles from "./Scene.module.css";
 
 const SANS = { fontFamily: "var(--font-dm-sans), sans-serif" };
@@ -15,7 +16,6 @@ type Clue = "word" | "audio";
 type Exercise = "objects" | "actions";
 type Phase = "setup" | "playing" | "done";
 type Feedback = { kind: "wrong"; term: string } | { kind: "right" } | { kind: "reveal" } | null;
-type Toast = { id: number; tone: "right" | "wrong" | "reveal"; text: string };
 
 interface Item {
   key: string;
@@ -53,11 +53,6 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
-const TOAST_STYLE: Record<Toast["tone"], { icon: string; color: string; border: string }> = {
-  right: { icon: "✓", color: "#34d399", border: "#34d39966" },
-  wrong: { icon: "✕", color: "#f87171", border: "#f8717166" },
-  reveal: { icon: "↓", color: "#fbbf24", border: "#fbbf2466" },
-};
 
 function Highlight({ text, word, accent }: { text: string; word: string; accent: string }) {
   const at = text.toLowerCase().indexOf(word.toLowerCase());
@@ -108,7 +103,7 @@ export function ScenePractice({
   const [phase, setPhase] = useState<Phase>("setup");
   const [exercise, setExercise] = useState<Exercise>("objects");
   const [clue, setClue] = useState<Clue>("word");
-  const [toast, setToast] = useState<Toast | null>(null);
+  const { toast, notify, clear } = useToast();
   const [size, setSize] = useState(10);
   const [round, setRound] = useState<Round | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);
@@ -145,16 +140,6 @@ export function ScenePractice({
     if (phase === "setup") startButton.current?.focus();
   }, [phase]);
 
-  function notify(tone: Toast["tone"], text: string) {
-    setToast({ id: Date.now(), tone, text });
-  }
-
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), toast.tone === "reveal" ? 2800 : 1700);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
-
   function buildPool(): Item[] {
     const onScreen = new Set(
       Array.from(scroller.current?.querySelectorAll("[role=button][aria-label]") ?? []).map((node) => node.getAttribute("aria-label") ?? ""),
@@ -184,7 +169,7 @@ export function ScenePractice({
     const queue = shuffle(buildPool()).slice(0, size);
     setRound({ queue, index: 0, misses: 0, firstTry: 0, missed: [] });
     setFeedback(null);
-    setToast(null);
+    clear();
     setPhase("playing");
     if (clue === "audio" && queue[0]) speak(queue[0].prompt);
   }
@@ -228,7 +213,7 @@ export function ScenePractice({
       const queue = isRepeat ? round.queue : [...round.queue, target];
       setRound({ ...round, misses, missed, queue });
       setFeedback({ kind: "reveal" });
-      notify("reveal", isMission ? `Use: ${target.answers.join(" or ")}` : `Here it is: ${target.prompt}`);
+      notify("reveal", isMission ? `Use: ${target.answers.join(" or ")}` : `Here it is: ${target.prompt}`, 2800);
       centerOn(scroller.current, config, target.answers[0], true);
       return;
     }
@@ -325,22 +310,7 @@ export function ScenePractice({
           </SceneContext.Provider>
         </div>
 
-        <div aria-live="polite" className="pointer-events-none absolute top-4 inset-x-0 flex justify-center px-4">
-          {toast && (
-            <div
-              key={toast.id}
-              className={`${styles.toast} flex items-center gap-2 px-4 py-2 rounded-full border bg-stone-950/90 shadow-xl text-sm sm:text-base`}
-              style={{ borderColor: TOAST_STYLE[toast.tone].border }}
-            >
-              <span className="font-bold" style={{ color: TOAST_STYLE[toast.tone].color }}>
-                {TOAST_STYLE[toast.tone].icon}
-              </span>
-              <span className="text-stone-100" style={SERIF}>
-                {toast.text}
-              </span>
-            </div>
-          )}
-        </div>
+        <GameToast toast={toast} />
 
         {phase !== "playing" && (
           <div className="absolute inset-0 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[3px]">

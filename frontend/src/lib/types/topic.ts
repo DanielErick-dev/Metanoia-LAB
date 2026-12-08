@@ -157,5 +157,6 @@ export interface TopicData {
   slides?: Slide[];
   status?: "em-breve" | "em-construcao";
   scene?: "kitchen" | "church" | "chess";
+  game?: "cafe";
   quizUrl?: string;
 }

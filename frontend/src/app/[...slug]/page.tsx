@@ -13,6 +13,9 @@ import { categories, getCategoryBySlug, getCategoryPath } from "@/lib/categories
 import { getQuizByPath, getQuizPath, quizzes } from "@/lib/quizzes";
 import { TopicPage } from "@/components/features/TopicPage";
 import { ScenePage } from "@/components/features/ScenePage";
+import { SceneExperience } from "@/components/features/SceneExperience";
+import { GameExperience } from "@/components/features/GameExperience";
+import { GAME_BACKGROUNDS, SCENE_BACKGROUNDS } from "@/lib/stage-backgrounds";
 import { CategoryPage } from "@/components/features/CategoryPage";
 import { GuidePage } from "@/components/features/GuidePage";
 import { QuizPage } from "@/components/features/QuizPage";
@@ -104,7 +107,19 @@ export default async function Page({ params }: PageProps) {
       .filter(Boolean) as typeof topics;
 
     if (topic.scene) {
-      return <ScenePage topic={topic} kind={topic.scene} relatedTopics={relatedTopics} />;
+      return (
+        <ScenePage topic={topic} background={SCENE_BACKGROUNDS[topic.scene]} relatedTopics={relatedTopics}>
+          <SceneExperience kind={topic.scene} sections={topic.sections} accent={topic.accent} title={topic.title} />
+        </ScenePage>
+      );
+    }
+
+    if (topic.game) {
+      return (
+        <ScenePage topic={topic} background={GAME_BACKGROUNDS[topic.game]} relatedTopics={relatedTopics}>
+          <GameExperience kind={topic.game} title={topic.title} accent={topic.accent} />
+        </ScenePage>
+      );
     }
 
     const topicCategory = getCategoryBySlug(topic.categorySlug);
