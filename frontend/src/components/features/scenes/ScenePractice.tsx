@@ -44,7 +44,7 @@ const SIZES = [5, 10, 20].map((value) => ({ value, label: String(value) }));
 
 const EXERCISES: { value: Exercise; label: string; note: string }[] = [
   { value: "objects", label: "Objetos", note: "Where is…? Encontre o objeto pelo nome" },
-  { value: "actions", label: "Ações", note: "Leia a ordem e clique no que usaria pra fazer" },
+  { value: "actions", label: "Ações", note: "Leia a frase e clique em quem ou no que combina" },
 ];
 
 function Highlight({ text, word, accent }: { text: string; word: string; accent: string }) {
@@ -155,7 +155,7 @@ export function ScenePractice({
           key: mission.verb,
           prompt: mission.sentence,
           answers: mission.answers.filter((answer) => onScreen.has(answer)),
-          action: config.actions.has(mission.verb) ? mission.verb : null,
+          action: mission.action ?? (config.actions.has(mission.verb) ? mission.verb : null),
         }));
     }
     const skip = new Set(config.practice?.skip ?? []);
@@ -239,7 +239,7 @@ export function ScenePractice({
 
   const hud = phase === "playing" && round && target && (
     <div className="px-4 sm:px-8 pt-5 pb-4 flex flex-col items-center text-center gap-2">
-      <span className="text-sm text-stone-400">{isMission ? "What would you use?" : "Where is…"}</span>
+      <span className="text-sm text-stone-400">{isMission ? (config.practice?.missionQuestion ?? "What would you use?") : "Where is…"}</span>
       <div className="flex items-center gap-3">
         {showWord ? (
           <span className={`${isMission ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"} font-semibold text-white`} style={SERIF}>
@@ -267,7 +267,7 @@ export function ScenePractice({
           Next
         </AccentButton>
       ) : (
-        <p className="text-sm text-stone-500">{isMission ? "Click what you would use." : `Find it in the ${place}.`}</p>
+        <p className="text-sm text-stone-500">{isMission ? (config.practice?.missionHint ?? "Click what you would use.") : `Find it in the ${place}.`}</p>
       )}
     </div>
   );

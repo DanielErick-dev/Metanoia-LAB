@@ -13,13 +13,21 @@ export interface SceneConfig {
   actions: Set<string>;
   standIns: Record<string, string>;
   actionPlaces: Record<string, string>;
-  practice?: { place: string; enterLabel: string; skip: string[]; missions: SceneMission[] };
+  practice?: {
+    place: string;
+    enterLabel: string;
+    missionQuestion: string;
+    missionHint: string;
+    skip: string[];
+    missions: SceneMission[];
+  };
 }
 
 export interface SceneMission {
   verb: string;
   sentence: string;
   answers: string[];
+  action?: string;
 }
 
 export const SCENES: Record<NonNullable<TopicData["scene"]>, SceneConfig> = {
@@ -85,6 +93,8 @@ export const SCENES: Record<NonNullable<TopicData["scene"]>, SceneConfig> = {
     practice: {
       place: "kitchen",
       enterLabel: "Entrar na cozinha",
+      missionQuestion: "What would you use?",
+      missionHint: "Click what you would use.",
       skip: ["kitchen"],
       missions: [
         { verb: "boil", sentence: "Boil some water.", answers: ["pot", "kettle"] },
@@ -138,6 +148,22 @@ export const SCENES: Record<NonNullable<TopicData["scene"]>, SceneConfig> = {
     ]),
     standIns: { preach: "preacher", preaching: "preacher", welcome: "minister", leader: "church leader" },
     actionPlaces: {},
+    practice: {
+      place: "church",
+      enterLabel: "Entrar na igreja",
+      missionQuestion: "Who or what fits?",
+      missionHint: "Click who or what fits.",
+      skip: ["church", "faith", "sing", "anoint"],
+      missions: [
+        { verb: "preach", sentence: "Who will preach today?", answers: ["preacher", "pastor"] },
+        { verb: "sing", sentence: "Sing a song with everyone.", answers: ["sing", "congregation"] },
+        { verb: "welcome", sentence: "Who welcomes people at the door?", answers: ["minister"] },
+        { verb: "anoint", sentence: "Who will anoint the sick with oil?", answers: ["anoint"] },
+        { verb: "lead", sentence: "Who leads the church?", answers: ["church leader", "pastor"], action: "church leader" },
+        { verb: "listen", sentence: "Listen to the message.", answers: ["sermon", "preacher"], action: "sermon" },
+        { verb: "gather", sentence: "Who gathers to worship on Sunday?", answers: ["congregation"], action: "congregation" },
+      ],
+    },
   },
   chess: {
     Scene: ChessScene,
