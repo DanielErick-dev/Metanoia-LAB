@@ -1,4 +1,4 @@
-import { Dialogue, DialogueState } from "@/lib/types/dialogue";
+import { DialogueState, defineDialogue } from "@/lib/types/dialogue";
 
 const DRINK_PRICES: Record<string, number> = { latte: 4.5, cappuccino: 4.25, americano: 3.25 };
 const SIZE_PRICES: Record<string, number> = { small: 0, medium: 0.5, large: 1 };
@@ -39,7 +39,7 @@ function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-export const cafeDialogue: Dialogue = {
+export const cafeDialogue = defineDialogue({
   character: "Barista",
   characterIntro: "a barista",
   enterLabel: "Entrar na cafeteria",
@@ -229,4 +229,4 @@ export const cafeDialogue: Dialogue = {
       state.name && `Name: ${state.name}`,
       state.pay && `Paid by ${state.pay}`,
     ].filter((line): line is string => Boolean(line)),
-};
+});
