@@ -6,9 +6,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { CodeBlock } from "./CodeBlock";
 import { SpeakButton } from "./SpeakButton";
-import { Lineup } from "./Lineup";
-import { Interrogation } from "./Interrogation";
-import { Confrontation } from "./Confrontation";
+import { Lineup } from "@/components/features/case/Lineup";
+import { Interrogation } from "@/components/features/case/Interrogation";
+import { Confrontation } from "@/components/features/case/Confrontation";
 import { VocabDetails } from "./VocabDetails";
 import { BritishTag } from "./BritishTag";
 

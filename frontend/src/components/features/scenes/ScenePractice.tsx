@@ -7,10 +7,10 @@ import { shuffle } from "@/lib/random";
 import { SERIF } from "@/lib/fonts";
 import { SceneConfig, centerOn, sceneActionFor } from "./scenes";
 import { SceneContext } from "./SceneSpot";
-import { GameToast, useToast } from "./GameToast";
-import { GameShell } from "./GameShell";
-import { AccentButton } from "./AccentButton";
-import { SpeakerIcon } from "./SpeakButton";
+import { GameToast, useToast } from "@/components/features/games/GameToast";
+import { GameShell } from "@/components/features/games/GameShell";
+import { AccentButton } from "@/components/features/games/AccentButton";
+import { SpeakerIcon } from "@/components/features/topic/SpeakButton";
 import styles from "./Scene.module.css";
 
 const NEXT_DELAY = 1600;

@@ -4,7 +4,7 @@ import { getCategoryBySlug, getCategoryChain, getCategoryPath } from "@/lib/cate
 import { getFlashcardsForTopic, Flashcard } from "@/lib/flashcards";
 import { getFlashcardImages } from "@/lib/flashcard-images";
 import { getFlashcardsPath, getTopicPath } from "@/lib/topics";
-import { Breadcrumb } from "./Breadcrumb";
+import { Breadcrumb } from "@/components/features/topic/Breadcrumb";
 import { Flashcards } from "./Flashcards";
 
 interface FlashcardsPageProps {

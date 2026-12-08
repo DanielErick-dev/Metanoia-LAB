@@ -1,4 +1,4 @@
-import { HomeLibrary } from "@/components/features/HomeLibrary";
+import { HomeLibrary } from "@/components/features/library/HomeLibrary";
 import { categories, getChildCategories } from "@/lib/categories";
 import { topics } from "@/lib/topics";
 import { categoryEntry, topicEntry } from "@/lib/entries";

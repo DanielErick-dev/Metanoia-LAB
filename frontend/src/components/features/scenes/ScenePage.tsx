@@ -3,7 +3,7 @@ import { TopicData } from "@/lib/types/topic";
 import { getCategoryBySlug, getCategoryChain, getCategoryPath } from "@/lib/categories";
 import { getFlashcardsPath, getTopicPath } from "@/lib/topics";
 import { getFlashcardsForTopic } from "@/lib/flashcards";
-import { Breadcrumb } from "./Breadcrumb";
+import { Breadcrumb } from "@/components/features/topic/Breadcrumb";
 import { SANS, SERIF } from "@/lib/fonts";
 
 export function ScenePage({

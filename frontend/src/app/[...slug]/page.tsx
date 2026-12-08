@@ -12,17 +12,17 @@ import { getFlashcardsForTopic } from "@/lib/flashcards";
 import { categories, getCategoryBySlug, getCategoryPath } from "@/lib/categories";
 import { getQuizByPath, getQuizPath, quizzes } from "@/lib/quizzes";
 import { dictionary } from "@/lib/dictionary";
-import { TopicPage } from "@/components/features/TopicPage";
-import { ScenePage } from "@/components/features/ScenePage";
-import { SceneExperience } from "@/components/features/SceneExperience";
-import { GameExperience } from "@/components/features/GameExperience";
+import { TopicPage } from "@/components/features/topic/TopicPage";
+import { ScenePage } from "@/components/features/scenes/ScenePage";
+import { SceneExperience } from "@/components/features/scenes/SceneExperience";
+import { GameExperience } from "@/components/features/games/GameExperience";
 import { GAME_BACKGROUNDS, SCENE_BACKGROUNDS } from "@/lib/stage-backgrounds";
-import { CategoryPage } from "@/components/features/CategoryPage";
-import { GuidePage } from "@/components/features/GuidePage";
-import { QuizPage } from "@/components/features/QuizPage";
-import { SlidesPage } from "@/components/features/SlidesPage";
-import { FlashcardsPage } from "@/components/features/FlashcardsPage";
-import { DictionaryPage } from "@/components/features/DictionaryPage";
+import { CategoryPage } from "@/components/features/library/CategoryPage";
+import { GuidePage } from "@/components/features/topic/GuidePage";
+import { QuizPage } from "@/components/features/study/QuizPage";
+import { SlidesPage } from "@/components/features/study/SlidesPage";
+import { FlashcardsPage } from "@/components/features/study/FlashcardsPage";
+import { DictionaryPage } from "@/components/features/library/DictionaryPage";
 
 interface PageProps {
   params: Promise<{ slug: string[] }>;

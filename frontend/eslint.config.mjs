@@ -12,7 +12,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
   ]),
   {
-    files: ["src/components/features/CodeBlock.tsx"],
+    files: ["src/components/features/topic/CodeBlock.tsx"],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
     },

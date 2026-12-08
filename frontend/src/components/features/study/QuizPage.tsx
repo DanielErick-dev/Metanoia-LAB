@@ -2,7 +2,7 @@ import Link from "next/link";
 import { QuizData } from "@/lib/types/quiz";
 import { getCategoryBySlug, getCategoryChain, getCategoryPath } from "@/lib/categories";
 import { getQuizPath } from "@/lib/quizzes";
-import { Breadcrumb } from "./Breadcrumb";
+import { Breadcrumb } from "@/components/features/topic/Breadcrumb";
 import { Quiz } from "./Quiz";
 
 interface QuizPageProps {

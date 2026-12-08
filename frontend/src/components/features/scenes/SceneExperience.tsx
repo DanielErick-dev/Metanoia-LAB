@@ -4,11 +4,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { TopicSection, VocabEntry, VocabMore } from "@/lib/types/topic";
 import { SCENES, centerOn } from "./scenes";
 import { ScenePractice } from "./ScenePractice";
-import { AccentButton } from "./AccentButton";
+import { AccentButton } from "@/components/features/games/AccentButton";
 import { SceneContext } from "./SceneSpot";
-import { VocabDetails } from "./VocabDetails";
-import { SpeakButton } from "./SpeakButton";
-import { BritishTag } from "./BritishTag";
+import { VocabDetails } from "@/components/features/topic/VocabDetails";
+import { SpeakButton } from "@/components/features/topic/SpeakButton";
+import { BritishTag } from "@/components/features/topic/BritishTag";
 import styles from "./Scene.module.css";
 import { SANS, SERIF } from "@/lib/fonts";
 

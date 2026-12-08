@@ -7,7 +7,7 @@ import {
 } from "./categories";
 import { getTopicPath, topics } from "./topics";
 import { dictionary } from "./dictionary";
-import type { EntryCardProps } from "@/components/features/EntryCard";
+import type { EntryCardProps } from "@/components/features/library/EntryCard";
 
 export interface EntryData {
   key: string;

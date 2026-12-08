@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import styles from "./Scene.module.css";
+import styles from "@/components/features/scenes/Scene.module.css";
 
 export type ToastTone = "right" | "wrong" | "reveal";
 

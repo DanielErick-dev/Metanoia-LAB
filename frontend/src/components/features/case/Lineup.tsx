@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { LineupEntry } from "@/lib/types/topic";
-import { SpeakButton } from "./SpeakButton";
+import { SpeakButton } from "@/components/features/topic/SpeakButton";
 import { typewriter } from "./caseFonts";
 
 interface LineupProps {

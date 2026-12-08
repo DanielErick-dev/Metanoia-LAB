@@ -3,7 +3,7 @@ import { CategoryData } from "@/lib/types/category";
 import { getCategoryBySlug, getChildCategories, getCategoryChain, getCategoryPath } from "@/lib/categories";
 import { categoryEntry, topicEntry, topicsIn } from "@/lib/entries";
 import { CategoryLibrary } from "./CategoryLibrary";
-import { Breadcrumb } from "./Breadcrumb";
+import { Breadcrumb } from "@/components/features/topic/Breadcrumb";
 
 interface CategoryPageProps {
   category: CategoryData;

@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import { ConfrontationEntry } from "@/lib/types/topic";
-import { SpeakButton } from "./SpeakButton";
+import { SpeakButton } from "@/components/features/topic/SpeakButton";
 import { handwriting, typewriter } from "./caseFonts";
 
 interface ConfrontationProps {

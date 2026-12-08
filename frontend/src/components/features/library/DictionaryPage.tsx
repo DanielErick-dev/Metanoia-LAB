@@ -7,11 +7,11 @@ import { getCategoryBySlug, getCategoryChain, getCategoryPath } from "@/lib/cate
 import type { DictionaryEntry } from "@/lib/dictionary";
 import { searchDictionary } from "@/lib/dictionary-search";
 import { normalize } from "@/lib/text-match";
-import { Breadcrumb } from "./Breadcrumb";
-import { SpeakButton } from "./SpeakButton";
-import { BritishTag } from "./BritishTag";
-import { VocabDetails } from "./VocabDetails";
-import { ScrollToTopButton } from "./ScrollToTopButton";
+import { Breadcrumb } from "@/components/features/topic/Breadcrumb";
+import { SpeakButton } from "@/components/features/topic/SpeakButton";
+import { BritishTag } from "@/components/features/topic/BritishTag";
+import { VocabDetails } from "@/components/features/topic/VocabDetails";
+import { ScrollToTopButton } from "@/components/features/topic/ScrollToTopButton";
 import { SANS, SERIF } from "@/lib/fonts";
 
 interface DictionaryPageProps {

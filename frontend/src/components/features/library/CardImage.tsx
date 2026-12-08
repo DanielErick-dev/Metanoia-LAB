@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { SCENES, sceneObjectFor } from "./scenes";
-import { SceneZoom } from "./SceneZoom";
+import { SCENES, sceneObjectFor } from "@/components/features/scenes/scenes";
+import { SceneZoom } from "@/components/features/scenes/SceneZoom";
 
 export function imageFor(
   images: Record<string, string>,
