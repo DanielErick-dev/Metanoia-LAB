@@ -1,6 +1,6 @@
 import { CategoryData } from "../types/category";
 
-export const categories: CategoryData[] = [
+const allCategories: CategoryData[] = [
   {
     slug: "teologia",
     title: "Teologia",
@@ -151,6 +151,8 @@ export const categories: CategoryData[] = [
     layout: "guide",
   },
 ];
+
+export const categories = allCategories.filter((category) => category.status !== "em-breve");
 
 export function getCategoryBySlug(slug: string): CategoryData | undefined {
   return categories.find((c) => c.slug === slug);

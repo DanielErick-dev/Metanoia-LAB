@@ -61,7 +61,7 @@ import { fastapiProgramacaoAssincrona } from "./fastapi-programacao-assincrona";
 
 export { getFlashcardsPath, getPresentationPath, getTopicPath } from "./paths";
 
-export const topics: TopicData[] = [
+const allTopics: TopicData[] = [
   trindade,
   epicteto,
   romanos,
@@ -118,6 +118,8 @@ export const topics: TopicData[] = [
   fastapiCrudMarcasCarros,
   fastapiProgramacaoAssincrona,
 ];
+
+export const topics = allTopics.filter((topic) => topic.status !== "em-breve");
 
 export function getTopicBySlug(slug: string): TopicData | undefined {
   return topics.find((t) => t.slug === slug);

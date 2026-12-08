@@ -5,8 +5,8 @@ import { categoryEntry, topicEntry } from "@/lib/entries";
 
 export default function Home() {
   const rootCategories = getChildCategories(undefined);
-  const publishedCount = topics.filter((topic) => topic.status !== "em-breve").length;
-  const activeAreas = rootCategories.filter((category) => category.status !== "em-breve").length;
+  const publishedCount = topics.length;
+  const activeAreas = rootCategories.length;
 
   return (
     <main className="min-h-screen bg-stone-950 text-stone-100">
