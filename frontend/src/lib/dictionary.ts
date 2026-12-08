@@ -144,7 +144,7 @@ function dedupeAgainstCore(entry: DictionaryEntry) {
   const coversExample = (text: string) => coreExamples.some((e) => e.includes(termKey(text)));
   const coreTexts = coreItems.flatMap((i) => (i.text ? [termKey(i.text)] : []));
   const coversInformal = (text: string) => {
-    const word = termKey(text.split(" — ")[0]);
+    const word = termKey(text.split(" — ")[0] ?? text);
     return coreTexts.some((t) => t.startsWith(`${word} `));
   };
   const kept: DictionarySense[] = [];
@@ -180,8 +180,8 @@ function isCoveredByHost(entry: DictionaryEntry, byTerm: Map<string, DictionaryE
       host.senses.some((s) =>
         s.items.some(
           (i) =>
-            Boolean(i.text) &&
-            (termKey(i.text!).startsWith(`${key} `) || termKey(i.text!.split(" = ")[0]) === key)
+            i.text !== undefined &&
+            (termKey(i.text).startsWith(`${key} `) || termKey(i.text.split(" = ")[0] ?? i.text) === key)
         )
       )
   );

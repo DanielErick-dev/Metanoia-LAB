@@ -45,6 +45,8 @@ export function Lineup({ entries, accent }: LineupProps) {
     setSelected((current) => (current + step + entries.length) % entries.length);
   }
 
+  if (!entry) return null;
+
   return (
     <div className="mt-8">
       <div className="rounded-2xl overflow-hidden border border-stone-800">
@@ -86,7 +88,7 @@ export function Lineup({ entries, accent }: LineupProps) {
                     <span
                       className="relative w-[64px] rounded-t-[32px] transition-colors duration-300 group-hover:brightness-125 group-focus-visible:ring-2"
                       style={{
-                        height: 110 + STATURE[i % STATURE.length],
+                        height: 110 + (STATURE[i % STATURE.length] ?? 0),
                         backgroundColor: active ? `${accent}99` : "#2c2822",
                       }}
                     />
@@ -273,14 +275,14 @@ export function Lineup({ entries, accent }: LineupProps) {
               onClick={() => go(-1)}
               className={`${typewriter.className} text-sm px-3 py-1.5 rounded-sm cursor-pointer hover:bg-black/10 transition-colors`}
             >
-              ← {entries[(selected - 1 + entries.length) % entries.length].word}
+              ← {entries[(selected - 1 + entries.length) % entries.length]?.word}
             </button>
             <button
               type="button"
               onClick={() => go(1)}
               className={`${typewriter.className} text-sm px-3 py-1.5 rounded-sm cursor-pointer hover:bg-black/10 transition-colors`}
             >
-              {entries[(selected + 1) % entries.length].word} →
+              {entries[(selected + 1) % entries.length]?.word} →
             </button>
           </div>
         </div>

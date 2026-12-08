@@ -34,7 +34,7 @@ function project(u: number, v: number): [number, number] {
 }
 
 function coords(square: string): [number, number] {
-  return [FILES.indexOf(square[0]), Number(square[1]) - 1];
+  return [FILES.indexOf(square.charAt(0)), Number(square.charAt(1)) - 1];
 }
 
 function centerOf(square: string): [number, number] {
@@ -177,7 +177,7 @@ function Piece({ piece }: { piece: PieceDef }) {
   );
 }
 
-function Arrow({ from, to, className, color }: { from: string; to: string; className: string; color: string }) {
+function Arrow({ from, to, className, color }: { from: string; to: string; className?: string; color: string }) {
   const [x1, y1] = centerOf(from);
   const [x2, y2] = centerOf(to);
   const back = 0.14;
@@ -206,8 +206,9 @@ function squares(list: string[], className: string) {
 }
 
 const FRAME = 0.35;
-const frameCorners = [project(-FRAME, -FRAME), project(8 + FRAME, -FRAME), project(8 + FRAME, 8 + FRAME), project(-FRAME, 8 + FRAME)];
-const [frontLeft, frontRight] = frameCorners;
+const frameCorners: [number, number][] = [project(-FRAME, -FRAME), project(8 + FRAME, -FRAME), project(8 + FRAME, 8 + FRAME), project(-FRAME, 8 + FRAME)];
+const frontLeft = project(-FRAME, -FRAME);
+const frontRight = project(8 + FRAME, -FRAME);
 const EDGE = 26;
 const sortedPieces = [...PIECES].sort((a, b) => coords(b.at)[1] - coords(a.at)[1]);
 

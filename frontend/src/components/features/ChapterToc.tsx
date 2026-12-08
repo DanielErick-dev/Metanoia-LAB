@@ -22,7 +22,7 @@ export function ChapterToc({ items, accent }: ChapterTocProps) {
       const atBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (atBottom && items.length > 0) {
-        setActiveId(clickedRef.current ?? items[items.length - 1].id);
+        setActiveId(clickedRef.current ?? items.at(-1)?.id);
         return;
       }
       let current = items[0]?.id;

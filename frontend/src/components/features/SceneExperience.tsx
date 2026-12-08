@@ -21,7 +21,7 @@ function detailsOf(entry: VocabEntry): VocabMore[] {
 
 function stationOf(sections: TopicSection[], term: string): string {
   const owner = sections.find((section) => section.vocabList?.some((item) => item.term === term));
-  return owner?.heading ?? sections[0].heading;
+  return owner?.heading ?? sections[0]?.heading ?? "";
 }
 
 export function SceneExperience({
@@ -54,6 +54,8 @@ export function SceneExperience({
     setStation(stationOf(sections, term));
     centerOn(scroller.current, config, term, true);
   }
+
+  if (!entry) return null;
 
   return (
     <div>

@@ -66,7 +66,7 @@ export function Fireworks({
     if (!ctx) return;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    const pick = () => colors[Math.floor(Math.random() * colors.length)];
+    const pick = () => colors[Math.floor(Math.random() * colors.length)] ?? "#ffffff";
     const launch = (x: number) =>
       rockets.current.push({ x, y: height + 10, vy: random(-9.5, -8), peak: random(height * 0.22, height * 0.42), color: pick() });
 

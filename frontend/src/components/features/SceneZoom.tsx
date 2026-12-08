@@ -48,7 +48,7 @@ export function SceneZoom({
       return;
     }
     svg.dataset.full ??= svg.getAttribute("viewBox") ?? "";
-    const [, , fullWidth, fullHeight] = svg.dataset.full.split(/\s+/).map(Number);
+    const [, , fullWidth = 0, fullHeight = 0] = svg.dataset.full.split(/\s+/).map(Number);
     const points = corners(spot.getBBox() as DOMRect, screen.inverse().multiply(local));
     const xs = points.map((p) => p.x);
     const ys = points.map((p) => p.y);

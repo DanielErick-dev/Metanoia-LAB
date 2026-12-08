@@ -37,17 +37,18 @@ export function Quiz({ quiz }: QuizProps) {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const question = quiz.questions[order[step]];
+  const question = quiz.questions[order[step] ?? -1];
   const isLast = step === order.length - 1;
+  if (!question) return null;
 
-  function handleAnswer(optionIndex: number) {
+  function handleAnswer(optionIndex: number, current: NonNullable<typeof question>) {
     if (selected !== null) return;
     setSelected(optionIndex);
-    const correct = optionIndex === question.correctIndex;
+    const correct = optionIndex === current.correctIndex;
     if (correct) setScore((s) => s + 1);
     setToast({
       type: correct ? "correct" : "incorrect",
-      message: correct ? "Certo! 🎉" : `Errado — a resposta era: ${question.options[question.correctIndex]}`,
+      message: correct ? "Certo! 🎉" : `Errado — a resposta era: ${current.options[current.correctIndex]}`,
     });
   }
 
@@ -158,7 +159,7 @@ export function Quiz({ quiz }: QuizProps) {
           return (
             <button
               key={i}
-              onClick={() => handleAnswer(i)}
+              onClick={() => handleAnswer(i, question)}
               disabled={answered}
               className="w-full text-left px-5 py-4 rounded-xl border transition-colors disabled:cursor-default cursor-pointer"
               style={{

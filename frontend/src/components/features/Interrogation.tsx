@@ -40,11 +40,12 @@ export function Interrogation({ entries, suspects, accent }: InterrogationProps)
   function answer(word: string) {
     if (guess !== null || !order) return;
     setGuess(word);
-    if (isCorrect(entries[order[step]], word)) setScore((s) => s + 1);
+    const current = entries[order[step] ?? -1];
+    if (current && isCorrect(current, word)) setScore((s) => s + 1);
   }
 
   const finished = order !== null && step >= order.length;
-  const entry = order && !finished ? entries[order[step]] : null;
+  const entry = order && !finished ? (entries[order[step] ?? -1] ?? null) : null;
   const [before, after] = entry ? entry.sentence.split("___") : ["", ""];
 
   return (

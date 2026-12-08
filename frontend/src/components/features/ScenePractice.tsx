@@ -135,7 +135,7 @@ export function ScenePractice({
   const [round, setRound] = useState<Round | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);
 
-  const target = round && phase === "playing" ? round.queue[round.index] : null;
+  const target = round && phase === "playing" ? (round.queue[round.index] ?? null) : null;
   const isRepeat = round !== null && target !== null && round.queue.indexOf(target) < round.index;
   const isMission = exercise === "actions";
   const heading = isMission ? "Ações" : "Where is…?";
@@ -191,7 +191,8 @@ export function ScenePractice({
       return;
     }
     setRound({ ...round, index, misses: 0 });
-    if (clue === "audio") speak(round.queue[index].prompt);
+    const next = round.queue[index];
+    if (clue === "audio" && next) speak(next.prompt);
   }
 
   const advanceRef = useRef(advance);
@@ -222,7 +223,7 @@ export function ScenePractice({
       setRound({ ...round, misses, missed, queue });
       setFeedback({ kind: "reveal" });
       notify("reveal", isMission ? `Use: ${target.answers.join(" or ")}` : `Here it is: ${target.prompt}`, 2800);
-      centerOn(scroller.current, config, target.answers[0], true);
+      centerOn(scroller.current, config, target.answers[0] ?? target.key, true);
       return;
     }
     setRound({ ...round, misses, missed });
@@ -230,7 +231,7 @@ export function ScenePractice({
     notify("wrong", `Not this one: ${term}`);
   }
 
-  const active = revealed && target ? target.answers[0] : feedback?.kind === "wrong" ? feedback.term : null;
+  const active = revealed && target ? (target.answers[0] ?? null) : feedback?.kind === "wrong" ? feedback.term : null;
   const action = feedback?.kind === "right" && target ? target.action : null;
   const total = round ? new Set(round.queue.map((item) => item.key)).size : 0;
   const position = round ? Math.min(round.index + 1, round.queue.length) : 0;

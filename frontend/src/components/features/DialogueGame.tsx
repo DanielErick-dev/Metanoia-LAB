@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { DialogueMood, DialogueOption, DialogueState } from "@/lib/types/dialogue";
+import { DialogueMood, DialogueOption, DialogueState, dialogueNode } from "@/lib/types/dialogue";
 import { speak, stopSpeaking } from "@/lib/speak";
 import { Recognition, closestMatch, createRecognition, isRecognitionSupported } from "@/lib/speech-recognition";
 import { shuffle } from "@/lib/random";
@@ -61,7 +61,7 @@ export function DialogueGame({
   const recognition = useRef<Recognition | null>(null);
   const micSupported = useSyncExternalStore(subscribeNothing, isRecognitionSupported, () => false);
 
-  const node = dialogue.nodes[nodeId];
+  const node = dialogueNode(dialogue, nodeId);
   const finished = phase !== "intro" && node.options.length === 0;
   const stepCount = Object.values(dialogue.nodes).filter((item) => item.options.length > 0).length;
 
@@ -86,7 +86,7 @@ export function DialogueGame({
   }
 
   function enter(id: string, state: DialogueState, prefix?: string) {
-    const next = dialogue.nodes[id];
+    const next = dialogueNode(dialogue, id);
     const line = typeof next.line === "function" ? next.line(state) : next.line;
     setNodeId(id);
     setOptions(shuffle(next.options));
@@ -144,8 +144,9 @@ export function DialogueGame({
       if (recognition.current !== instance || nodeRef.current !== askedAt) return;
       const heard = Array.from(event.results[0] ?? []).map((alternative) => alternative.transcript);
       const match = closestMatch(heard, options.map((option) => option.text));
-      if (match.score >= MATCH_THRESHOLD) {
-        chooseRef.current(options[match.index]);
+      const picked = options[match.index];
+      if (picked && match.score >= MATCH_THRESHOLD) {
+        chooseRef.current(picked);
       } else {
         notify("wrong", `I heard: "${heard[0] ?? "…"}". Try again or tap an answer.`, NOTE_DURATION);
       }

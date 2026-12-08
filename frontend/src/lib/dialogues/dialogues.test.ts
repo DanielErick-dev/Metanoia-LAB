@@ -11,7 +11,7 @@ function reachable(dialogue: Dialogue): Set<string> {
     const id = queue.shift()!;
     if (seen.has(id)) continue;
     seen.add(id);
-    for (const option of dialogue.nodes[id].options) if (option.next) queue.push(option.next);
+    for (const option of dialogue.nodes[id]?.options ?? []) if (option.next) queue.push(option.next);
   }
   return seen;
 }
@@ -20,7 +20,7 @@ describe.each(Object.entries(DIALOGUES))("diálogo %s", (_, dialogue) => {
   it("todas as etapas podem ser alcançadas e existe um fim", () => {
     const seen = reachable(dialogue);
     expect([...seen].sort()).toEqual(Object.keys(dialogue.nodes).sort());
-    expect([...seen].some((id) => dialogue.nodes[id].options.length === 0)).toBe(true);
+    expect([...seen].some((id) => dialogue.nodes[id]?.options.length === 0)).toBe(true);
   });
 
   it("cada etapa com opções tem ao menos uma resposta natural", () => {
@@ -52,7 +52,7 @@ describe.each(Object.entries(DIALOGUES))("diálogo %s", (_, dialogue) => {
 
 describe("cafeteria", () => {
   it("cobra o total certo pelo pedido", () => {
-    const line = cafeDialogue.nodes.pay.line;
+    const line = cafeDialogue.nodes.pay?.line;
     const state = { drink: "latte", size: "large", milk: "oat", extra: "muffin" };
     expect(typeof line === "function" ? line(state) : line).toContain("$9.25");
   });

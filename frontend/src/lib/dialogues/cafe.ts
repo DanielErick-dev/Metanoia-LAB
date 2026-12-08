@@ -1,9 +1,13 @@
 import { DialogueState, defineDialogue } from "@/lib/types/dialogue";
 
-const DRINK_PRICES: Record<string, number> = { latte: 4.5, cappuccino: 4.25, americano: 3.25 };
-const SIZE_PRICES: Record<string, number> = { small: 0, medium: 0.5, large: 1 };
-const MILK_PRICES: Record<string, number> = { whole: 0, oat: 0.75, almond: 0.75 };
-const EXTRA_PRICES: Record<string, number> = { muffin: 3, none: 0 };
+const DRINK_PRICES = { latte: 4.5, cappuccino: 4.25, americano: 3.25 };
+const SIZE_PRICES = { small: 0, medium: 0.5, large: 1 };
+const MILK_PRICES = { whole: 0, oat: 0.75, almond: 0.75 };
+const EXTRA_PRICES = { muffin: 3, none: 0 };
+
+function priceOf(prices: Record<string, number>, key: string | undefined): number {
+  return key === undefined ? 0 : (prices[key] ?? 0);
+}
 
 function money(value: number): string {
   return `$${value.toFixed(2)}`;
@@ -23,10 +27,10 @@ export const CAFE_MENU_NOTES = [
 
 function price(state: DialogueState): string {
   const total =
-    (DRINK_PRICES[state.drink] ?? 0) +
-    (SIZE_PRICES[state.size] ?? 0) +
-    (MILK_PRICES[state.milk] ?? 0) +
-    (EXTRA_PRICES[state.extra] ?? 0);
+    priceOf(DRINK_PRICES, state.drink) +
+    priceOf(SIZE_PRICES, state.size) +
+    priceOf(MILK_PRICES, state.milk) +
+    priceOf(EXTRA_PRICES, state.extra);
   return money(total);
 }
 

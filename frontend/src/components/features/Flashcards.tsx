@@ -135,7 +135,7 @@ function buildHardOptions(card: Flashcard, all: Flashcard[], config: SceneConfig
     if (normalize(other.translation) === blockedTranslation) continue;
     if (sameImage(config, card, other)) continue;
     const closeness = (Boolean(other.verb) === Boolean(card.verb) ? 2 : 0) + (other.group === card.group ? 1 : 0);
-    tiers[3 - closeness].push(other);
+    tiers[3 - closeness]?.push(other);
   }
   const seen = new Set([normalize(card.front)]);
   const distractors: Option[] = [];
@@ -282,7 +282,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     const id = current.card.id;
     const existing = progress[id] ?? { box: 0, due: new Date(0).toISOString() };
     const newBox = remembered ? Math.min(existing.box + 1, BOX_INTERVAL_DAYS.length - 1) : 0;
-    const due = new Date(Date.now() + BOX_INTERVAL_DAYS[newBox] * 86400000).toISOString();
+    const due = new Date(Date.now() + (BOX_INTERVAL_DAYS[newBox] ?? 0) * 86400000).toISOString();
     const nextProgress = { ...progress, [id]: { box: newBox, due } };
     setProgress(nextProgress);
     writeStorage(storageKey, nextProgress);
@@ -352,7 +352,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     if (!current || !answer) return;
     const id = current.card.id;
     const restoredBox = Math.min(answer.previousBox + 1, BOX_INTERVAL_DAYS.length - 1);
-    const due = new Date(Date.now() + BOX_INTERVAL_DAYS[restoredBox] * 86400000).toISOString();
+    const due = new Date(Date.now() + (BOX_INTERVAL_DAYS[restoredBox] ?? 0) * 86400000).toISOString();
     const nextProgress = { ...progress, [id]: { box: restoredBox, due } };
     setProgress(nextProgress);
     writeStorage(storageKey, nextProgress);
@@ -381,7 +381,8 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
         return;
       }
       const n = Number(e.key);
-      if (n >= 1 && n <= current.options.length) handlePick(current.options[n - 1].value);
+      const option = current.options[n - 1];
+      if (option) handlePick(option.value);
     }
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);

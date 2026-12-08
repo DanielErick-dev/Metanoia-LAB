@@ -35,6 +35,12 @@ export interface DialogueSceneProps {
   state: DialogueState;
 }
 
+export function dialogueNode(dialogue: Dialogue, id: string): DialogueNode {
+  const node = dialogue.nodes[id];
+  if (!node) throw new Error(`Unknown dialogue step: ${id}`);
+  return node;
+}
+
 export function defineDialogue<const K extends string>(dialogue: Dialogue<K>): Dialogue {
   return dialogue as Dialogue;
 }

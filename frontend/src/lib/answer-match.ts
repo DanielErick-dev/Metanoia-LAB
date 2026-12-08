@@ -14,7 +14,7 @@ function clean(text: string): string {
 }
 
 export function acceptedAnswers(translation: string): string[] {
-  const main = translation.split(/\bmas tambem\b|\bmas também\b/i)[0];
+  const main = translation.split(/\bmas tambem\b|\bmas também\b/i)[0] ?? translation;
   const parts = main
     .split(/[,;/]|\s+ou\s+/)
     .map(clean)
@@ -24,17 +24,16 @@ export function acceptedAnswers(translation: string): string[] {
 }
 
 function distance(a: string, b: string): number {
-  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
-    let prev = row[0];
-    row[0] = i;
+    const current = [i];
     for (let j = 1; j <= b.length; j++) {
-      const temp = row[j];
-      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
-      prev = temp;
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      current.push(Math.min((previous[j] ?? 0) + 1, (current[j - 1] ?? 0) + 1, (previous[j - 1] ?? 0) + cost));
     }
+    previous = current;
   }
-  return row[b.length];
+  return previous[b.length] ?? 0;
 }
 
 function tolerance(length: number): number {
