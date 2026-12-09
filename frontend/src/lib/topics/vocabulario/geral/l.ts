@@ -232,6 +232,8 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Outro sentido", text: "fila.", example: "There was a long line at the bank.", exampleTranslation: "Tinha uma fila enorme no banco." },
       { label: "No xadrez", text: "line = variante, uma sequência de lances estudada.", example: "This is the main line of the opening.", exampleTranslation: "Essa é a linha principal da abertura." },
+      { label: "Expressão", text: "stand in line = ficar na fila.", example: "We stood in line for an hour.", exampleTranslation: "A gente ficou uma hora na fila." },
+      { label: "Parecido", british: true, text: "queue = fila.", example: "Join the queue, please.", exampleTranslation: "Entre na fila, por favor." },
     ],
   },
   {
@@ -290,6 +292,18 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "Good luck, have fun! = Boa sorte, divirta-se!", example: "Good luck, have fun! Let's start.", exampleTranslation: "Boa sorte, divirta-se! Vamos começar." },
       { label: "Uso", text: "Good luck, have fun é o padrão no começo de uma partida online. No chat, aparece como glhf." },
+    ],
+  },
+  {
+    term: "luggage",
+    translation: "bagagem",
+    example: "How much luggage are you taking?",
+    exampleTranslation: "Quanta bagagem você vai levar?",
+    more: [
+      { label: "Uso", text: "Incontável: some luggage, a piece of luggage, nunca a luggage.", example: "I only have one piece of luggage.", exampleTranslation: "Só tenho uma mala." },
+      { label: "Parecido", text: "baggage = bagagem, mesma coisa; é a palavra das placas do aeroporto." },
+      { label: "Expressão", text: "baggage claim = retirada de bagagem.", example: "Let's meet at baggage claim.", exampleTranslation: "A gente se encontra na retirada de bagagem." },
+      { label: "Expressão", text: "hand luggage = bagagem de mão.", example: "You can take one piece of hand luggage.", exampleTranslation: "Você pode levar uma bagagem de mão." },
     ],
   },
   {

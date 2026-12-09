@@ -13,6 +13,17 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "ache",
+    translation: "doer; dor contínua",
+    example: "My whole body aches.",
+    exampleTranslation: "Meu corpo todo tá doendo.",
+    conjugation: { base: "ache", past: "ached", participle: "ached", irregular: false },
+    more: [
+      { label: "Substantivo", text: "ache = dor chata, que não passa.", example: "I have an ache in my back.", exampleTranslation: "Tô com uma dor nas costas." },
+      { label: "Uso", text: "Vira final de palavra: headache, toothache, stomachache." },
+    ],
+  },
+  {
     term: "achieve",
     translation: "alcançar, atingir ou cumprir",
     example: "She achieved her goal.",
@@ -133,6 +144,7 @@ export const entries: VocabEntry[] = [
       { label: "Expressão", text: "apply for = se candidatar a.", example: "I applied for a developer job.", exampleTranslation: "Eu me candidatei a uma vaga de desenvolvedor." },
       { label: "Expressão", text: "apply a patch = aplicar uma correção.", example: "We need to apply a patch to the server.", exampleTranslation: "A gente precisa aplicar uma correção no servidor." },
       { label: "Substantivo", text: "application (aplicação, candidatura).", example: "I sent my application yesterday.", exampleTranslation: "Mandei minha candidatura ontem." },
+      { label: "Outro sentido", text: "passar (creme, pomada).", example: "Apply a thin layer to the skin.", exampleTranslation: "Passe uma camada fina na pele." },
     ],
   },
   {

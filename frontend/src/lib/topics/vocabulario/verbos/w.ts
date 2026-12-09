@@ -2,6 +2,18 @@ import { VocabEntry } from "@/lib/types/topic";
 
 export const entries: VocabEntry[] = [
   {
+    term: "wait",
+    translation: "esperar",
+    example: "Wait here, I'll be right back.",
+    exampleTranslation: "Espera aqui, já volto.",
+    conjugation: { base: "wait", past: "waited", participle: "waited", irregular: false },
+    more: [
+      { label: "Expressão", text: "wait for = esperar alguém ou algo.", example: "We're waiting for the bus.", exampleTranslation: "A gente tá esperando o ônibus." },
+      { label: "Expressão", text: "can't wait = não ver a hora.", example: "I can't wait to see you!", exampleTranslation: "Não vejo a hora de te ver!" },
+      { label: "Expressão", text: "waiting room = sala de espera.", example: "Please sit in the waiting room.", exampleTranslation: "Por favor, sente na sala de espera." },
+    ],
+  },
+  {
     term: "wake",
     translation: "acordar",
     example: "Don't wake the baby.",
@@ -48,6 +60,17 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "wear", past: "wore", participle: "worn", irregular: true },
     more: [
       { label: "Diferença", text: "wear é estar vestindo; put on é o ato de vestir." },
+    ],
+  },
+  {
+    term: "weigh",
+    translation: "pesar",
+    example: "They weighed my suitcase at check-in.",
+    exampleTranslation: "Pesaram minha mala no check-in.",
+    conjugation: { base: "weigh", past: "weighed", participle: "weighed", irregular: false },
+    more: [
+      { label: "Expressão", text: "How much does it weigh? = Quanto pesa?", example: "How much does your bag weigh?", exampleTranslation: "Quanto pesa sua mala?" },
+      { label: "Substantivo", text: "weight = peso.", example: "There's a weight limit of 23 kilos.", exampleTranslation: "Tem um limite de peso de 23 quilos." },
     ],
   },
   {

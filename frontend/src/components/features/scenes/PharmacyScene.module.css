@@ -1,0 +1,443 @@
+.scene {
+  min-width: 1360px;
+}
+
+.cross,
+.pollen,
+.sparkle,
+.mercury,
+.dropFall,
+.syrupBottle,
+.creamTube,
+.dab,
+.writeLine,
+.pen,
+.fluBody,
+.heat,
+.puff,
+.burst,
+.receiptPaper,
+.zap,
+.pillMove,
+.platform,
+.scaleDisplay {
+  transform-box: fill-box;
+}
+
+.pollen,
+.sparkle,
+.dropFall,
+.dab,
+.heat,
+.puff,
+.burst,
+.zap {
+  opacity: 0;
+}
+
+.cross {
+  transform-origin: 50% 50%;
+}
+
+.mercury {
+  transform-origin: 50% 100%;
+  transform: scaleY(0.35);
+}
+
+.writeLine {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.receiptPaper {
+  transform-origin: 50% 100%;
+  transform: scaleY(0.3);
+}
+
+.syrupBottle,
+.creamTube {
+  transform-origin: 50% 100%;
+}
+
+.fluBody {
+  transform-origin: 50% 100%;
+}
+
+.scene[data-action="pharmacy"] .cross {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.scene[data-action="allergy"] .pollen {
+  animation: pollen 2s ease-out infinite;
+}
+
+.scene[data-action="cough"] .puff {
+  animation: puff 0.9s ease-out infinite;
+}
+
+.scene[data-action="cough"] .fluBody {
+  animation: cough 0.9s ease-out infinite;
+}
+
+.scene[data-action="sneeze"] .burst {
+  animation: burst 1.8s ease-out infinite;
+}
+
+.scene[data-action="sneeze"] .fluBody {
+  animation: sneeze 1.8s ease-out infinite;
+}
+
+.scene[data-action="flu"] .fluBody,
+.scene[data-action="cold"] .fluBody,
+.scene[data-action="sick"] .fluBody {
+  animation: shiver 0.18s linear infinite alternate;
+}
+
+.scene[data-action="fever"] .heat {
+  animation: heat 1.4s ease-out infinite;
+}
+
+.scene[data-action="fever"] .mercury,
+.scene[data-action="temperature"] .mercury,
+.scene[data-action="thermometer"] .mercury {
+  animation: mercury 2s ease-in-out infinite alternate;
+}
+
+.scene[data-action="headache"] .zap,
+.scene[data-action="pain"] .zap,
+.scene[data-action="ache"] .zap,
+.scene[data-action="hurt"] .zap {
+  animation: zap 0.8s ease-in-out infinite;
+}
+
+.scene[data-action="take"] .pillMove,
+.scene[data-action="swallow"] .pillMove {
+  animation: swallow 1.8s ease-in infinite;
+}
+
+.scene[data-action="shake"] .syrupBottle {
+  animation: shake 0.22s ease-in-out infinite alternate;
+}
+
+.scene[data-action="apply"] .dab,
+.scene[data-action="rub"] .dab,
+.scene[data-action="cream"] .dab {
+  animation: dab 1.6s ease-out infinite;
+}
+
+.scene[data-action="apply"] .creamTube,
+.scene[data-action="rub"] .creamTube,
+.scene[data-action="cream"] .creamTube {
+  animation: squeeze 1.6s ease-in-out infinite;
+}
+
+.scene[data-action="heal"] .sparkle,
+.scene[data-action="cure"] .sparkle,
+.scene[data-action="bandage"] .sparkle {
+  animation: sparkle 1.2s ease-in-out infinite;
+}
+
+.scene[data-action="drop"] .dropFall {
+  animation: drop 1s ease-in infinite;
+}
+
+.scene[data-action="prescribe"] .writeLine,
+.scene[data-action="prescription"] .writeLine {
+  animation: write 1.6s ease-out infinite;
+}
+
+.scene[data-action="prescribe"] .writeLine:nth-of-type(2),
+.scene[data-action="prescription"] .writeLine:nth-of-type(2) {
+  animation-delay: 0.4s;
+}
+
+.scene[data-action="prescribe"] .pen,
+.scene[data-action="prescription"] .pen {
+  animation: pen 0.4s ease-in-out infinite alternate;
+}
+
+.scene[data-action="pay"] .receiptPaper,
+.scene[data-action="cashier"] .receiptPaper,
+.scene[data-action="receipt"] .receiptPaper {
+  animation: receipt 2s ease-out infinite;
+}
+
+.scene[data-action="pay"] .led,
+.scene[data-action="cashier"] .led,
+.scene[data-action="receipt"] .led {
+  animation: blink 0.5s steps(2, jump-none) infinite;
+}
+
+.scene[data-action="weigh"] .platform,
+.scene[data-action="measure"] .platform,
+.scene[data-action="scale"] .platform {
+  animation: press 1s ease-in-out infinite;
+}
+
+.scene[data-action="weigh"] .scaleDisplay,
+.scene[data-action="measure"] .scaleDisplay,
+.scene[data-action="scale"] .scaleDisplay {
+  animation: blink 0.6s steps(2, jump-none) infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: none;
+    filter: none;
+  }
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 10px #4ade80);
+  }
+}
+
+@keyframes pollen {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(30px, -50px);
+  }
+}
+
+@keyframes puff {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(22px) scale(1.4);
+  }
+}
+
+@keyframes cough {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: rotate(3deg) translateY(3px);
+  }
+}
+
+@keyframes burst {
+  0%,
+  35% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sneeze {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  42% {
+    transform: rotate(5deg) translateY(4px);
+  }
+  60% {
+    transform: none;
+  }
+}
+
+@keyframes shiver {
+  from {
+    transform: translateX(-1.5px);
+  }
+  to {
+    transform: translateX(1.5px);
+  }
+}
+
+@keyframes heat {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes mercury {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes zap {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: none;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes swallow {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  70% {
+    opacity: 1;
+    transform: translate(40px, -74px);
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: translate(40px, -74px);
+  }
+}
+
+@keyframes shake {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes dab {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  50%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes squeeze {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: scaleY(0.85);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes drop {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+    transform: translate(14px, 38px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, 46px);
+  }
+}
+
+@keyframes write {
+  from {
+    transform: scaleX(0);
+  }
+  60%,
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pen {
+  from {
+    transform: translate(-6px, 4px);
+  }
+  to {
+    transform: translate(4px, -2px);
+  }
+}
+
+@keyframes receipt {
+  from {
+    transform: scaleY(0.3);
+  }
+  70%,
+  to {
+    transform: scaleY(1.6);
+  }
+}
+
+@keyframes blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+
+@keyframes press {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene[data-action] * {
+    animation: none !important;
+  }
+}

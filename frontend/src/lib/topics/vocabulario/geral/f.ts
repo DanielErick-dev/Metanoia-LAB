@@ -135,6 +135,15 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "fever",
+    translation: "febre",
+    example: "He has a fever, so he's staying home.",
+    exampleTranslation: "Ele tá com febre, então vai ficar em casa.",
+    more: [
+      { label: "Expressão", text: "run a fever = estar com febre.", example: "The baby is running a fever.", exampleTranslation: "O bebê tá com febre." },
+    ],
+  },
+  {
     term: "fewer",
     translation: "menos (com contáveis)",
     example: "Fewer scopes mean less confusion.",
@@ -178,6 +187,10 @@ export const entries: VocabEntry[] = [
     translation: "voo",
     example: "Your flight got canceled? What a bummer.",
     exampleTranslation: "Seu voo foi cancelado? Que chato.",
+    more: [
+      { label: "Expressão", text: "connecting flight = voo de conexão.", example: "I missed my connecting flight.", exampleTranslation: "Perdi meu voo de conexão." },
+      { label: "Expressão", text: "Have a nice flight! = Boa viagem! (de avião)", example: "Thanks for flying with us. Have a nice flight!", exampleTranslation: "Obrigado por voar com a gente. Boa viagem!" },
+    ],
   },
   {
     term: "flour",
@@ -197,6 +210,15 @@ export const entries: VocabEntry[] = [
     translation: "fluxo",
     example: "Checkout is a multistep flow: cart, address, payment.",
     exampleTranslation: "O checkout é um fluxo em várias etapas: carrinho, endereço, pagamento.",
+  },
+  {
+    term: "flu",
+    translation: "gripe",
+    example: "I think I'm getting the flu.",
+    exampleTranslation: "Acho que tô pegando uma gripe.",
+    more: [
+      { label: "Diferença", text: "a cold é o resfriado, mais leve; the flu é a gripe, com febre e corpo doído." },
+    ],
   },
   {
     term: "folks",

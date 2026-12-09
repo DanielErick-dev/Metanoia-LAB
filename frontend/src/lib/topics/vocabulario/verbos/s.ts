@@ -38,6 +38,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "scan",
+    translation: "escanear, passar no scanner",
+    example: "Scan the QR code at the gate.",
+    exampleTranslation: "Escaneia o QR code no portão.",
+    conjugation: { base: "scan", past: "scanned", participle: "scanned", irregular: false },
+    more: [
+      { label: "Outro sentido", text: "correr os olhos, ler por cima.", example: "I scanned the list for my name.", exampleTranslation: "Corri os olhos pela lista procurando meu nome." },
+    ],
+  },
+  {
     term: "scare",
     translation: "assustar / susto",
     example: "It scared the bejesus out of me.",
@@ -148,6 +158,9 @@ export const entries: VocabEntry[] = [
     example: "He shook his head.",
     exampleTranslation: "Ele balançou a cabeça.",
     conjugation: { base: "shake", past: "shook", participle: "shaken", irregular: true },
+    more: [
+      { label: "Expressão", text: "shake well before use = agite antes de usar.", example: "Shake the syrup well before use.", exampleTranslation: "Agite bem o xarope antes de usar." },
+    ],
   },
   {
     term: "shall",
@@ -292,6 +305,16 @@ export const entries: VocabEntry[] = [
       { label: "Phrasal verb", text: "smooth out = alisar; resolver as arestas.", example: "She smoothed out the wrinkles in her dress.", exampleTranslation: "Ela alisou as rugas do vestido." },
       { label: "Adjetivo", text: "smooth = liso, suave.", example: "The road is smooth.", exampleTranslation: "A estrada é lisa." },
       { label: "Advérbio", text: "smoothly = sem problemas, tranquilamente.", example: "Everything went smoothly.", exampleTranslation: "Tudo correu bem." },
+    ],
+  },
+  {
+    term: "sneeze",
+    translation: "espirrar",
+    example: "Cover your mouth when you sneeze.",
+    exampleTranslation: "Cobre a boca quando espirrar.",
+    conjugation: { base: "sneeze", past: "sneezed", participle: "sneezed", irregular: false },
+    more: [
+      { label: "Expressão", text: "Bless you! = Saúde! (quando alguém espirra)", example: "Achoo! — Bless you!", exampleTranslation: "Atchim! — Saúde!" },
     ],
   },
   {
@@ -492,6 +515,16 @@ export const entries: VocabEntry[] = [
       { label: "Expressão", text: "be supposed to = dever, ser esperado que.", example: "You are supposed to be here at 9am.", exampleTranslation: "Você deveria estar aqui às 9h." },
       { label: "Exemplo", example: "What is it supposed to do?", exampleTranslation: "O que isso deveria fazer?" },
       { label: "Exemplo", example: "The answers boiled down to whether the API achieves what it's supposed to.", exampleTranslation: "As respostas se resumiam a se a API faz o que deveria." },
+    ],
+  },
+  {
+    term: "swallow",
+    translation: "engolir",
+    example: "Swallow the pill with water.",
+    exampleTranslation: "Engula o comprimido com água.",
+    conjugation: { base: "swallow", past: "swallowed", participle: "swallowed", irregular: false },
+    more: [
+      { label: "Substantivo", text: "swallow = andorinha.", example: "A swallow flew over the house.", exampleTranslation: "Uma andorinha voou por cima da casa." },
     ],
   },
   {

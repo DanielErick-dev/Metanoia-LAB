@@ -52,6 +52,15 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Passe margarina no pão.",
   },
   {
+    term: "mask",
+    translation: "máscara",
+    example: "Wear a mask if you're sick.",
+    exampleTranslation: "Usa máscara se você estiver doente.",
+    more: [
+      { label: "Expressão", text: "face mask = máscara facial, de proteção ou de beleza.", example: "She put on a face mask before bed.", exampleTranslation: "Ela passou uma máscara facial antes de dormir." },
+    ],
+  },
+  {
     term: "mate",
     translation: "amigo, colega",
     british: true,
@@ -121,6 +130,16 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Eu estava cozinhando; enquanto isso, ela estava limpando.",
     more: [
       { label: "Uso", text: "Traz o sentido de que, enquanto uma coisa acontece, outra ocorre ao mesmo tempo — parecido com while." },
+    ],
+  },
+  {
+    term: "medicine",
+    translation: "remédio; medicina",
+    example: "Take your medicine after lunch.",
+    exampleTranslation: "Toma o remédio depois do almoço.",
+    more: [
+      { label: "Outro sentido", text: "medicina, a área.", example: "She studies medicine.", exampleTranslation: "Ela estuda medicina." },
+      { label: "Uso", text: "medicine é remédio em geral; um comprimido é a pill." },
     ],
   },
   {

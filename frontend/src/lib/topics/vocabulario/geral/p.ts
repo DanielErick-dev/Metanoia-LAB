@@ -8,6 +8,16 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Um site de phishing copia uma página de login real.",
   },
   {
+    term: "pain",
+    translation: "dor",
+    example: "Where's the pain?",
+    exampleTranslation: "Onde tá doendo?",
+    more: [
+      { label: "Expressão", text: "be in pain = estar com dor.", example: "He was in a lot of pain.", exampleTranslation: "Ele tava com muita dor." },
+      { label: "Gíria", text: "a pain = um saco, uma chatice.", example: "Filling out these forms is such a pain.", exampleTranslation: "Preencher esses formulários é um saco." },
+    ],
+  },
+  {
     term: "painfully",
     translation: "dolorosamente / extremamente",
     example: "The silence was painfully long.",
@@ -16,6 +26,15 @@ export const entries: VocabEntry[] = [
       { label: "Uso", text: "Além do sentido literal, vira intensificador, tipo “de doer” ou “pra caramba”. Só que sempre com coisa incômoda ou constrangedora, nunca com coisa boa." },
       { label: "Expressão", text: "painfully shy = tímido de doer, tímido pra caramba.", example: "As a kid, I was painfully shy.", exampleTranslation: "Quando criança, eu era tímido pra caramba." },
       { label: "Expressão", text: "painfully obvious = óbvio demais, chega a doer.", example: "It was painfully obvious that he was lying.", exampleTranslation: "Era óbvio demais que ele estava mentindo." },
+    ],
+  },
+  {
+    term: "painkiller",
+    translation: "analgésico, remédio pra dor",
+    example: "Take a painkiller and get some rest.",
+    exampleTranslation: "Toma um analgésico e descansa.",
+    more: [
+      { label: "Origem", text: "pain (dor) + killer (que mata)." },
     ],
   },
   {
@@ -46,6 +65,21 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "as part of = como parte de.", example: "The token is sent as part of every request.", exampleTranslation: "O token é enviado como parte de toda requisição." },
       { label: "Expressão", text: "take part in = participar de.", example: "Do you want to take part in the project?", exampleTranslation: "Você quer participar do projeto?" },
+    ],
+  },
+  {
+    term: "passenger",
+    translation: "passageiro",
+    example: "All passengers must show their boarding pass.",
+    exampleTranslation: "Todos os passageiros precisam mostrar o cartão de embarque.",
+  },
+  {
+    term: "passport",
+    translation: "passaporte",
+    example: "Don't forget your passport!",
+    exampleTranslation: "Não esquece o passaporte!",
+    more: [
+      { label: "Expressão", text: "passport control = controle de passaportes, a imigração.", example: "There was a long line at passport control.", exampleTranslation: "Tinha uma fila enorme no controle de passaportes." },
     ],
   },
   {
@@ -125,6 +159,22 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "pharmacist",
+    translation: "farmacêutico",
+    example: "Ask the pharmacist before taking it.",
+    exampleTranslation: "Pergunta pro farmacêutico antes de tomar.",
+  },
+  {
+    term: "pharmacy",
+    translation: "farmácia",
+    example: "Is there a pharmacy near here?",
+    exampleTranslation: "Tem uma farmácia aqui perto?",
+    more: [
+      { label: "Parecido", text: "drugstore (EUA), chemist's (Reino Unido)." },
+      { label: "Expressão", text: "24-hour pharmacy = farmácia 24 horas.", example: "Is there a 24-hour pharmacy around here?", exampleTranslation: "Tem alguma farmácia 24 horas por aqui?" },
+    ],
+  },
+  {
     term: "phase",
     translation: "fase",
     example: "This is useful during the brainstorming phase.",
@@ -162,6 +212,24 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "piece of cake = moleza.", example: "The test was a piece of cake.", exampleTranslation: "A prova foi moleza." },
       { label: "No xadrez", text: "piece = peça. Na conversa, inclui o peão; no sentido técnico, pieces são só as outras, por isso se diz pieces and pawns.", example: "Which piece do you want to move?", exampleTranslation: "Qual peça você quer mover?" },
+    ],
+  },
+  {
+    term: "pill",
+    translation: "comprimido, pílula",
+    example: "Take one pill every eight hours.",
+    exampleTranslation: "Tome um comprimido a cada oito horas.",
+    more: [
+      { label: "Expressão", text: "sleeping pill = remédio pra dormir.", example: "She takes a sleeping pill at night.", exampleTranslation: "Ela toma remédio pra dormir à noite." },
+    ],
+  },
+  {
+    term: "pilot",
+    translation: "piloto",
+    example: "The pilot said we're about to land.",
+    exampleTranslation: "O piloto disse que a gente tá quase pousando.",
+    more: [
+      { label: "Outro sentido", text: "piloto, teste: pilot episode = episódio piloto.", example: "I watched the pilot episode last night.", exampleTranslation: "Assisti o episódio piloto ontem à noite." },
     ],
   },
   {
@@ -329,6 +397,16 @@ export const entries: VocabEntry[] = [
     translation: "poderoso, forte",
     example: "The preaching was powerful.",
     exampleTranslation: "A pregação foi poderosa.",
+  },
+  {
+    term: "prescription",
+    translation: "receita médica",
+    example: "You need a prescription for this medicine.",
+    exampleTranslation: "Você precisa de receita pra esse remédio.",
+    more: [
+      { label: "Expressão", text: "fill a prescription = aviar uma receita, comprar o que ela pede.", example: "Can you fill this prescription?", exampleTranslation: "Você consegue aviar essa receita?" },
+      { label: "Verbo", text: "prescribe = receitar.", example: "The doctor prescribed a painkiller.", exampleTranslation: "O médico receitou um analgésico." },
+    ],
   },
   {
     term: "presentation",

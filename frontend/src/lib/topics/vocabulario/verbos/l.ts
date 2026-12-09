@@ -2,6 +2,17 @@ import { VocabEntry } from "@/lib/types/topic";
 
 export const entries: VocabEntry[] = [
   {
+    term: "land",
+    translation: "pousar, aterrissar; terra",
+    example: "We landed in Lisbon at noon.",
+    exampleTranslation: "A gente pousou em Lisboa ao meio-dia.",
+    conjugation: { base: "land", past: "landed", participle: "landed", irregular: false },
+    more: [
+      { label: "Substantivo", text: "land = terra, terreno.", example: "They bought some land in the country.", exampleTranslation: "Eles compraram um terreno no interior." },
+      { label: "Substantivo", text: "landing = pouso.", example: "That was a smooth landing.", exampleTranslation: "Foi um pouso tranquilo." },
+    ],
+  },
+  {
     term: "launch",
     translation: "lançar",
     example: "They launched a new product.",

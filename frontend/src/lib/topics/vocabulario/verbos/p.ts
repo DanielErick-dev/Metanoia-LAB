@@ -2,6 +2,18 @@ import { VocabEntry } from "@/lib/types/topic";
 
 export const entries: VocabEntry[] = [
   {
+    term: "pack",
+    translation: "fazer a mala; empacotar",
+    example: "Did you pack your bags?",
+    exampleTranslation: "Você fez as malas?",
+    conjugation: { base: "pack", past: "packed", participle: "packed", irregular: false },
+    more: [
+      { label: "Expressão", text: "pack light = viajar com pouca bagagem.", example: "I always pack light.", exampleTranslation: "Sempre viajo com pouca bagagem." },
+      { label: "Contrário", text: "unpack = desfazer a mala.", example: "I'm too tired to unpack.", exampleTranslation: "Tô cansado demais pra desfazer a mala." },
+      { label: "Substantivo", text: "pack = pacote, maço.", example: "Can I get a pack of gum?", exampleTranslation: "Me vê um pacote de chiclete?" },
+    ],
+  },
+  {
     term: "pardon",
     translation: "perdoar / perdão",
     example: "Pardon us, we didn't mean to interrupt.",
@@ -33,6 +45,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "pay attention = prestar atenção.", example: "Pay attention, this part is important.", exampleTranslation: "Presta atenção, essa parte é importante." },
       { label: "Substantivo", text: "payment = pagamento.", example: "The payment failed, so try another card.", exampleTranslation: "O pagamento falhou, então tenta outro cartão." },
+      { label: "Expressão", text: "pay by card / pay in cash = pagar no cartão / pagar em dinheiro.", example: "Can I pay by card?", exampleTranslation: "Posso pagar no cartão?" },
     ],
   },
   {
@@ -124,6 +137,13 @@ export const entries: VocabEntry[] = [
     example: "Preheat the oven before baking the cake.",
     exampleTranslation: "Preaqueça o forno antes de assar o bolo.",
     conjugation: { base: "preheat", past: "preheated", participle: "preheated", irregular: false },
+  },
+  {
+    term: "prescribe",
+    translation: "receitar, prescrever",
+    example: "The doctor prescribed rest and lots of water.",
+    exampleTranslation: "O médico receitou repouso e muita água.",
+    conjugation: { base: "prescribe", past: "prescribed", participle: "prescribed", irregular: false },
   },
   {
     term: "prevail",

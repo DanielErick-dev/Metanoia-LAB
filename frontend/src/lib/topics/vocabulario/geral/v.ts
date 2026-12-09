@@ -76,6 +76,24 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "violência irracional",
   },
   {
+    term: "visa",
+    translation: "visto",
+    example: "Do I need a visa to visit Canada?",
+    exampleTranslation: "Preciso de visto pra visitar o Canadá?",
+    more: [
+      { label: "Expressão", text: "apply for a visa = pedir um visto.", example: "I applied for a tourist visa.", exampleTranslation: "Pedi um visto de turista." },
+    ],
+  },
+  {
+    term: "vitamin",
+    translation: "vitamina",
+    example: "I take vitamin C every morning.",
+    exampleTranslation: "Tomo vitamina C toda manhã.",
+    more: [
+      { label: "Uso", text: "É a vitamina do remédio; a bebida de fruta batida é smoothie.", example: "I made a banana smoothie.", exampleTranslation: "Fiz uma vitamina de banana." },
+    ],
+  },
+  {
     term: "voice",
     translation: "voz",
     example: "Lower your voice.",

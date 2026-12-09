@@ -109,6 +109,17 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "fly",
+    translation: "voar; ir de avião",
+    example: "We're flying to Rome tomorrow.",
+    exampleTranslation: "A gente vai de avião pra Roma amanhã.",
+    conjugation: { base: "fly", past: "flew", participle: "flown", irregular: true },
+    more: [
+      { label: "Substantivo", text: "fly = mosca.", example: "There's a fly in my soup.", exampleTranslation: "Tem uma mosca na minha sopa." },
+      { label: "Expressão", text: "time flies = o tempo voa.", example: "Time flies when you're having fun.", exampleTranslation: "O tempo voa quando a gente tá se divertindo." },
+    ],
+  },
+  {
     term: "focus",
     translation: "focar, concentrar-se / foco",
     example: "Shut it, I'm trying to focus.",

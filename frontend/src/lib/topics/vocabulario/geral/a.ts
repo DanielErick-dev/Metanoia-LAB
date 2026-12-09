@@ -205,6 +205,25 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "airport",
+    translation: "aeroporto",
+    example: "We need to be at the airport two hours early.",
+    exampleTranslation: "A gente precisa estar no aeroporto duas horas antes.",
+    more: [
+      { label: "Expressão", text: "pick someone up at the airport = buscar alguém no aeroporto.", example: "Can you pick me up at the airport?", exampleTranslation: "Você pode me buscar no aeroporto?" },
+    ],
+  },
+  {
+    term: "aisle",
+    translation: "corredor (de loja, avião, igreja)",
+    example: "Sunscreen is in aisle 3.",
+    exampleTranslation: "O protetor solar fica no corredor 3.",
+    more: [
+      { label: "Expressão", text: "aisle seat = assento no corredor.", example: "I prefer an aisle seat on long flights.", exampleTranslation: "Prefiro assento no corredor em voo longo." },
+      { label: "Expressão", text: "walk down the aisle = entrar na igreja pra casar.", example: "She walked down the aisle with her father.", exampleTranslation: "Ela entrou na igreja com o pai." },
+    ],
+  },
+  {
     term: "all",
     translation: "todo(s), toda(s); tudo",
     example: "All the tests passed.",
@@ -212,6 +231,15 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "all at once = tudo de uma vez.", example: "Don't try to do it all at once.", exampleTranslation: "Não tenta fazer tudo de uma vez." },
       { label: "Expressão", text: "after all = afinal, no final das contas.", example: "I was right after all.", exampleTranslation: "No final das contas, eu tava certo." },
+    ],
+  },
+  {
+    term: "allergy",
+    translation: "alergia",
+    example: "I have an allergy to peanuts.",
+    exampleTranslation: "Tenho alergia a amendoim.",
+    more: [
+      { label: "Adjetivo", text: "allergic = alérgico.", example: "Are you allergic to anything?", exampleTranslation: "Você tem alergia a alguma coisa?" },
     ],
   },
   {
@@ -416,6 +444,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "arrival",
+    translation: "chegada",
+    example: "The arrival time is 6:40.",
+    exampleTranslation: "O horário de chegada é 6h40.",
+    more: [
+      { label: "Expressão", text: "arrivals = desembarque, a área e o painel dos voos que chegam.", example: "I'll wait for you at arrivals.", exampleTranslation: "Te espero no desembarque." },
+      { label: "Verbo", text: "arrive = chegar.", example: "We arrived late.", exampleTranslation: "A gente chegou tarde." },
+    ],
+  },
+  {
     term: "arsehole",
     translation: "babaca, filho da puta",
     british: true,
@@ -489,6 +527,16 @@ export const entries: VocabEntry[] = [
       { label: "Expressão", text: "under attack = sob ataque.", example: "The server is under attack.", exampleTranslation: "O servidor está sob ataque." },
       { label: "Verbo", text: "attack = atacar.", example: "Hackers attacked the server.", exampleTranslation: "Hackers atacaram o servidor." },
       { label: "No xadrez", text: "attack = atacar uma peça do adversário.", example: "The queen attacks the rook.", exampleTranslation: "A dama ataca a torre." },
+    ],
+  },
+  {
+    term: "attendant",
+    translation: "atendente",
+    example: "The attendant checked my passport.",
+    exampleTranslation: "O atendente conferiu meu passaporte.",
+    more: [
+      { label: "Expressão", text: "flight attendant = comissário de bordo.", example: "The flight attendant brought us some water.", exampleTranslation: "A comissária trouxe água pra gente." },
+      { label: "Expressão", text: "gas station attendant = frentista.", example: "The gas station attendant filled up the tank.", exampleTranslation: "O frentista encheu o tanque." },
     ],
   },
   {

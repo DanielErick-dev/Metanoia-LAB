@@ -65,6 +65,15 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "headache",
+    translation: "dor de cabeça",
+    example: "I have a terrible headache.",
+    exampleTranslation: "Tô com uma dor de cabeça horrível.",
+    more: [
+      { label: "Parecido", text: "stomachache (dor de barriga), toothache (dor de dente), backache (dor nas costas).", example: "I have a toothache.", exampleTranslation: "Tô com dor de dente." },
+    ],
+  },
+  {
     term: "header",
     translation: "cabeçalho",
     example: "Send the token in the header.",

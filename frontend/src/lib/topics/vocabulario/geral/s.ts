@@ -51,6 +51,25 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Derreta a manteiga numa panelinha.",
   },
   {
+    term: "scale",
+    translation: "balança; escala",
+    example: "Put your suitcase on the scale.",
+    exampleTranslation: "Coloca sua mala na balança.",
+    more: [
+      { label: "Outro sentido", text: "escala.", example: "On a scale from one to ten, how bad is the pain?", exampleTranslation: "Numa escala de um a dez, quão forte é a dor?" },
+      { label: "Uso", british: true, text: "scales = balança, no plural.", example: "Step on the scales.", exampleTranslation: "Sobe na balança." },
+    ],
+  },
+  {
+    term: "scanner",
+    translation: "scanner, aparelho de raio-x",
+    example: "Put your bag through the scanner.",
+    exampleTranslation: "Passa sua bolsa no raio-x.",
+    more: [
+      { label: "Verbo", text: "scan = escanear, passar no scanner.", example: "They scanned my bag twice.", exampleTranslation: "Passaram minha bolsa no scanner duas vezes." },
+    ],
+  },
+  {
     term: "scar",
     translation: "cicatriz",
     example: "He has scars on his arm.",
@@ -125,6 +144,17 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "seat",
+    translation: "assento, lugar",
+    example: "Is this seat taken?",
+    exampleTranslation: "Esse lugar tá ocupado?",
+    more: [
+      { label: "Expressão", text: "window seat = assento na janela; aisle seat = assento no corredor.", example: "Can I have a window seat?", exampleTranslation: "Pode ser um assento na janela?" },
+      { label: "Expressão", text: "seat belt = cinto de segurança.", example: "Fasten your seat belt.", exampleTranslation: "Aperta o cinto." },
+      { label: "Expressão", text: "take a seat = sentar-se.", example: "Please, take a seat.", exampleTranslation: "Por favor, sente-se." },
+    ],
+  },
+  {
     term: "second",
     translation: "segundo",
     example: "I'm coming, just give me a second!",
@@ -151,6 +181,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Adicione uma camada de segurança.",
     more: [
       { label: "Diferença", text: "security é proteção contra ataques; safety é proteção contra acidentes." },
+      { label: "Expressão", text: "security check = inspeção de segurança, o raio-x.", example: "Go through the security check before the gate.", exampleTranslation: "Passa pela inspeção de segurança antes do portão." },
     ],
   },
   {
@@ -203,6 +234,12 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "shampoo",
+    translation: "xampu",
+    example: "This shampoo is for dry hair.",
+    exampleTranslation: "Esse xampu é pra cabelo seco.",
+  },
+  {
     term: "shears",
     translation: "tesoura (grande)",
     example: "Cut the chicken with kitchen shears.",
@@ -210,6 +247,15 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "kitchen shears = tesoura de cozinha.", example: "Where are the kitchen shears?", exampleTranslation: "Cadê a tesoura de cozinha?" },
       { label: "Uso", text: "Sempre no plural, igual a scissors." },
+    ],
+  },
+  {
+    term: "shelf",
+    translation: "prateleira",
+    example: "The vitamins are on the top shelf.",
+    exampleTranslation: "As vitaminas tão na prateleira de cima.",
+    more: [
+      { label: "Forma", text: "Plural irregular: shelves.", example: "The shelves are full.", exampleTranslation: "As prateleiras tão cheias." },
     ],
   },
   {
@@ -544,6 +590,15 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "sore",
+    translation: "dolorido",
+    example: "My legs are sore after the gym.",
+    exampleTranslation: "Minhas pernas tão doloridas depois da academia.",
+    more: [
+      { label: "Expressão", text: "sore throat = dor de garganta.", example: "I have a sore throat.", exampleTranslation: "Tô com dor de garganta." },
+    ],
+  },
+  {
     term: "sorry",
     translation: "desculpa; com pena",
     example: "Sorry? Could you say that again?",
@@ -669,6 +724,17 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Uso", text: "O rei não está em xeque, mas o jogador não tem nenhum lance possível. Resulta em empate, e não em vitória." },
       { label: "Outro sentido", text: "impasse.", example: "The talks reached a stalemate.", exampleTranslation: "As negociações chegaram a um impasse." },
+    ],
+  },
+  {
+    term: "stamp",
+    translation: "carimbo; selo; carimbar",
+    example: "There's a new stamp in my passport.",
+    exampleTranslation: "Tem um carimbo novo no meu passaporte.",
+    conjugation: { base: "stamp", past: "stamped", participle: "stamped", irregular: false },
+    more: [
+      { label: "Verbo", text: "stamp = carimbar.", example: "The officer stamped my passport.", exampleTranslation: "O agente carimbou meu passaporte." },
+      { label: "Outro sentido", text: "selo de carta.", example: "I need a stamp for this letter.", exampleTranslation: "Preciso de um selo pra essa carta." },
     ],
   },
   {
@@ -814,10 +880,25 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "De repente, as luzes apagaram.",
   },
   {
+    term: "suitcase",
+    translation: "mala",
+    example: "My suitcase is too heavy.",
+    exampleTranslation: "Minha mala tá pesada demais.",
+    more: [
+      { label: "Uso", text: "suitcase é a mala em si; luggage é a bagagem toda, no geral." },
+    ],
+  },
+  {
     term: "Sunday",
     translation: "domingo",
     example: "He preaches every Sunday.",
     exampleTranslation: "Ele prega todo domingo.",
+  },
+  {
+    term: "sunscreen",
+    translation: "protetor solar",
+    example: "Put on sunscreen before going to the beach.",
+    exampleTranslation: "Passa protetor solar antes de ir pra praia.",
   },
   {
     term: "sure",
@@ -852,6 +933,22 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Valeu, querida!",
     more: [
       { label: "Observação", text: "Carinhoso, serve pra qualquer pessoa." },
+    ],
+  },
+  {
+    term: "syringe",
+    translation: "seringa",
+    example: "The nurse filled the syringe.",
+    exampleTranslation: "A enfermeira encheu a seringa.",
+  },
+  {
+    term: "syrup",
+    translation: "xarope; calda",
+    example: "Take a spoonful of syrup.",
+    exampleTranslation: "Toma uma colher de xarope.",
+    more: [
+      { label: "Expressão", text: "cough syrup = xarope pra tosse.", example: "This cough syrup tastes awful.", exampleTranslation: "Esse xarope pra tosse tem um gosto horrível." },
+      { label: "Outro sentido", text: "calda (de comida).", example: "I love pancakes with maple syrup.", exampleTranslation: "Amo panqueca com xarope de bordo." },
     ],
   },
   {

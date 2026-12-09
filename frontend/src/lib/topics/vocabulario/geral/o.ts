@@ -27,6 +27,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "officer",
+    translation: "agente, policial, oficial",
+    example: "The officer asked to see my passport.",
+    exampleTranslation: "O agente pediu pra ver meu passaporte.",
+    more: [
+      { label: "Expressão", text: "police officer = policial.", example: "A police officer helped us.", exampleTranslation: "Um policial ajudou a gente." },
+      { label: "Expressão", text: "security officer = agente de segurança.", example: "The security officer opened my bag.", exampleTranslation: "O agente de segurança abriu minha bolsa." },
+    ],
+  },
+  {
     term: "often",
     translation: "frequentemente, muitas vezes",
     more: [
@@ -47,6 +57,15 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Esquente o óleo na panela.",
     more: [
       { label: "Expressão", text: "olive oil = azeite.", example: "Add a spoon of olive oil.", exampleTranslation: "Adicione uma colher de azeite." },
+    ],
+  },
+  {
+    term: "ointment",
+    translation: "pomada",
+    example: "Apply the ointment twice a day.",
+    exampleTranslation: "Passe a pomada duas vezes por dia.",
+    more: [
+      { label: "Diferença", text: "ointment é mais grossa e oleosa; cream é mais leve e espalha fácil." },
     ],
   },
   {

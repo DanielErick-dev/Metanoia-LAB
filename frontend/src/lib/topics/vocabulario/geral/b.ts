@@ -41,6 +41,15 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Foi uma noite de verão amena.",
   },
   {
+    term: "bandage",
+    translation: "atadura; curativo",
+    example: "The nurse put a bandage on my arm.",
+    exampleTranslation: "A enfermeira colocou uma atadura no meu braço.",
+    more: [
+      { label: "Parecido", text: "Band-Aid (EUA, a marca que virou nome) e plaster (Reino Unido) = band-aid, curativo adesivo.", example: "Do you have a Band-Aid?", exampleTranslation: "Você tem um band-aid?" },
+    ],
+  },
+  {
     term: "bar",
     translation: "barra; nível de exigência",
     example: "The bar for entry is low.",
@@ -80,6 +89,12 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Exemplo", example: "You barmy ginger!", exampleTranslation: "Seu ruivo maluco!" },
     ],
+  },
+  {
+    term: "basket",
+    translation: "cesta",
+    example: "Grab a basket at the entrance.",
+    exampleTranslation: "Pega uma cesta na entrada.",
   },
   {
     term: "batter",
@@ -305,14 +320,18 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "board",
-    translation: "tábua; quadro; tabuleiro",
+    translation: "tábua; quadro; tabuleiro; embarcar",
     example: "Write your answer on the board.",
     exampleTranslation: "Escreva sua resposta no quadro.",
+    conjugation: { base: "board", past: "boarded", participle: "boarded", irregular: false },
     more: [
       { label: "Expressão", text: "cutting board = tábua de cortar.", example: "Chop the onion on the cutting board.", exampleTranslation: "Pique a cebola na tábua de cortar." },
       { label: "Expressão", british: true, text: "chopping board = tábua de cortar.", example: "Chop the onion on the chopping board.", exampleTranslation: "Pique a cebola na tábua." },
       { label: "No xadrez", text: "board = tabuleiro.", example: "Set up the board.", exampleTranslation: "Monte o tabuleiro." },
       { label: "Expressão", text: "chessboard = tabuleiro de xadrez.", example: "The chessboard has 64 squares.", exampleTranslation: "O tabuleiro de xadrez tem 64 casas." },
+      { label: "Verbo", text: "board = embarcar (avião, navio, trem).", example: "We're boarding in ten minutes.", exampleTranslation: "A gente embarca em dez minutos." },
+      { label: "Expressão", text: "boarding pass = cartão de embarque.", example: "Have your boarding pass ready.", exampleTranslation: "Deixa o cartão de embarque em mãos." },
+      { label: "Expressão", text: "on board = a bordo.", example: "Welcome on board!", exampleTranslation: "Bem-vindos a bordo!" },
     ],
   },
   {
@@ -372,6 +391,15 @@ export const entries: VocabEntry[] = [
       { label: "Expressão", text: "both X and Y = tanto X quanto Y. O par é sempre both ... and, nunca both ... or.", example: "I speak both English and Portuguese.", exampleTranslation: "Eu falo tanto inglês quanto português." },
       { label: "Uso", text: "Também pode vir depois do sujeito, como no português “nós dois”.", example: "We both agree.", exampleTranslation: "Nós dois concordamos." },
       { label: "Diferença", text: "both = os dois, either = um dos dois, neither = nenhum dos dois." },
+    ],
+  },
+  {
+    term: "bottle",
+    translation: "garrafa; frasco",
+    example: "Shake the bottle before use.",
+    exampleTranslation: "Agite o frasco antes de usar.",
+    more: [
+      { label: "Expressão", text: "water bottle = garrafa d'água.", example: "Bring a water bottle.", exampleTranslation: "Leva uma garrafa d'água." },
     ],
   },
   {

@@ -257,6 +257,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "rub",
+    translation: "esfregar; passar (creme)",
+    example: "Rub the cream into your skin.",
+    exampleTranslation: "Espalha o creme na pele.",
+    conjugation: { base: "rub", past: "rubbed", participle: "rubbed", irregular: false },
+    more: [
+      { label: "Expressão", text: "rub your eyes = esfregar os olhos.", example: "Don't rub your eyes.", exampleTranslation: "Não esfrega os olhos." },
+    ],
+  },
+  {
     term: "ruin",
     translation: "arruinar, estragar",
     example: "You ruined the surprise.",

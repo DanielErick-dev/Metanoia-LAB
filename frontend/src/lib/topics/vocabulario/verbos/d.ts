@@ -78,6 +78,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "depart",
+    translation: "partir, sair",
+    example: "Flight 205 departs from gate 8.",
+    exampleTranslation: "O voo 205 sai do portão 8.",
+    conjugation: { base: "depart", past: "departed", participle: "departed", irregular: false },
+    more: [
+      { label: "Uso", text: "É mais formal, de placa e anúncio; no dia a dia se diz leave.", example: "The bus leaves at nine.", exampleTranslation: "O ônibus sai às nove." },
+    ],
+  },
+  {
     term: "describe",
     translation: "descrever",
     example: "I can't even describe how tired I am.",
@@ -263,6 +273,7 @@ export const entries: VocabEntry[] = [
       { label: "Expressão", text: "drop in on + pessoa = dar uma passada na casa de alguém.", example: "I’ll drop in on you tomorrow.", exampleTranslation: "Vou dar uma passada aí amanhã." },
       { label: "Parecido", text: "drop by, stop by." },
       { label: "Substantivo", text: "drop = gota; queda.", example: "I felt a drop of rain.", exampleTranslation: "Senti uma gota de chuva." },
+      { label: "Expressão", text: "eye drops = colírio.", example: "Use the eye drops twice a day.", exampleTranslation: "Use o colírio duas vezes por dia." },
     ],
   },
   {

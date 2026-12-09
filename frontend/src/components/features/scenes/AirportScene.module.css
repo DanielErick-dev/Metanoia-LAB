@@ -1,0 +1,457 @@
+.scene {
+  min-width: 1760px;
+}
+
+.suitcase,
+.tagSwing,
+.clothes,
+.cartRoll,
+.row,
+.arrRow,
+.cancelLine,
+.hourHand,
+.minuteHand,
+.waiting,
+.boarders,
+.beam,
+.trayMove,
+.stamp,
+.stampMark,
+.bags,
+.takeoff,
+.landing,
+.flyby,
+.display,
+.screenText {
+  transform-box: fill-box;
+}
+
+.clothes,
+.stampMark,
+.beam,
+.takeoff,
+.landing,
+.flyby {
+  opacity: 0;
+}
+
+.cancelLine {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.tagSwing {
+  transform-origin: 0 0;
+}
+
+.row,
+.arrRow {
+  transform-origin: 50% 50%;
+}
+
+.hourHand,
+.minuteHand {
+  transform-origin: 50% 100%;
+}
+
+.minuteHand {
+  transform: rotate(130deg);
+}
+
+.hourHand {
+  transform: rotate(-60deg);
+}
+
+.waiting {
+  transform-origin: 50% 100%;
+}
+
+.boardingText {
+  opacity: 0.35;
+}
+
+.beacon {
+  animation: beacon 1.6s ease-in-out infinite;
+}
+
+.scene[data-action="check"] .suitcase {
+  animation: slide 1.6s ease-in-out infinite;
+}
+
+.scene[data-action="check"] .tagSwing {
+  animation: swing 0.8s ease-in-out infinite alternate;
+}
+
+.scene[data-action="check"] .screenText {
+  animation: blink 0.8s steps(2, jump-none) infinite;
+}
+
+.scene[data-action="weigh"] .suitcase {
+  animation: press 0.9s ease-in-out infinite;
+}
+
+.scene[data-action="weigh"] .display {
+  animation: blink 0.6s steps(2, jump-none) infinite;
+}
+
+.scene[data-action="pack"] .clothes {
+  animation: pack 1.4s ease-in infinite;
+}
+
+.scene[data-action="carry"] .cartRoll {
+  animation: roll 2.4s ease-in-out infinite;
+}
+
+.scene[data-action="depart"] .row,
+.scene[data-action="departure"] .row {
+  animation: flip 1.2s ease-in-out infinite;
+}
+
+.scene[data-action="depart"] .row:nth-of-type(2n),
+.scene[data-action="departure"] .row:nth-of-type(2n) {
+  animation-delay: 0.3s;
+}
+
+.scene[data-action="delay"] .delayText,
+.scene[data-action="late"] .delayText {
+  animation: blink 0.7s steps(2, jump-none) infinite;
+}
+
+.scene[data-action="cancel"] .cancelLine {
+  animation: strike 1.6s ease-out infinite;
+}
+
+.scene[data-action="arrive"] .arrRow,
+.scene[data-action="arrival"] .arrRow {
+  animation: flip 1.2s ease-in-out infinite;
+}
+
+.scene[data-action="arrive"] .arrRow:nth-of-type(2),
+.scene[data-action="arrival"] .arrRow:nth-of-type(2) {
+  animation-delay: 0.25s;
+}
+
+.scene[data-action="arrive"] .bags,
+.scene[data-action="arrival"] .bags,
+.scene[data-action="carousel"] .bags {
+  animation: belt 2.2s linear infinite;
+}
+
+.scene[data-action="scan"] .beam,
+.scene[data-action="scanner"] .beam,
+.scene[data-action="security"] .beam {
+  animation: scan 1.2s ease-in-out infinite alternate;
+}
+
+.scene[data-action="scan"] .trayMove,
+.scene[data-action="scanner"] .trayMove {
+  animation: tray 2.4s ease-in-out infinite;
+}
+
+.scene[data-action="security"] .archLight,
+.scene[data-action="scan"] .archLight {
+  animation: blink 0.5s steps(2, jump-none) infinite;
+}
+
+.scene[data-action="stamp"] .stamp {
+  animation: stamp 0.9s ease-in infinite;
+}
+
+.scene[data-action="stamp"] .stampMark {
+  animation: mark 0.9s ease-in infinite;
+}
+
+.scene[data-action="board"] .boardingText {
+  animation: blink 0.6s steps(2, jump-none) infinite;
+}
+
+.scene[data-action="board"] .boarders {
+  animation: walk 2.6s linear infinite;
+}
+
+.scene[data-action="clock"] .minuteHand,
+.scene[data-action="time"] .minuteHand,
+.scene[data-action="wait"] .minuteHand {
+  animation: spin 1.5s linear infinite;
+}
+
+.scene[data-action="clock"] .hourHand,
+.scene[data-action="time"] .hourHand,
+.scene[data-action="wait"] .hourHand {
+  animation: spin 18s linear infinite;
+}
+
+.scene[data-action="wait"] .waiting {
+  animation: sway 1.4s ease-in-out infinite alternate;
+}
+
+.scene[data-action="take"] .takeoff {
+  animation: takeoff 3.2s ease-in infinite;
+}
+
+.scene[data-action="land"] .landing {
+  animation: landing 3.4s ease-out infinite;
+}
+
+.scene[data-action="fly"] .flyby {
+  animation: flyby 4s linear infinite;
+}
+
+@keyframes beacon {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+
+@keyframes slide {
+  0%,
+  100% {
+    transform: none;
+  }
+  45%,
+  60% {
+    transform: translateX(-26px);
+  }
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes press {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(5px);
+  }
+  55% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes pack {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(26px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@keyframes roll {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(-60px);
+  }
+}
+
+@keyframes flip {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes strike {
+  from {
+    transform: scaleX(0);
+  }
+  50%,
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes belt {
+  from {
+    transform: translateX(-30px);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+}
+
+@keyframes scan {
+  from {
+    opacity: 0.9;
+    transform: none;
+  }
+  to {
+    opacity: 0.9;
+    transform: translateX(68px);
+  }
+}
+
+@keyframes tray {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(70px);
+    opacity: 1;
+  }
+  75% {
+    transform: translateX(80px);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes stamp {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translate(-4px, 10px);
+  }
+}
+
+@keyframes mark {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes walk {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(110px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(110px);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(490deg);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes takeoff {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  50% {
+    transform: translateX(170px);
+  }
+  95% {
+    opacity: 1;
+    transform: translate(380px, -150px) rotate(-16deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(380px, -150px) rotate(-16deg);
+  }
+}
+
+@keyframes landing {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  60% {
+    transform: translate(-220px, 160px);
+  }
+  95% {
+    opacity: 1;
+    transform: translate(-400px, 160px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-400px, 160px);
+  }
+}
+
+@keyframes flyby {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  95% {
+    opacity: 1;
+    transform: translate(560px, -20px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(560px, -20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene[data-action] * {
+    animation: none !important;
+  }
+
+  .scene[data-action="cancel"] .cancelLine {
+    transform: none;
+  }
+}

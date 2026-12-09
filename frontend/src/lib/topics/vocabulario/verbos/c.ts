@@ -128,6 +128,7 @@ export const entries: VocabEntry[] = [
       { label: "Phrasal verb", text: "check in = fazer check-in (hotel, aeroporto).", example: "We can check in at the hotel after two.", exampleTranslation: "A gente pode fazer check-in no hotel depois das duas." },
       { label: "Substantivo", text: "check = verificação; cheque; conta do restaurante (EUA).", example: "Can we have the check, please?", exampleTranslation: "A conta, por favor?" },
       { label: "No xadrez", text: "check = xeque.", example: "Check! Your king is in danger.", exampleTranslation: "Xeque! Seu rei está em perigo." },
+      { label: "Expressão", text: "check a bag = despachar uma mala.", example: "I want to check one bag.", exampleTranslation: "Quero despachar uma mala." },
     ],
   },
   {
@@ -308,6 +309,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "cough",
+    translation: "tossir; tosse",
+    example: "He coughed all night.",
+    exampleTranslation: "Ele tossiu a noite toda.",
+    conjugation: { base: "cough", past: "coughed", participle: "coughed", irregular: false },
+    more: [
+      { label: "Substantivo", text: "cough = tosse.", example: "I have a bad cough.", exampleTranslation: "Tô com uma tosse forte." },
+    ],
+  },
+  {
     term: "could",
     translation: "poderia, podia; conseguia",
     example: "Could you say that again?",
@@ -348,6 +359,16 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "scope creep = o escopo do projeto crescendo sem controle.", example: "Watch out for scope creep in this project.", exampleTranslation: "Cuidado com o escopo crescendo sem controle nesse projeto." },
       { label: "Expressão", text: "payload creep = o payload que vai inchando.", example: "Payload creep made our responses huge.", exampleTranslation: "O payload foi inchando e deixou nossas respostas enormes." },
+    ],
+  },
+  {
+    term: "cure",
+    translation: "curar; cura",
+    example: "This medicine won't cure the flu.",
+    exampleTranslation: "Esse remédio não cura a gripe.",
+    conjugation: { base: "cure", past: "cured", participle: "cured", irregular: false },
+    more: [
+      { label: "Substantivo", text: "cure = cura.", example: "There's no cure for the common cold.", exampleTranslation: "Não existe cura pro resfriado comum." },
     ],
   },
   {

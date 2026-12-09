@@ -52,6 +52,17 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "measure",
+    translation: "medir",
+    example: "Measure your blood pressure every morning.",
+    exampleTranslation: "Meça sua pressão toda manhã.",
+    conjugation: { base: "measure", past: "measured", participle: "measured", irregular: false },
+    more: [
+      { label: "Substantivo", text: "measure = medida.", example: "It's just a safety measure.", exampleTranslation: "É só uma medida de segurança." },
+      { label: "Expressão", text: "blood pressure = pressão arterial.", example: "My blood pressure is a little high.", exampleTranslation: "Minha pressão tá um pouco alta." },
+    ],
+  },
+  {
     term: "meet",
     translation: "encontrar(-se), conhecer (pela primeira vez)",
     example: "I'm busy today, we could meet tomorrow though.",

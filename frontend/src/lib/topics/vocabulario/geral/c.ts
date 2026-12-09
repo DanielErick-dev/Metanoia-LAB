@@ -37,6 +37,12 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "A campanha mira usuários jovens.",
   },
   {
+    term: "capsule",
+    translation: "cápsula",
+    example: "Swallow the capsule whole, don't open it.",
+    exampleTranslation: "Engula a cápsula inteira, não abra.",
+  },
+  {
     term: "car",
     translation: "carro",
     example: "My car broke down on the highway.",
@@ -77,12 +83,42 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "carousel",
+    translation: "esteira de bagagem; carrossel",
+    example: "Our bags are on carousel 4.",
+    exampleTranslation: "Nossas malas tão na esteira 4.",
+    more: [
+      { label: "Expressão", text: "baggage carousel = esteira de bagagem.", example: "Wait by the baggage carousel.", exampleTranslation: "Espera perto da esteira de bagagem." },
+      { label: "Outro sentido", text: "carrossel de parque.", example: "The kids rode the carousel.", exampleTranslation: "As crianças andaram no carrossel." },
+    ],
+  },
+  {
+    term: "cart",
+    translation: "carrinho",
+    example: "Grab a cart for the bags.",
+    exampleTranslation: "Pega um carrinho pras malas.",
+    more: [
+      { label: "Expressão", text: "luggage cart = carrinho de bagagem.", example: "The luggage carts are next to the exit.", exampleTranslation: "Os carrinhos de bagagem ficam do lado da saída." },
+      { label: "Expressão", text: "shopping cart = carrinho de compras.", example: "Put it in the shopping cart.", exampleTranslation: "Coloca no carrinho de compras." },
+      { label: "Parecido", british: true, text: "trolley = carrinho.", example: "Grab a trolley for the bags.", exampleTranslation: "Pega um carrinho pras malas." },
+    ],
+  },
+  {
     term: "case",
     translation: "caso",
     example: "In that case, we can start.",
     exampleTranslation: "Nesse caso, podemos começar.",
     more: [
       { label: "Expressão", text: "use case = caso de uso.", example: "Pick one use case and focus on it.", exampleTranslation: "Escolha um caso de uso e foque nele." },
+    ],
+  },
+  {
+    term: "cashier",
+    translation: "caixa (a pessoa)",
+    example: "Pay the cashier at the front.",
+    exampleTranslation: "Pague no caixa lá na frente.",
+    more: [
+      { label: "Uso", text: "cashier é a pessoa; o lugar onde se paga é o checkout ou register.", example: "The register is closed.", exampleTranslation: "O caixa tá fechado." },
     ],
   },
   {
@@ -455,12 +491,33 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Preciso de um saca-rolhas pra abrir o vinho.",
   },
   {
+    term: "cotton",
+    translation: "algodão",
+    example: "Clean the cut with a cotton ball.",
+    exampleTranslation: "Limpa o corte com uma bolinha de algodão.",
+    more: [
+      { label: "Expressão", text: "cotton swab = cotonete.", example: "Use a cotton swab to apply the cream.", exampleTranslation: "Use um cotonete pra passar o creme." },
+      { label: "Expressão", british: true, text: "cotton bud = cotonete.", example: "Use a cotton bud to apply the cream.", exampleTranslation: "Use um cotonete pra passar o creme." },
+      { label: "Outro sentido", text: "algodão, o tecido.", example: "This shirt is 100% cotton.", exampleTranslation: "Essa camisa é 100% algodão." },
+    ],
+  },
+  {
     term: "countenance",
     translation: "semblante, expressão do rosto (literário)",
     example: "His countenance was stern.",
     exampleTranslation: "O semblante dele era severo.",
     more: [
       { label: "Observação", text: "Palavra formal e de livros. Hoje se usa mais expression." },
+    ],
+  },
+  {
+    term: "counter",
+    translation: "balcão",
+    example: "Go to the check-in counter.",
+    exampleTranslation: "Vai até o balcão de check-in.",
+    more: [
+      { label: "Expressão", text: "over the counter = sem receita (remédio).", example: "You can buy this medicine over the counter.", exampleTranslation: "Dá pra comprar esse remédio sem receita." },
+      { label: "Outro sentido", text: "bancada da cozinha (EUA).", example: "Leave the plates on the counter.", exampleTranslation: "Deixa os pratos na bancada." },
     ],
   },
   {
@@ -471,6 +528,16 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Observação", text: "Informal e meio vulgar." },
       { label: "Exemplo", example: "That movie was crap.", exampleTranslation: "Aquele filme foi uma porcaria." },
+    ],
+  },
+  {
+    term: "cream",
+    translation: "creme; creme de leite",
+    example: "Put some cream on the burn.",
+    exampleTranslation: "Passa um pouco de creme na queimadura.",
+    more: [
+      { label: "Outro sentido", text: "creme de leite, nata.", example: "Add some cream to the sauce.", exampleTranslation: "Coloca um pouco de creme de leite no molho." },
+      { label: "Expressão", text: "ice cream = sorvete.", example: "Let's get some ice cream.", exampleTranslation: "Bora tomar um sorvete." },
     ],
   },
   {
@@ -551,6 +618,16 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "customer service = atendimento ao cliente.", example: "I called customer service about my order.", exampleTranslation: "Liguei pro atendimento ao cliente por causa do meu pedido." },
       { label: "Diferença", text: "customer é quem compra; client é quem contrata um serviço e, em tecnologia, o software que faz as requisições." },
+    ],
+  },
+  {
+    term: "customs",
+    translation: "alfândega",
+    example: "We went through customs quickly.",
+    exampleTranslation: "A gente passou rápido pela alfândega.",
+    more: [
+      { label: "Uso", text: "Sempre com s no fim; custom, sem s, é costume." },
+      { label: "Expressão", text: "nothing to declare = nada a declarar, a saída verde da alfândega.", example: "I have nothing to declare.", exampleTranslation: "Não tenho nada a declarar." },
     ],
   },
   {

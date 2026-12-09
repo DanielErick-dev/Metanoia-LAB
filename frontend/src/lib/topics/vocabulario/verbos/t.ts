@@ -18,6 +18,7 @@ export const entries: VocabEntry[] = [
       { label: "Phrasal verb", text: "take over = assumir o controle de algo, geralmente substituindo alguém ou algo.", example: "He took over the company after his father retired.", exampleTranslation: "Ele assumiu o controle da empresa depois que o pai dele se aposentou." },
       { label: "Diferença", text: "take é levar pra longe de quem fala; bring é trazer pra perto." },
       { label: "No xadrez", text: "take = capturar uma peça.", example: "Can I take your pawn?", exampleTranslation: "Posso capturar o seu peão?" },
+      { label: "Expressão", text: "take medicine = tomar remédio.", example: "Take this medicine twice a day.", exampleTranslation: "Tome esse remédio duas vezes por dia." },
     ],
   },
   {

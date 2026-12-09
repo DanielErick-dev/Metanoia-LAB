@@ -22,6 +22,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "gate",
+    translation: "portão",
+    example: "Boarding is at gate 12.",
+    exampleTranslation: "O embarque é no portão 12.",
+    more: [
+      { label: "Uso", text: "No aeroporto, gate é o portão de embarque." },
+      { label: "Outro sentido", text: "portão de casa.", example: "Close the gate, or the dog will get out.", exampleTranslation: "Fecha o portão, senão o cachorro foge." },
+    ],
+  },
+  {
     term: "gathering",
     translation: "reunião, encontro",
     example: "There was a small gathering at my house.",

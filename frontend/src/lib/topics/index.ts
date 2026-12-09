@@ -36,6 +36,8 @@ import { pytestDjangoConftest } from "./pytest-django-conftest";
 import { inglesOughGang } from "./ingles-ough-gang";
 import { inglesIgreja } from "./ingles-igreja";
 import { inglesCozinha } from "./ingles-cozinha";
+import { inglesAeroporto } from "./ingles-aeroporto";
+import { inglesFarmacia } from "./ingles-farmacia";
 import { inglesXadrez } from "./ingles-xadrez";
 import { someAnyNo } from "./some-any-no";
 import { inglesPresentPerfectContinuous } from "./ingles-present-perfect-continuous";
@@ -91,6 +93,8 @@ const allTopics: TopicData[] = [
   inglesOughGang,
   inglesIgreja,
   inglesCozinha,
+  inglesAeroporto,
+  inglesFarmacia,
   inglesXadrez,
   pytestDjangoConfiguracao,
   pytestDjangoMarcacaoDb,

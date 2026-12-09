@@ -161,6 +161,15 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "receipt",
+    translation: "nota, recibo",
+    example: "Do you need the receipt?",
+    exampleTranslation: "Você quer a nota?",
+    more: [
+      { label: "Expressão", text: "keep the receipt = guardar a nota.", example: "Keep the receipt in case you need to return it.", exampleTranslation: "Guarda a nota caso precise devolver." },
+    ],
+  },
+  {
     term: "record",
     translation: "registro; recorde / gravar, registrar",
     example: "The database has 1,000 records.",
@@ -339,6 +348,15 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Outro sentido", text: "régua.", example: "I need a ruler to draw a straight line.", exampleTranslation: "Preciso de uma régua pra desenhar uma linha reta." },
       { label: "Verbo", text: "rule = governar.", example: "The king ruled for forty years.", exampleTranslation: "O rei governou por quarenta anos." },
+    ],
+  },
+  {
+    term: "runway",
+    translation: "pista (de pouso e decolagem)",
+    example: "The plane is moving down the runway.",
+    exampleTranslation: "O avião tá correndo pela pista.",
+    more: [
+      { label: "Outro sentido", text: "passarela de desfile.", example: "The models walked down the runway.", exampleTranslation: "As modelos desfilaram na passarela." },
     ],
   },
 ];

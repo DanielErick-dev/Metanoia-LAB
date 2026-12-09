@@ -63,6 +63,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "heal",
+    translation: "sarar, cicatrizar",
+    example: "The cut is healing well.",
+    exampleTranslation: "O corte tá cicatrizando bem.",
+    conjugation: { base: "heal", past: "healed", participle: "healed", irregular: false },
+    more: [
+      { label: "Diferença", text: "cure é acabar com uma doença; heal é o corpo se recuperar, a ferida fechar." },
+    ],
+  },
+  {
     term: "hear",
     translation: "ouvir, escutar",
     example: "I didn't hear you arrive.",

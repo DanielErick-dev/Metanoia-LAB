@@ -114,6 +114,17 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "delay",
+    translation: "atraso, demora; atrasar",
+    example: "Sorry for the delay.",
+    exampleTranslation: "Desculpa a demora.",
+    conjugation: { base: "delay", past: "delayed", participle: "delayed", irregular: false },
+    more: [
+      { label: "Verbo", text: "delay = atrasar, adiar.", example: "Our flight was delayed by two hours.", exampleTranslation: "Nosso voo atrasou duas horas." },
+      { label: "Expressão", text: "without delay = sem demora.", example: "Call the doctor without delay.", exampleTranslation: "Liga pro médico sem demora." },
+    ],
+  },
+  {
     term: "delivery",
     translation: "entrega",
     example: "The delivery should arrive tomorrow.",
@@ -130,6 +141,16 @@ export const entries: VocabEntry[] = [
     translation: "dentista",
     example: "She was calm throughout her visit to the dentist.",
     exampleTranslation: "Ela ficou calma durante toda a consulta no dentista.",
+  },
+  {
+    term: "departure",
+    translation: "partida, saída",
+    example: "Check the departure time on the board.",
+    exampleTranslation: "Confere o horário de partida no painel.",
+    more: [
+      { label: "Expressão", text: "departures = embarque, a área e o painel dos voos que saem.", example: "Departures are on the second floor.", exampleTranslation: "O embarque fica no segundo andar." },
+      { label: "Verbo", text: "depart = partir, sair.", example: "The train departs at nine.", exampleTranslation: "O trem sai às nove." },
+    ],
   },
   {
     term: "developer",
@@ -264,6 +285,12 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Entra, a porta tá aberta.",
   },
   {
+    term: "dose",
+    translation: "dose",
+    example: "Don't take more than the recommended dose.",
+    exampleTranslation: "Não tome mais que a dose recomendada.",
+  },
+  {
     term: "down",
     translation: "para baixo, embaixo",
     example: "Sit down, dinner is ready.",
@@ -290,6 +317,16 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Verbo", text: "dream = sonhar.", example: "I dreamed about you.", exampleTranslation: "Sonhei com você." },
       { label: "Expressão", text: "chase your dreams = correr atrás dos seus sonhos.", example: "It's never too late to chase your dreams.", exampleTranslation: "Nunca é tarde demais pra correr atrás dos seus sonhos." },
+    ],
+  },
+  {
+    term: "drug",
+    translation: "remédio, medicamento; droga",
+    example: "This drug can make you sleepy.",
+    exampleTranslation: "Esse remédio pode dar sono.",
+    more: [
+      { label: "Uso", text: "Em contexto médico, drug é só medicamento; fora dele, costuma ser droga ilegal." },
+      { label: "Expressão", text: "drugstore = farmácia (EUA).", example: "I'll stop by the drugstore on my way home.", exampleTranslation: "Vou passar na farmácia no caminho de casa." },
     ],
   },
   {

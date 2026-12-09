@@ -20,6 +20,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "tablet",
+    translation: "comprimido; tablet",
+    example: "Dissolve the tablet in water.",
+    exampleTranslation: "Dissolva o comprimido na água.",
+    more: [
+      { label: "Outro sentido", text: "tablet, o aparelho.", example: "The kids are watching videos on the tablet.", exampleTranslation: "As crianças tão vendo vídeo no tablet." },
+      { label: "Uso", text: "Na farmácia, tablet e pill são usados quase como sinônimos." },
+    ],
+  },
+  {
     term: "tactic",
     translation: "tática (combinação de lances)",
     example: "I'm practicing chess tactics every day.",
@@ -37,6 +47,18 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Uso", text: "tático é o prático, do dia a dia; estratégico é o plano maior." },
       { label: "Oposto", text: "strategic = estratégico." },
+    ],
+  },
+  {
+    term: "tag",
+    translation: "etiqueta",
+    example: "Put a tag on your suitcase.",
+    exampleTranslation: "Coloca uma etiqueta na sua mala.",
+    conjugation: { base: "tag", past: "tagged", participle: "tagged", irregular: false },
+    more: [
+      { label: "Expressão", text: "luggage tag = etiqueta de bagagem.", example: "Write your name on the luggage tag.", exampleTranslation: "Escreve seu nome na etiqueta da bagagem." },
+      { label: "Expressão", text: "price tag = etiqueta de preço.", example: "Check the price tag first.", exampleTranslation: "Olha a etiqueta de preço antes." },
+      { label: "Verbo", text: "tag = marcar (alguém numa foto).", example: "She tagged me in the photo.", exampleTranslation: "Ela me marcou na foto." },
     ],
   },
   {
@@ -96,6 +118,15 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "temperature",
+    translation: "temperatura; febre",
+    example: "The nurse took my temperature.",
+    exampleTranslation: "A enfermeira mediu minha temperatura.",
+    more: [
+      { label: "Expressão", text: "have a temperature = estar com febre.", example: "You have a temperature, stay in bed.", exampleTranslation: "Você tá com febre, fica na cama." },
+    ],
+  },
+  {
     term: "tendency",
     translation: "tendência",
     example: "He has a tendency to talk too much.",
@@ -106,6 +137,15 @@ export const entries: VocabEntry[] = [
     translation: "barraca",
     example: "We need to set up the tent before it gets dark.",
     exampleTranslation: "Precisamos montar a barraca antes de escurecer.",
+  },
+  {
+    term: "terminal",
+    translation: "terminal",
+    example: "Our flight leaves from Terminal 2.",
+    exampleTranslation: "Nosso voo sai do Terminal 2.",
+    more: [
+      { label: "Outro sentido", text: "terminal = a tela de comandos do computador.", example: "Open the terminal and run the command.", exampleTranslation: "Abre o terminal e roda o comando." },
+    ],
   },
   {
     term: "terrace",
@@ -185,6 +225,12 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Uso", text: "Formal; na fala é mais comum so." },
     ],
+  },
+  {
+    term: "thermometer",
+    translation: "termômetro",
+    example: "The thermometer says 38 degrees.",
+    exampleTranslation: "O termômetro tá marcando 38 graus.",
   },
   {
     term: "thin",
@@ -289,6 +335,18 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "ticket",
+    translation: "passagem; ingresso; bilhete",
+    example: "I bought a plane ticket to Lisbon.",
+    exampleTranslation: "Comprei uma passagem de avião pra Lisboa.",
+    more: [
+      { label: "Expressão", text: "round-trip ticket = passagem de ida e volta.", example: "A round-trip ticket is cheaper.", exampleTranslation: "Uma passagem de ida e volta sai mais barata." },
+      { label: "Expressão", british: true, text: "return ticket = passagem de ida e volta.", example: "I'd like a return ticket to London.", exampleTranslation: "Queria uma passagem de ida e volta pra Londres." },
+      { label: "Expressão", text: "one-way ticket = passagem só de ida.", example: "He bought a one-way ticket.", exampleTranslation: "Ele comprou uma passagem só de ida." },
+      { label: "Outro sentido", text: "multa de trânsito.", example: "I got a speeding ticket.", exampleTranslation: "Levei uma multa por excesso de velocidade." },
+    ],
+  },
+  {
     term: "till",
     translation: "até",
     example: "I'll wait till you arrive.",
@@ -307,6 +365,7 @@ export const entries: VocabEntry[] = [
       { label: "Expressão", text: "Long time no see! = Quanto tempo!", example: "Long time no see! How have you been?", exampleTranslation: "Quanto tempo! Como você tá?" },
       { label: "Expressão", text: "from time to time = de vez em quando.", example: "I check the logs from time to time.", exampleTranslation: "Eu confiro os logs de vez em quando." },
       { label: "Expressão", text: "What time is it? = Que horas são?", example: "Excuse me, what time is it?", exampleTranslation: "Com licença, que horas são?" },
+      { label: "Expressão", text: "on time = no horário.", example: "The flight is on time.", exampleTranslation: "O voo tá no horário." },
     ],
   },
   {
@@ -427,6 +486,18 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "toothbrush",
+    translation: "escova de dente",
+    example: "Don't forget your toothbrush.",
+    exampleTranslation: "Não esquece a escova de dente.",
+  },
+  {
+    term: "toothpaste",
+    translation: "pasta de dente",
+    example: "We're out of toothpaste.",
+    exampleTranslation: "Acabou a pasta de dente.",
+  },
+  {
     term: "toplofty",
     translation: "arrogante, pretensioso",
     example: "She’s a toplofty girl.",
@@ -466,6 +537,15 @@ export const entries: VocabEntry[] = [
       { label: "Expressão", british: true, text: "tea towel = pano de prato.", example: "Dry the cups with a tea towel.", exampleTranslation: "Seque as xícaras com um pano de prato." },
       { label: "Expressão", text: "kitchen towel = pano de cozinha.", example: "Wipe your hands on the kitchen towel.", exampleTranslation: "Limpe as mãos no pano de cozinha." },
       { label: "Expressão", text: "paper towel = papel toalha.", example: "Dry it with a paper towel.", exampleTranslation: "Seque com papel toalha." },
+    ],
+  },
+  {
+    term: "tower",
+    translation: "torre",
+    example: "There's a clock on top of the tower.",
+    exampleTranslation: "Tem um relógio no alto da torre.",
+    more: [
+      { label: "Expressão", text: "control tower = torre de controle.", example: "The control tower told the pilot to wait.", exampleTranslation: "A torre de controle mandou o piloto esperar." },
     ],
   },
   {
