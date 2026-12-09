@@ -5,6 +5,7 @@ import { TopicSection, VocabEntry, ExpressionEntry } from "@/lib/types/topic";
 import Image from "next/image";
 import Link from "next/link";
 import { CodeBlock } from "./CodeBlock";
+import { FlowDiagram } from "./FlowDiagram";
 import { SpeakButton } from "./SpeakButton";
 import { Lineup } from "@/components/features/case/Lineup";
 import { Interrogation } from "@/components/features/case/Interrogation";
@@ -284,7 +285,11 @@ export function TopicSections({ sections, accent }: TopicSectionsProps) {
               <Interrogation entries={section.interrogation} suspects={suspects} accent={accent} />
             )}
 
-            {section.code && <CodeBlock code={section.code} language={section.language} />}
+            {section.flow && section.flow.length > 0 && <FlowDiagram steps={section.flow} accent={accent} />}
+
+            {section.code && (
+              <CodeBlock code={section.code} language={section.language} notes={section.notes} accent={accent} />
+            )}
 
             {section.image && (
               <Image

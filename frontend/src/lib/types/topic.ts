@@ -102,11 +102,29 @@ export interface TopicImage {
   height: number;
 }
 
+export interface CodeNote {
+  line: number;
+  text: string;
+}
+
+export interface FlowStep {
+  file?: string;
+  code: string;
+  label: string;
+  analogy?: string;
+  action?: {
+    code: string;
+    result: string;
+  };
+}
+
 export interface TopicSection {
   heading: string;
   body: string;
   code?: string;
   language?: string;
+  notes?: CodeNote[];
+  flow?: FlowStep[];
   image?: TopicImage;
   examples?: TopicExample[];
   links?: TopicLink[];
