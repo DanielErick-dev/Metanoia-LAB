@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { DialogueMood, DialogueOption, DialogueState, dialogueNode } from "@/lib/types/dialogue";
+import { DialogueMood, DialogueOption, DialogueState, dialogueNode, pickLine, pickReaction } from "@/lib/types/dialogue";
 import { speak, stopSpeaking } from "@/lib/speak";
 import { Recognition, closestMatch, createRecognition, isRecognitionSupported } from "@/lib/speech-recognition";
 import { shuffle } from "@/lib/random";
 import { SERIF } from "@/lib/fonts";
-import { GameConfig } from "./games";
+import type { GameConfig } from "./games";
 import { GameToast, useToast } from "./GameToast";
 import { GameShell } from "./GameShell";
 import { AccentButton } from "./AccentButton";
@@ -38,12 +38,14 @@ export function DialogueGame({
   title,
   accent,
   onExit,
+  onFreeTalk,
 }: {
   game: GameConfig;
   background: string;
   title: string;
   accent: string;
   onExit: () => void;
+  onFreeTalk?: () => void;
 }) {
   const { dialogue, Scene } = game;
   const [phase, setPhase] = useState<Phase>("intro");
@@ -87,7 +89,7 @@ export function DialogueGame({
 
   function enter(id: string, state: DialogueState, prefix?: string) {
     const next = dialogueNode(dialogue, id);
-    const line = typeof next.line === "function" ? next.line(state) : next.line;
+    const line = pickLine(next.line, state);
     setNodeId(id);
     setOptions(shuffle(next.options));
     setAttempts(0);
@@ -113,15 +115,15 @@ export function DialogueGame({
       setAttempts(attempts + 1);
       setMood("confused");
       notify("wrong", option.note, NOTE_DURATION);
-      say(option.reaction ?? "Sorry?");
+      say(pickReaction(option.reaction) ?? "Sorry?");
       return;
     }
     const state = { ...vars, ...option.set };
     setVars(state);
     setSteps([...steps, { option, natural: node.options.filter((item) => item.tone === "natural"), attempts }]);
-    setMood(option.tone === "natural" ? "happy" : "neutral");
+    setMood(option.tone === "natural" ? "happy" : "surprised");
     notify(option.tone === "natural" ? "right" : "reveal", option.note, NOTE_DURATION);
-    enter(option.next, state, option.reaction);
+    enter(option.next, state, pickReaction(option.reaction));
   }
 
   const chooseRef = useRef(choose);
@@ -184,7 +186,7 @@ export function DialogueGame({
 
   const ticketView = phase === "playing" && ticket.length > 0 && (
     <div className="hidden md:block absolute right-4 bottom-4 w-52 rounded-xl bg-amber-50 text-stone-800 px-4 py-3 shadow-xl rotate-1">
-      <p className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-stone-500 mb-1">Your order</p>
+      <p className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-stone-500 mb-1">{dialogue.ticketTitle ?? "Your order"}</p>
       <ul className="text-sm space-y-0.5" style={SERIF}>
         {ticket.map((line) => (
           <li key={line}>{line}</li>
@@ -207,6 +209,16 @@ export function DialogueGame({
       <AccentButton accent={accent} onClick={start} className="w-full text-base py-3">
         {dialogue.enterLabel}
       </AccentButton>
+      {onFreeTalk && (
+        <button
+          type="button"
+          onClick={onFreeTalk}
+          className="w-full text-sm py-3 rounded-full border cursor-pointer transition-colors hover:bg-white/5"
+          style={{ borderColor: `${accent}80`, color: accent }}
+        >
+          Conversa livre com IA (sem opções)
+        </button>
+      )}
     </div>
   );
 

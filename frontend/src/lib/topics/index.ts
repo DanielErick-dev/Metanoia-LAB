@@ -1,8 +1,8 @@
 import { TopicData } from "../types/topic";
 import { FLASHCARDS_SUFFIX, PRESENTATION_SUFFIX, getTopicPath } from "./paths";
 import { getFlashcardsForTopic } from "../flashcards";
-import  { trindade } from "./trindade";
-import { epicteto } from "./epicteto";
+import  { trindade } from "./teologia/trindade";
+import { epicteto } from "./filosofia/estoicismo/epicteto";
 import {
   romanos,
   soteriologia,
@@ -11,55 +11,58 @@ import {
   imaculadaConceicao,
   escatologia,
   deus,
-} from "./others";
-import { pacienciaTribulacao } from "./paciencia-tribulacao";
-import { tessalonicenses2 } from "./2tessalonicenses2";
-import { ruff } from "./ruff";
-import { pytest } from "./pytest";
-import { problemaDoMal } from "./problema-do-mal";
-import { comentarioDanielIntroducao } from "./comentario-daniel-introducao";
-import { comentarioDanielProblemaLogico } from "./comentario-daniel-problema-logico";
-import { comentarioDanielProblemaEvidencial } from "./comentario-daniel-problema-evidencial";
-import { inglesVerbos } from "./ingles-verbos";
-import { inglesVocabularioGeral } from "./ingles-vocabulario-geral";
-import { inglesGramaticaIfOnlySuperlativo } from "./ingles-gramatica-if-only-superlativo";
-import { inglesExpressoesGirias } from "./ingles-expressoes-girias";
-import { inglesEmocoesSensacoes } from "./ingles-emocoes-sensacoes";
-import { inglesConversasInformais } from "./ingles-conversas-informais";
-import { inglesPrecosPedidosDirecoes } from "./ingles-precos-pedidos-direcoes";
-import { inglesReacoesInterjeicoes } from "./ingles-reacoes-interjeicoes";
-import { ingles50ExpressoesCurtas } from "./ingles-50-expressoes-curtas";
-import { pytestDjangoConfiguracao } from "./pytest-django-configuracao";
-import { pytestDjangoMarcacaoDb } from "./pytest-django-marcacao-db";
-import { pytestDjangoParametroDb } from "./pytest-django-parametro-db";
-import { pytestDjangoConftest } from "./pytest-django-conftest";
-import { inglesOughGang } from "./ingles-ough-gang";
-import { inglesIgreja } from "./ingles-igreja";
-import { inglesCozinha } from "./ingles-cozinha";
-import { inglesAeroporto } from "./ingles-aeroporto";
-import { inglesFarmacia } from "./ingles-farmacia";
-import { inglesXadrez } from "./ingles-xadrez";
-import { someAnyNo } from "./some-any-no";
-import { inglesPresentPerfectContinuous } from "./ingles-present-perfect-continuous";
-import { inglesFaltar } from "./ingles-faltar";
-import { inglesAcabar } from "./ingles-acabar";
-import { inglesDicasPodcasts } from "./ingles-dicas-podcasts";
-import { inglesSituacaoCafeteria } from "./ingles-situacao-cafeteria";
-import { designingWebApisCap1 } from "./designing-web-apis-o-que-e-uma-api";
-import { designingWebApisCap2 } from "./designing-web-apis-paradigmas";
-import { designingWebApisCap3 } from "./designing-web-apis-seguranca";
-import { designingWebApisCap4 } from "./designing-web-apis-boas-praticas";
-import { fastapiIntroducao } from "./fastapi-introducao";
-import { fastapiInstalacao } from "./fastapi-instalacao";
-import { fastapiTypeHintsPydantic } from "./fastapi-type-hints-pydantic";
-import { fastapiBasico } from "./fastapi-basico";
-import { fastapiUrlsRouters } from "./fastapi-urls-routers";
-import { fastapiTestesPytest } from "./fastapi-testes-pytest";
-import { fastapiModelsOrm } from "./fastapi-models-orm";
-import { fastapiCrudBancoDeDados } from "./fastapi-crud-banco-de-dados";
-import { fastapiCrudUsuarios } from "./fastapi-crud-usuarios";
-import { fastapiCrudMarcasCarros } from "./fastapi-crud-marcas-carros";
-import { fastapiProgramacaoAssincrona } from "./fastapi-programacao-assincrona";
+} from "./teologia/others";
+import { pacienciaTribulacao } from "./teologia/paciencia-tribulacao";
+import { tessalonicenses2 } from "./teologia/escatologia/2tessalonicenses2";
+import { ruff } from "./programacao/backend/ruff";
+import { pytest } from "./programacao/backend/pytest";
+import { problemaDoMal } from "./teologia/problema-do-mal/problema-do-mal";
+import { comentarioDanielIntroducao } from "./teologia/problema-do-mal/comentario-daniel/introducao";
+import { comentarioDanielProblemaLogico } from "./teologia/problema-do-mal/comentario-daniel/problema-logico";
+import { comentarioDanielProblemaEvidencial } from "./teologia/problema-do-mal/comentario-daniel/problema-evidencial";
+import { inglesVerbos } from "./ingles/vocabulario/verbos";
+import { inglesVocabularioGeral } from "./ingles/vocabulario/vocabulario-geral";
+import { inglesGramaticaIfOnlySuperlativo } from "./ingles/gramatica/if-only-superlativo";
+import { inglesExpressoesGirias } from "./ingles/vocabulario/expressoes-girias";
+import { inglesEmocoesSensacoes } from "./ingles/vocabulario/emocoes-sensacoes";
+import { inglesConversasInformais } from "./ingles/vocabulario/conversas-informais";
+import { inglesPrecosPedidosDirecoes } from "./ingles/vocabulario/precos-pedidos-direcoes";
+import { inglesReacoesInterjeicoes } from "./ingles/vocabulario/reacoes-interjeicoes";
+import { ingles50ExpressoesCurtas } from "./ingles/vocabulario/50-expressoes-curtas";
+import { pytestDjangoConfiguracao } from "./programacao/backend/pytest-django/configuracao";
+import { pytestDjangoMarcacaoDb } from "./programacao/backend/pytest-django/marcacao-db";
+import { pytestDjangoParametroDb } from "./programacao/backend/pytest-django/parametro-db";
+import { pytestDjangoConftest } from "./programacao/backend/pytest-django/conftest";
+import { inglesOughGang } from "./ingles/vocabulario/ough-gang";
+import { inglesIgreja } from "./ingles/vocabulario/igreja";
+import { inglesCozinha } from "./ingles/vocabulario/cozinha";
+import { inglesAeroporto } from "./ingles/vocabulario/aeroporto";
+import { inglesFarmacia } from "./ingles/vocabulario/farmacia";
+import { inglesXadrez } from "./ingles/vocabulario/xadrez";
+import { inglesVezesFrequencia } from "./ingles/vocabulario/vezes-frequencia";
+import { someAnyNo } from "./ingles/gramatica/some-any-no";
+import { inglesPresentPerfectContinuous } from "./ingles/gramatica/present-perfect-continuous";
+import { inglesFaltar } from "./ingles/gramatica/faltar";
+import { inglesAcabar } from "./ingles/gramatica/acabar";
+import { inglesDicasPodcasts } from "./ingles/dicas/podcasts";
+import { inglesSituacaoCafeteria } from "./ingles/situacoes/cafeteria";
+import { inglesSituacaoAeroportoCheckIn } from "./ingles/situacoes/aeroporto-check-in";
+import { inglesSituacaoCidade } from "./ingles/situacoes/cidade";
+import { designingWebApisCap1 } from "./resenhas/designing-web-apis/o-que-e-uma-api";
+import { designingWebApisCap2 } from "./resenhas/designing-web-apis/paradigmas";
+import { designingWebApisCap3 } from "./resenhas/designing-web-apis/seguranca";
+import { designingWebApisCap4 } from "./resenhas/designing-web-apis/boas-praticas";
+import { fastapiIntroducao } from "./programacao/backend/fastapi/introducao";
+import { fastapiInstalacao } from "./programacao/backend/fastapi/instalacao";
+import { fastapiTypeHintsPydantic } from "./programacao/backend/fastapi/type-hints-pydantic";
+import { fastapiBasico } from "./programacao/backend/fastapi/basico";
+import { fastapiUrlsRouters } from "./programacao/backend/fastapi/urls-routers";
+import { fastapiTestesPytest } from "./programacao/backend/fastapi/testes-pytest";
+import { fastapiModelsOrm } from "./programacao/backend/fastapi/models-orm";
+import { fastapiCrudBancoDeDados } from "./programacao/backend/fastapi/crud-banco-de-dados";
+import { fastapiCrudUsuarios } from "./programacao/backend/fastapi/crud-usuarios";
+import { fastapiCrudMarcasCarros } from "./programacao/backend/fastapi/crud-marcas-carros";
+import { fastapiProgramacaoAssincrona } from "./programacao/backend/fastapi/programacao-assincrona";
 
 export { getFlashcardsPath, getPresentationPath, getTopicPath } from "./paths";
 
@@ -96,6 +99,7 @@ const allTopics: TopicData[] = [
   inglesAeroporto,
   inglesFarmacia,
   inglesXadrez,
+  inglesVezesFrequencia,
   pytestDjangoConfiguracao,
   pytestDjangoMarcacaoDb,
   pytestDjangoParametroDb,
@@ -105,7 +109,9 @@ const allTopics: TopicData[] = [
   inglesFaltar,
   inglesAcabar,
   inglesDicasPodcasts,
+  inglesSituacaoCidade,
   inglesSituacaoCafeteria,
+  inglesSituacaoAeroportoCheckIn,
   designingWebApisCap1,
   designingWebApisCap2,
   designingWebApisCap3,

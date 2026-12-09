@@ -1,14 +1,22 @@
 import { ComponentType } from "react";
-import { TopicData } from "@/lib/types/topic";
-import { Dialogue, DialogueSceneProps } from "@/lib/types/dialogue";
+import { Dialogue, DialogueSceneProps, SituationKind } from "@/lib/types/dialogue";
 import { cafeDialogue } from "@/lib/dialogues/cafe";
+import { checkinDialogue } from "@/lib/dialogues/airport-checkin";
 import { CafeScene } from "./CafeScene";
+import { CheckinScene } from "./CheckinScene";
+import { pharmacyDialogue } from "@/lib/dialogues/pharmacy";
+import { supermarketDialogue } from "@/lib/dialogues/supermarket";
+import { PharmacyScene } from "./PharmacyScene";
+import { SupermarketScene } from "./SupermarketScene";
 
 export interface GameConfig {
   dialogue: Dialogue;
   Scene: ComponentType<DialogueSceneProps>;
 }
 
-export const GAMES: Record<NonNullable<TopicData["game"]>, GameConfig> = {
+export const GAMES: Record<SituationKind, GameConfig> = {
   cafe: { dialogue: cafeDialogue, Scene: CafeScene },
+  checkin: { dialogue: checkinDialogue, Scene: CheckinScene },
+  pharmacy: { dialogue: pharmacyDialogue, Scene: PharmacyScene },
+  supermarket: { dialogue: supermarketDialogue, Scene: SupermarketScene },
 };

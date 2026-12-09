@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { GAMES } from "./games";
-import { DialogueGame } from "./DialogueGame";
+import { SituationGame } from "./SituationGame";
 import { GAME_BACKGROUNDS } from "@/lib/stage-backgrounds";
 
 export function GameExperience({ kind, title, accent }: { kind: keyof typeof GAMES; title: string; accent: string }) {
@@ -27,7 +27,7 @@ export function GameExperience({ kind, title, accent }: { kind: keyof typeof GAM
           {game.dialogue.enterLabel}
         </button>
       </div>
-      {playing && <DialogueGame game={game} background={background} title={title} accent={accent} onExit={() => setPlaying(false)} />}
+      {playing && <SituationGame kind={kind} title={title} accent={accent} onExit={() => setPlaying(false)} />}
     </div>
   );
 }

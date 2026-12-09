@@ -1,8 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { Dialogue } from "@/lib/types/dialogue";
+import { Dialogue, DialogueState, DialogueText } from "@/lib/types/dialogue";
 import { cafeDialogue } from "./cafe";
+import { checkinDialogue } from "./airport-checkin";
+import { pharmacyDialogue } from "./pharmacy";
+import { supermarketDialogue } from "./supermarket";
+import { PLACES, START, blocked, doorstep, move, nearestPlace } from "@/components/features/games/city/world";
 
-const DIALOGUES: Record<string, Dialogue> = { cafe: cafeDialogue };
+function allLines(line: DialogueText | DialogueText[] | undefined, state: DialogueState): string[] {
+  const list = line === undefined ? [] : Array.isArray(line) ? line : [line];
+  return list.map((item) => (typeof item === "function" ? item(state) : item));
+}
+
+const DIALOGUES: Record<string, Dialogue> = {
+  cafe: cafeDialogue,
+  checkin: checkinDialogue,
+  pharmacy: pharmacyDialogue,
+  supermarket: supermarketDialogue,
+};
 
 function reachable(dialogue: Dialogue): Set<string> {
   const seen = new Set<string>();
@@ -52,9 +66,8 @@ describe.each(Object.entries(DIALOGUES))("diálogo %s", (_, dialogue) => {
 
 describe("cafeteria", () => {
   it("cobra o total certo pelo pedido", () => {
-    const line = cafeDialogue.nodes.pay?.line;
     const state = { drink: "latte", size: "large", milk: "oat", extra: "muffin" };
-    expect(typeof line === "function" ? line(state) : line).toContain("$9.25");
+    for (const text of allLines(cafeDialogue.nodes.pay?.line, state)) expect(text).toContain("$9.25");
   });
 
   it("monta a comanda com o que foi pedido", () => {
@@ -63,5 +76,54 @@ describe("cafeteria", () => {
       "To go",
       "Name: Alex",
     ]);
+  });
+});
+
+describe("check-in do aeroporto", () => {
+  it("usa o portão e o horário do voo escolhido", () => {
+    const state = { dest: "chicago", bags: "1", seat: "14C" };
+    const [text] = allLines(checkinDialogue.nodes.pass?.line, state);
+    expect(text).toContain("gate B7");
+    expect(text).toContain("10:05");
+    expect(text).toContain("checked all the way to Chicago");
+  });
+
+  it("monta o cartão de embarque", () => {
+    expect(checkinDialogue.ticket({ dest: "new-york", bags: "0", seat: "14A" })).toEqual([
+      "ML 204 to New York",
+      "Carry-on only",
+      "Seat 14A",
+      "Gate B12 · Boarding 9:40",
+    ]);
+  });
+});
+
+describe("farmácia e supermercado", () => {
+  it("a farmácia cobra o remédio do sintoma escolhido", () => {
+    for (const text of allLines(pharmacyDialogue.nodes.pay?.line, { symptom: "cold" })) expect(text).toContain("$11.49");
+  });
+
+  it("o supermercado soma a pasta de amendoim quando ela entra", () => {
+    for (const text of allLines(supermarketDialogue.nodes.pay?.line, {})) expect(text).toContain("$22.14");
+    for (const text of allLines(supermarketDialogue.nodes.pay?.line, { extra: "peanut-butter" })) expect(text).toContain("$26.13");
+  });
+});
+
+describe("cidade", () => {
+  it("o ponto de partida e a calçada de cada porta estão livres", () => {
+    expect(blocked(START)).toBe(false);
+    for (const place of PLACES) expect(blocked(doorstep(place, 24))).toBe(false);
+  });
+
+  it("parado na frente da porta, o lugar certo fica disponível para entrar", () => {
+    for (const place of PLACES) expect(nearestPlace(doorstep(place, 20))?.id).toBe(place.id);
+    expect(nearestPlace(START)).toBeNull();
+  });
+
+  it("não atravessa a parede de um prédio", () => {
+    const cafe = PLACES.find((place) => place.id === "cafe")!;
+    const outside = doorstep(cafe, 24);
+    const after = move(outside, 0, -60);
+    expect(after.y).toBe(outside.y);
   });
 });

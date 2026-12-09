@@ -16,7 +16,8 @@ import { TopicPage } from "@/components/features/topic/TopicPage";
 import { ScenePage } from "@/components/features/scenes/ScenePage";
 import { SceneExperience } from "@/components/features/scenes/SceneExperience";
 import { GameExperience } from "@/components/features/games/GameExperience";
-import { GAME_BACKGROUNDS, SCENE_BACKGROUNDS } from "@/lib/stage-backgrounds";
+import { CityGame } from "@/components/features/games/city/CityGame";
+import { GAME_BACKGROUNDS, MAP_BACKGROUNDS, SCENE_BACKGROUNDS } from "@/lib/stage-backgrounds";
 import { CategoryPage } from "@/components/features/library/CategoryPage";
 import { GuidePage } from "@/components/features/topic/GuidePage";
 import { QuizPage } from "@/components/features/study/QuizPage";
@@ -119,6 +120,14 @@ export default async function Page({ params }: PageProps) {
       return (
         <ScenePage topic={topic} background={GAME_BACKGROUNDS[topic.game]} relatedTopics={relatedTopics}>
           <GameExperience kind={topic.game} title={topic.title} accent={topic.accent} />
+        </ScenePage>
+      );
+    }
+
+    if (topic.map) {
+      return (
+        <ScenePage topic={topic} background={MAP_BACKGROUNDS[topic.map]} relatedTopics={relatedTopics}>
+          <CityGame accent={topic.accent} />
         </ScenePage>
       );
     }

@@ -1,4 +1,5 @@
 import { TopicData } from "@/lib/types/topic";
+import { SituationKind } from "@/lib/types/dialogue";
 
 export const SCENE_BACKGROUNDS: Record<NonNullable<TopicData["scene"]>, string> = {
   kitchen: "#14100c",
@@ -8,6 +9,13 @@ export const SCENE_BACKGROUNDS: Record<NonNullable<TopicData["scene"]>, string> 
   pharmacy: "#0c1a19",
 };
 
-export const GAME_BACKGROUNDS: Record<NonNullable<TopicData["game"]>, string> = {
+export const GAME_BACKGROUNDS: Record<SituationKind, string> = {
   cafe: "#24180f",
+  checkin: "#0f1623",
+  pharmacy: "#0c1a19",
+  supermarket: "#111827",
+};
+
+export const MAP_BACKGROUNDS: Record<NonNullable<TopicData["map"]>, string> = {
+  city: "#0e1116",
 };

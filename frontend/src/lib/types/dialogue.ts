@@ -1,18 +1,24 @@
+export type SituationKind = "cafe" | "checkin" | "pharmacy" | "supermarket";
+
+export const SITUATION_KINDS: SituationKind[] = ["cafe", "checkin", "pharmacy", "supermarket"];
+
 export type DialogueTone = "natural" | "formal" | "odd";
 export type DialogueState = Record<string, string>;
 export type DialogueText = string | ((state: DialogueState) => string);
+
+export type DialogueLines = string | string[];
 
 export interface DialogueOption<K extends string = string> {
   text: string;
   tone: DialogueTone;
   note: string;
-  reaction?: string;
+  reaction?: DialogueLines;
   set?: DialogueState;
   next?: K;
 }
 
 export interface DialogueNode<K extends string = string> {
-  line: DialogueText;
+  line: DialogueText | DialogueText[];
   options: DialogueOption<K>[];
 }
 
@@ -24,9 +30,12 @@ export interface Dialogue<K extends string = string> {
   start: K;
   nodes: Record<K, DialogueNode<K>>;
   ticket: (state: DialogueState) => string[];
+  ticketTitle?: string;
 }
 
-export type DialogueMood = "neutral" | "happy" | "confused";
+export type DialogueMood = "neutral" | "happy" | "confused" | "thinking" | "surprised";
+
+export const DIALOGUE_MOODS: DialogueMood[] = ["neutral", "happy", "confused", "thinking", "surprised"];
 
 export interface DialogueSceneProps {
   talking: boolean;
@@ -43,4 +52,18 @@ export function dialogueNode(dialogue: Dialogue, id: string): DialogueNode {
 
 export function defineDialogue<const K extends string>(dialogue: Dialogue<K>): Dialogue {
   return dialogue as Dialogue;
+}
+
+function pickOne<T>(items: T | T[]): T {
+  if (!Array.isArray(items)) return items;
+  return items[Math.floor(Math.random() * items.length)] ?? items[0]!;
+}
+
+export function pickLine(line: DialogueText | DialogueText[], state: DialogueState): string {
+  const chosen = pickOne(line);
+  return typeof chosen === "function" ? chosen(state) : chosen;
+}
+
+export function pickReaction(reaction: DialogueLines | undefined): string | undefined {
+  return reaction === undefined ? undefined : pickOne(reaction);
 }

@@ -1,0 +1,368 @@
+import { VocabEntry } from "@/lib/types/topic";
+
+export const entries: VocabEntry[] = [
+  {
+    term: "mad",
+    translation: "louco / bravo",
+    example: "He's mad at me.",
+    exampleTranslation: "Ele está bravo comigo.",
+    more: [
+      { label: "Uso", text: "bravo é o sentido mais comum nos EUA; no inglês britânico, mad é maluco." },
+      { label: "Outro sentido", british: true, text: "maluco.", example: "You must be mad!", exampleTranslation: "Você só pode estar maluco!" },
+      { label: "Expressão", text: "mad about = louco por.", example: "She's mad about football.", exampleTranslation: "Ela é louca por futebol." },
+    ],
+  },
+  {
+    term: "magic",
+    translation: "mágica, magia",
+    example: "He showed us a magic trick.",
+    exampleTranslation: "Ele mostrou um truque de mágica pra gente.",
+  },
+  {
+    term: "main",
+    translation: "principal",
+    example: "The server was the main target.",
+    exampleTranslation: "O servidor era o alvo principal.",
+  },
+  {
+    term: "many",
+    translation: "muitos, muitas",
+    example: "Don't try to solve too many problems at once.",
+    exampleTranslation: "Não tenta resolver problemas demais de uma vez.",
+    more: [
+      { label: "Expressão", text: "too many = demais (com coisas contáveis).", example: "There are too many tabs open on my browser.", exampleTranslation: "Tem abas demais abertas no meu navegador." },
+      { label: "Expressão", text: "how many more = quantos mais, quantos ainda faltam.", example: "How many more chapters are left?", exampleTranslation: "Quantos capítulos ainda faltam?" },
+      { label: "Uso", text: "how many more também serve pra reclamar ou desabafar.", example: "How many more times do I have to tell you?", exampleTranslation: "Quantas vezes mais eu preciso te dizer?" },
+      { label: "Diferença", text: "many vai com coisas contáveis (many problems); much com incontáveis (much time)." },
+      { label: "Exemplo", example: "I've heard that many times.", exampleTranslation: "Eu já ouvi isso muitas vezes." },
+    ],
+  },
+  {
+    term: "marathon",
+    translation: "maratona",
+    example: "You finished the marathon? That's amazing!",
+    exampleTranslation: "Você terminou a maratona? Que incrível!",
+    more: [
+      { label: "Expressão", text: "a coding marathon = uma maratona de programação.", example: "We had a coding marathon before the deadline.", exampleTranslation: "A gente fez uma maratona de programação antes do prazo." },
+    ],
+  },
+  {
+    term: "margarine",
+    translation: "margarina",
+    example: "Spread margarine on the bread.",
+    exampleTranslation: "Passe margarina no pão.",
+  },
+  {
+    term: "mask",
+    translation: "máscara",
+    example: "Wear a mask if you're sick.",
+    exampleTranslation: "Usa máscara se você estiver doente.",
+    more: [
+      { label: "Expressão", text: "face mask = máscara facial, de proteção ou de beleza.", example: "She put on a face mask before bed.", exampleTranslation: "Ela passou uma máscara facial antes de dormir." },
+    ],
+  },
+  {
+    term: "mate",
+    translation: "amigo, colega",
+    british: true,
+    example: "He went to the pub with his mates.",
+    exampleTranslation: "Ele foi ao pub com os amigos.",
+    more: [
+      { label: "Outro sentido", text: "parceiro.", example: "He's my best mate from school.", exampleTranslation: "Ele é meu melhor parceiro da escola." },
+    ],
+  },
+  {
+    term: "matter",
+    translation: "assunto, questão; matéria / importar",
+    example: "What's the matter? You look tired.",
+    exampleTranslation: "O que foi? Você parece cansado.",
+    conjugation: { base: "matter", past: "mattered", participle: "mattered", irregular: false },
+    more: [
+      { label: "Expressão", text: "what's the matter with…? = qual o problema com…?", example: "What's the matter with her?", exampleTranslation: "Qual é o problema dela?" },
+      { label: "Verbo", text: "matter = importar.", example: "It doesn't matter.", exampleTranslation: "Não importa." },
+      { label: "Expressão", text: "in a matter of days = em questão de dias.", example: "We'll be done in a matter of days.", exampleTranslation: "Vamos terminar em questão de dias." },
+      { label: "Expressão", text: "in a matter of minutes = em questão de minutos.", example: "The tickets sold out in a matter of minutes.", exampleTranslation: "Os ingressos esgotaram em questão de minutos." },
+      { label: "Expressão", text: "for that matter = aliás, pra falar a verdade.", example: "I don't use Windows, or Mac for that matter.", exampleTranslation: "Eu não uso Windows, nem Mac, aliás." },
+      { label: "Diferença", text: "for that matter é diferente de speaking of (por falar nisso)." },
+    ],
+  },
+  {
+    term: "meal",
+    translation: "refeição",
+    example: "That was a delicious meal.",
+    exampleTranslation: "Aquela foi uma refeição deliciosa.",
+  },
+  {
+    term: "meaning",
+    translation: "significado, sentido",
+    example: "What's the meaning of this word?",
+    exampleTranslation: "Qual o significado dessa palavra?",
+  },
+  {
+    term: "meaningful",
+    translation: "significativo, que faz sentido",
+    example: "We had a meaningful conversation.",
+    exampleTranslation: "Tivemos uma conversa significativa.",
+    more: [
+      { label: "Expressão", text: "meaningful errors = erros que realmente informam.", example: "Meaningful errors save hours of debugging.", exampleTranslation: "Erros que realmente informam economizam horas de debug." },
+      { label: "Formação", text: "meaning + -ful." },
+      { label: "Oposto", text: "meaningless = sem sentido.", example: "That message is meaningless.", exampleTranslation: "Essa mensagem não faz sentido." },
+    ],
+  },
+  {
+    term: "means",
+    translation: "meio, forma",
+    example: "He got access by other means.",
+    exampleTranslation: "Ele conseguiu acesso por outros meios.",
+    more: [
+      { label: "Uso", text: "Fica igual no singular e no plural." },
+      { label: "Expressão", text: "via a bug or other means = por um bug ou outros meios.", example: "Attackers can get in via a bug or other means.", exampleTranslation: "Os atacantes podem entrar por um bug ou outros meios." },
+      { label: "Expressão", text: "by all means = com certeza, fique à vontade.", example: "Can I borrow your pen? By all means.", exampleTranslation: "Posso pegar sua caneta emprestada? Fica à vontade." },
+      { label: "Expressão", text: "a means to an end = um meio para um fim.", example: "For him, the job is just a means to an end.", exampleTranslation: "Pra ele, o emprego é só um meio para um fim." },
+      { label: "Verbo", text: "means também é o verbo mean (significa).", example: "What does this mean?", exampleTranslation: "O que isso significa?" },
+      { label: "Expressão", text: "by means of = por meio de, através de.", example: "You can log in by means of a token.", exampleTranslation: "Você pode entrar por meio de um token." },
+      { label: "Uso", text: "by means of é formal. Aparece bastante em livro técnico; no dia a dia, usa-se by + -ing ou through.", example: "He escaped by means of a rope.", exampleTranslation: "Ele escapou por meio de uma corda." },
+    ],
+  },
+  {
+    term: "meanwhile",
+    translation: "enquanto isso",
+    example: "I was cooking, meanwhile, she was cleaning.",
+    exampleTranslation: "Eu estava cozinhando; enquanto isso, ela estava limpando.",
+    more: [
+      { label: "Uso", text: "Traz o sentido de que, enquanto uma coisa acontece, outra ocorre ao mesmo tempo — parecido com while." },
+    ],
+  },
+  {
+    term: "medicine",
+    translation: "remédio; medicina",
+    example: "Take your medicine after lunch.",
+    exampleTranslation: "Toma o remédio depois do almoço.",
+    more: [
+      { label: "Outro sentido", text: "medicina, a área.", example: "She studies medicine.", exampleTranslation: "Ela estuda medicina." },
+      { label: "Uso", text: "medicine é remédio em geral; um comprimido é a pill." },
+    ],
+  },
+  {
+    term: "meeting",
+    translation: "reunião",
+    example: "After that meeting, I feel completely drained.",
+    exampleTranslation: "Depois daquela reunião, eu me sinto completamente esgotado.",
+    more: [
+      { label: "Verbo", text: "meet = encontrar(-se).", example: "Let's meet at the café at five.", exampleTranslation: "Vamos nos encontrar no café às cinco." },
+    ],
+  },
+  {
+    term: "mess",
+    translation: "bagunça / bagunçar",
+    example: "This room is a mess.",
+    exampleTranslation: "Esse quarto tá uma bagunça.",
+    conjugation: { base: "mess", past: "messed", participle: "messed", irregular: false },
+    more: [
+      { label: "Phrasal verb", text: "mess up = estragar, fazer besteira.", example: "Don't mess up this time.", exampleTranslation: "Não estraga dessa vez." },
+    ],
+  },
+  {
+    term: "message",
+    translation: "mensagem",
+    example: "The error message should be understandable.",
+    exampleTranslation: "A mensagem de erro deve ser compreensível.",
+  },
+  {
+    term: "method",
+    translation: "método",
+    example: "These methods rely on developers.",
+    exampleTranslation: "Esses métodos dependem dos desenvolvedores.",
+    more: [
+      { label: "Em tecnologia", text: "HTTP methods = GET, POST, PATCH, DELETE…", example: "Use the POST method to create a new user.", exampleTranslation: "Usa o método POST pra criar um usuário novo." },
+    ],
+  },
+  {
+    term: "microwave",
+    translation: "micro-ondas",
+    example: "Heat the soup in the microwave.",
+    exampleTranslation: "Esquente a sopa no micro-ondas.",
+    conjugation: { base: "microwave", past: "microwaved", participle: "microwaved", irregular: false },
+    more: [
+      { label: "Verbo", text: "microwave = esquentar no micro-ondas.", example: "Microwave the rice for two minutes.", exampleTranslation: "Esquente o arroz no micro-ondas por dois minutos." },
+    ],
+  },
+  {
+    term: "middlegame",
+    translation: "meio-jogo",
+    example: "The middlegame is where tactics happen.",
+    exampleTranslation: "O meio-jogo é onde as táticas acontecem.",
+  },
+  {
+    term: "miffed",
+    translation: "chateado, irritado (informal)",
+    example: "She was a bit miffed.",
+    exampleTranslation: "Ela ficou meio chateada.",
+  },
+  {
+    term: "mighty",
+    translation: "poderoso / majestoso",
+    example: "The mighty river flows through the valley.",
+    exampleTranslation: "O rio majestoso flui pelo vale.",
+  },
+  {
+    term: "milk",
+    translation: "leite",
+    example: "We ran out of milk.",
+    exampleTranslation: "Acabou o leite.",
+  },
+  {
+    term: "mindless",
+    translation: "sem cérebro, irracional",
+    example: "mindless violence",
+    exampleTranslation: "violência irracional",
+  },
+  {
+    term: "minute",
+    translation: "minuto",
+    example: "The plane will take off in ten minutes.",
+    exampleTranslation: "O avião vai decolar em dez minutos.",
+    more: [
+      { label: "Expressão", text: "wait a minute = espera um minuto.", example: "Wait a minute, I think I left my keys inside.", exampleTranslation: "Espera um minuto, acho que deixei minhas chaves lá dentro." },
+    ],
+  },
+  {
+    term: "mistake",
+    translation: "erro",
+    example: "I made a mistake in the opening.",
+    exampleTranslation: "Cometi um erro na abertura.",
+    more: [
+      { label: "Expressão", text: "make a mistake = cometer um erro.", example: "Everyone makes mistakes.", exampleTranslation: "Todo mundo comete erros." },
+      { label: "Diferença", text: "mistake é erro comum, blunder é erro terrível." },
+    ],
+  },
+  {
+    term: "mistress",
+    translation: "mestra",
+    example: "The mistress taught them a new spell.",
+    exampleTranslation: "A mestra ensinou a eles um novo feitiço.",
+  },
+  {
+    term: "misunderstanding",
+    translation: "mal-entendido",
+    example: "It was just a misunderstanding.",
+    exampleTranslation: "Foi só um mal-entendido.",
+    more: [
+      { label: "Verbo", text: "misunderstand.", example: "Don't misunderstand me, I like the idea.", exampleTranslation: "Não me entende mal, eu gosto da ideia." },
+    ],
+  },
+  {
+    term: "month",
+    translation: "mês",
+    example: "They broke up last month.",
+    exampleTranslation: "Eles terminaram mês passado.",
+  },
+  {
+    term: "more",
+    translation: "mais",
+    example: "Less confusion, more trust.",
+    exampleTranslation: "Menos confusão, mais confiança.",
+    more: [
+      { label: "Uso", text: "more + adjetivo forma o comparativo de adjetivos longos.", example: "Securing APIs is even more difficult.", exampleTranslation: "Proteger APIs é ainda mais difícil." },
+      { label: "Expressão", text: "far more = muito mais; even more = ainda mais.", example: "The new server is far more stable and even more secure.", exampleTranslation: "O servidor novo é muito mais estável e ainda mais seguro." },
+    ],
+  },
+  {
+    term: "moreover",
+    translation: "além disso, ademais (formal)",
+    example: "Moreover, users felt more comfortable.",
+    exampleTranslation: "Além disso, usuários se sentiram mais confortáveis.",
+    more: [
+      { label: "Parecido", text: "furthermore e also no começo da frase. Mais formal que besides." },
+      { label: "Uso", text: "Costuma ter vírgula depois. Aparece bastante em livro técnico; na conversa do dia a dia o natural é also ou plus." },
+    ],
+  },
+  {
+    term: "morning",
+    translation: "manhã",
+    example: "I work out every morning.",
+    exampleTranslation: "Eu malho toda manhã.",
+    more: [
+      { label: "Expressão", text: "good morning = bom dia.", example: "Good morning! Did you sleep well?", exampleTranslation: "Bom dia! Dormiu bem?" },
+    ],
+  },
+  {
+    term: "most",
+    translation: "o mais; a maioria",
+    example: "Most developers use it.",
+    exampleTranslation: "A maioria dos desenvolvedores usa.",
+    more: [
+      { label: "Expressão", text: "get the most out of = tirar o máximo de.", example: "Help developers get the most out of your API.", exampleTranslation: "Ajude os devs a tirarem o máximo da sua API." },
+      { label: "Exemplo", example: "Get the most out of your time.", exampleTranslation: "Aproveite ao máximo o seu tempo." },
+    ],
+  },
+  {
+    term: "mouthbreather",
+    translation: "idiota, jeca",
+    example: "Those mouthbreathers can’t even read.",
+    exampleTranslation: "Esses burros nem sabem ler.",
+    more: [
+      { label: "Origem", text: "Literalmente, quem respira pela boca. Vem da imagem da pessoa de boca aberta, com cara de lerda." },
+      { label: "Observação", text: "Insulto pra gente lerda ou burra." },
+    ],
+  },
+  {
+    term: "movie",
+    translation: "filme",
+    example: "Please shut up, the movie is starting.",
+    exampleTranslation: "Por favor, cala a boca, o filme tá começando.",
+    more: [
+      { label: "Expressão", text: "go to the movies = ir ao cinema.", example: "We had dinner and, after that, we went to the movies.", exampleTranslation: "A gente jantou e, depois disso, foi ao cinema." },
+      { label: "Variação", text: "film é mais britânico.", example: "Have you seen that new film yet?", exampleTranslation: "Você já viu aquele filme novo?" },
+    ],
+  },
+  {
+    term: "much",
+    translation: "muito",
+    example: "How much are these shoes?",
+    exampleTranslation: "Quanto custam esses sapatos?",
+    more: [
+      { label: "Expressão", text: "how much = quanto (preço, quantidade incontável).", example: "How much water do you drink a day?", exampleTranslation: "Quanta água você bebe por dia?" },
+      { label: "Expressão", text: "how much more = quanto mais (incontáveis).", example: "How much more time do you need?", exampleTranslation: "De quanto tempo a mais você precisa?" },
+      { label: "Diferença", text: "much com incontáveis (much water); many com contáveis (many shoes)." },
+    ],
+  },
+  {
+    term: "mug",
+    translation: "caneca",
+    example: "I drink coffee from this mug.",
+    exampleTranslation: "Eu bebo café nessa caneca.",
+  },
+  {
+    term: "multistep",
+    translation: "em várias etapas",
+    example: "Checkout is a multistep flow: cart, address, payment.",
+    exampleTranslation: "O checkout é um fluxo em várias etapas: carrinho, endereço, pagamento.",
+    more: [
+      { label: "Origem", text: "multi- = vários; step = etapa/passo." },
+      { label: "Variação", text: "O hífen é opcional (multi-step).", example: "Signing up is a multi-step process.", exampleTranslation: "O cadastro é um processo em várias etapas." },
+      { label: "Parecido", text: "multi-factor, multiplayer." },
+    ],
+  },
+  {
+    term: "mutual",
+    translation: "mútuo",
+    example: "Mutual TLS checks both sides.",
+    exampleTranslation: "O TLS mútuo verifica os dois lados.",
+    more: [
+      { label: "Expressão", text: "Mutual TLS = TLS mútuo.", example: "Our services talk to each other using mutual TLS.", exampleTranslation: "Nossos serviços se comunicam usando TLS mútuo." },
+      { label: "Expressão", text: "a mutual friend = um amigo em comum.", example: "We met through a mutual friend.", exampleTranslation: "A gente se conheceu por um amigo em comum." },
+    ],
+  },
+  {
+    term: "myself",
+    translation: "eu mesmo",
+    example: "I did it myself.",
+    exampleTranslation: "Eu mesmo fiz isso.",
+    more: [
+      { label: "Uso", text: "Usado pra indicar você mesmo dentro de uma frase." },
+      { label: "Expressão", text: "students like myself and Gabriel = estudantes como eu e Gabriel.", example: "This course is great for beginners like myself.", exampleTranslation: "Esse curso é ótimo pra iniciantes como eu." },
+      { label: "Expressão", text: "I did it myself = eu mesmo fiz isso.", example: "Nobody helped me, I did it myself.", exampleTranslation: "Ninguém me ajudou, eu mesmo fiz isso." },
+    ],
+  },
+];

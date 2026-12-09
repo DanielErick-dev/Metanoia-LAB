@@ -175,6 +175,7 @@ export interface TopicData {
   slides?: Slide[];
   status?: "em-breve" | "em-construcao";
   scene?: "kitchen" | "church" | "chess" | "airport" | "pharmacy";
-  game?: "cafe";
+  game?: "cafe" | "checkin";
+  map?: "city";
   quizUrl?: string;
 }

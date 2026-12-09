@@ -3,20 +3,9 @@
 import { DialogueMood, DialogueSceneProps } from "@/lib/types/dialogue";
 import { CAFE_MENU, CAFE_MENU_NOTES } from "@/lib/dialogues/cafe";
 import styles from "./CafeScene.module.css";
+import { CharacterFace } from "./CharacterFace";
 
 const CHALK = "var(--font-lora), Georgia, serif";
-
-const BROWS: Record<DialogueMood, string> = {
-  neutral: "M762 278 q14 -6 28 0 M810 278 q14 -6 28 0",
-  happy: "M762 274 q14 -10 28 -2 M810 272 q14 -8 28 2",
-  confused: "M762 270 q14 2 28 10 M810 280 q14 -12 28 -10",
-};
-
-const MOUTHS: Record<DialogueMood, string> = {
-  neutral: "M786 336 q14 8 28 0",
-  happy: "M780 332 q20 20 40 0 z",
-  confused: "M788 340 q12 -5 24 2",
-};
 
 function Barista({ talking, mood }: { talking: boolean; mood: DialogueMood }) {
   return (
@@ -34,18 +23,7 @@ function Barista({ talking, mood }: { talking: boolean; mood: DialogueMood }) {
       <circle cx="800" cy="216" r="26" fill="#3b2314" />
       <circle cx="738" cy="308" r="10" fill="#d49d74" />
       <circle cx="862" cy="308" r="10" fill="#d49d74" />
-      <g className={styles.eyes}>
-        <ellipse cx="776" cy="300" rx="6" ry="7" fill="#1c1917" />
-        <ellipse cx="824" cy="300" rx="6" ry="7" fill="#1c1917" />
-      </g>
-      <path d={BROWS[mood]} stroke="#3b2314" strokeWidth="4" strokeLinecap="round" fill="none" />
-      <circle cx="764" cy="322" r="8" fill="#f43f5e" opacity="0.18" />
-      <circle cx="836" cy="322" r="8" fill="#f43f5e" opacity="0.18" />
-      {talking ? (
-        <ellipse className={styles.mouthTalk} cx="800" cy="338" rx="11" ry="8" fill="#7f1d1d" />
-      ) : (
-        <path d={MOUTHS[mood]} stroke="#7f1d1d" strokeWidth="4" strokeLinecap="round" fill={mood === "happy" ? "#7f1d1d" : "none"} />
-      )}
+      <CharacterFace talking={talking} mood={mood} brow="#3b2314" />
     </g>
   );
 }

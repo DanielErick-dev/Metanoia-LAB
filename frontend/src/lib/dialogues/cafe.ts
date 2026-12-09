@@ -51,7 +51,7 @@ export const cafeDialogue = defineDialogue({
   start: "greet",
   nodes: {
     greet: {
-      line: "Hi there! What can I get for you today?",
+      line: ["Hi there! What can I get for you today?", "Hey! What can I get started for you?", "Hi, welcome in! What are we having today?"],
       options: [
         {
           text: "Hi! Can I get a latte, please?",
@@ -86,7 +86,7 @@ export const cafeDialogue = defineDialogue({
       ],
     },
     size: {
-      line: "What size would you like?",
+      line: ["What size would you like?", "What size can I get you?", "And what size?"],
       options: [
         { text: "A medium, please.", tone: "natural", note: "Short answers are perfect here.", set: { size: "medium" }, next: "milk" },
         { text: "Large, please.", tone: "natural", note: "Short and clear.", set: { size: "large" }, next: "milk" },
@@ -106,7 +106,7 @@ export const cafeDialogue = defineDialogue({
       ],
     },
     milk: {
-      line: "Any milk preference? We have whole, oat and almond.",
+      line: ["Any milk preference? We have whole, oat and almond.", "What kind of milk? We've got whole, oat and almond.", "Whole milk okay, or would you like oat or almond?"],
       options: [
         { text: "Oat milk, please.", tone: "natural", note: "Just name it and add \"please\".", set: { milk: "oat" }, next: "place" },
         {
@@ -132,7 +132,7 @@ export const cafeDialogue = defineDialogue({
       ],
     },
     place: {
-      line: "Is that for here or to go?",
+      line: ["Is that for here or to go?", "For here or to go?", "Will that be for here or to go?"],
       options: [
         { text: "To go, please.", tone: "natural", note: "\"To go\" means you'll take it with you.", set: { place: "to go" }, next: "extra" },
         { text: "For here, thanks.", tone: "natural", note: "\"For here\" means you'll stay.", set: { place: "for here" }, next: "extra" },
@@ -147,7 +147,10 @@ export const cafeDialogue = defineDialogue({
       ],
     },
     extra: {
-      line: "Anything else? Our blueberry muffins just came out of the oven.",
+      line: [
+        "Anything else? Our blueberry muffins just came out of the oven.",
+        "Can I get you anything else? The blueberry muffins are fresh out of the oven.",
+      ],
       options: [
         {
           text: "Ooh, I'll take a muffin too.",
@@ -169,7 +172,7 @@ export const cafeDialogue = defineDialogue({
       ],
     },
     name: {
-      line: "Can I get a name for the order?",
+      line: ["Can I get a name for the order?", "And what's the name for the order?", "Can I get a name for that?"],
       options: [
         { text: "Sure, it's Alex.", tone: "natural", note: "\"It's…\" is how people say their name here.", set: { name: "Alex" }, next: "pay" },
         { text: "It's Alex. A-L-E-X.", tone: "natural", note: "Spelling your name helps in a noisy place.", set: { name: "Alex" }, next: "pay" },
@@ -184,7 +187,10 @@ export const cafeDialogue = defineDialogue({
       ],
     },
     pay: {
-      line: (state) => `Perfect. That'll be ${price(state)}. Cash or card?`,
+      line: [
+        (state) => `Perfect. That'll be ${price(state)}. Cash or card?`,
+        (state) => `Alright, your total is ${price(state)}. Will that be cash or card?`,
+      ],
       options: [
         { text: "Card, please.", tone: "natural", note: "One word answers the question.", set: { pay: "card" }, next: "paid" },
         { text: "I'll pay with cash.", tone: "natural", note: "\"I'll pay with…\" is clear and natural.", set: { pay: "cash" }, next: "paid" },
