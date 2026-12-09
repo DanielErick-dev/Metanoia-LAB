@@ -1,8 +1,9 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useContext } from "react";
 import { Dialog } from "radix-ui";
 import { SANS } from "@/lib/fonts";
+import { EmbeddedStage } from "./EmbeddedStage";
 
 export function GameShell({
   title,
@@ -13,6 +14,7 @@ export function GameShell({
   hud,
   overlay,
   footer,
+  blockEscape,
   children,
 }: {
   title: string;
@@ -23,13 +25,54 @@ export function GameShell({
   hud?: ReactNode;
   overlay?: ReactNode;
   footer?: ReactNode;
+  blockEscape?: boolean;
   children: ReactNode;
 }) {
+  const embedded = useContext(EmbeddedStage) !== null;
+
+  if (embedded) {
+    return (
+      <div className="absolute inset-0 z-30 flex flex-col pointer-events-none text-stone-100" style={SANS}>
+        <div className="flex items-center justify-between gap-3 px-4 py-2 bg-black/45 pointer-events-auto">
+          <p className="text-xs font-bold tracking-[0.16em] uppercase" style={{ color: accent }}>
+            {title}
+          </p>
+          <div className="flex items-center gap-3">
+            {status && <span className="text-xs uppercase tracking-[0.14em] text-stone-300">{status}</span>}
+            <button
+              type="button"
+              onClick={onExit}
+              aria-label="Sair da conversa"
+              className="w-8 h-8 rounded-full border border-stone-600 bg-black/40 text-stone-200 hover:border-stone-400 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+        {hud}
+        <div className="relative flex-1 min-h-0 [&>*]:pointer-events-auto">
+          {children}
+          {overlay && (
+            <div className="absolute inset-x-0 bottom-0 flex justify-center p-3 sm:p-4">
+              <div className="w-full max-w-lg max-h-[70vh] overflow-y-auto rounded-3xl border border-stone-700 bg-stone-900/90 backdrop-blur p-5 sm:p-6 shadow-2xl">
+                {overlay}
+              </div>
+            </div>
+          )}
+        </div>
+        {footer && <div className="pointer-events-auto [&>div]:bg-black/65 [&>div]:backdrop-blur">{footer}</div>}
+      </div>
+    );
+  }
+
   return (
     <Dialog.Root open onOpenChange={(open) => !open && onExit()}>
       <Dialog.Portal>
         <Dialog.Content
           aria-describedby={undefined}
+          onEscapeKeyDown={(event) => {
+            if (blockEscape) event.preventDefault();
+          }}
           className="fixed inset-0 z-50 flex flex-col text-stone-100 outline-none"
           style={{ ...SANS, backgroundColor: background }}
         >

@@ -164,6 +164,31 @@ function drawPark(ctx: CanvasRenderingContext2D) {
   }
 }
 
+function drawCarShape(ctx: CanvasRenderingContext2D, at: Point, angle: number, color: string) {
+  ctx.save();
+  ctx.translate(at.x, at.y);
+  ctx.rotate(angle);
+  ctx.fillStyle = "rgba(0,0,0,0.35)";
+  ctx.beginPath();
+  ctx.roundRect(-20, -9, 46, 24, 6);
+  ctx.fill();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(-23, -11, 46, 22, 6);
+  ctx.fill();
+  ctx.fillStyle = "rgba(15,23,42,0.85)";
+  ctx.beginPath();
+  ctx.roundRect(4, -8, 10, 16, 3);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.roundRect(-16, -8, 7, 16, 3);
+  ctx.fill();
+  ctx.fillStyle = "#fde68a";
+  ctx.fillRect(21, -9, 3, 5);
+  ctx.fillRect(21, 4, 3, 5);
+  ctx.restore();
+}
+
 function drawParking(ctx: CanvasRenderingContext2D) {
   ctx.fillStyle = "#33373e";
   ctx.fillRect(PARKING.x, PARKING.y, PARKING.w, PARKING.h);
@@ -247,31 +272,6 @@ function planePath(ctx: CanvasRenderingContext2D) {
   ctx.closePath();
 }
 
-export function drawCarShape(ctx: CanvasRenderingContext2D, at: Point, angle: number, color: string) {
-  ctx.save();
-  ctx.translate(at.x, at.y);
-  ctx.rotate(angle);
-  ctx.fillStyle = "rgba(0,0,0,0.35)";
-  ctx.beginPath();
-  ctx.roundRect(-20, -9, 46, 24, 6);
-  ctx.fill();
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.roundRect(-23, -11, 46, 22, 6);
-  ctx.fill();
-  ctx.fillStyle = "rgba(15,23,42,0.85)";
-  ctx.beginPath();
-  ctx.roundRect(4, -8, 10, 16, 3);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.roundRect(-16, -8, 7, 16, 3);
-  ctx.fill();
-  ctx.fillStyle = "#fde68a";
-  ctx.fillRect(21, -9, 3, 5);
-  ctx.fillRect(21, 4, 3, 5);
-  ctx.restore();
-}
-
 export function buildStaticLayer(): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = WORLD_W;
@@ -294,72 +294,4 @@ export function buildStaticLayer(): HTMLCanvasElement {
   PLACES.forEach((place) => drawSignRoof(ctx, place));
   ctx.font = FONT;
   return canvas;
-}
-
-export function drawPerson(
-  ctx: CanvasRenderingContext2D,
-  at: Point,
-  heading: number,
-  step: number,
-  shirt: string,
-  skin: string,
-  hair: string,
-  scale = 1,
-) {
-  ctx.save();
-  ctx.translate(at.x, at.y);
-  ctx.rotate(heading);
-  ctx.scale(scale, scale);
-  ctx.fillStyle = "rgba(0,0,0,0.3)";
-  ctx.beginPath();
-  ctx.ellipse(3, 4, 11, 9, 0, 0, Math.PI * 2);
-  ctx.fill();
-  const swing = Math.sin(step) * 5;
-  ctx.fillStyle = "#1f2937";
-  ctx.beginPath();
-  ctx.ellipse(swing, -5, 4, 3, 0, 0, Math.PI * 2);
-  ctx.ellipse(-swing, 5, 4, 3, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = shirt;
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 6, 10, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = skin;
-  ctx.beginPath();
-  ctx.arc(1, 0, 5.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = hair;
-  ctx.beginPath();
-  ctx.arc(-0.5, 0, 5, Math.PI / 2, (3 * Math.PI) / 2);
-  ctx.fill();
-  ctx.restore();
-}
-
-export function drawDoorGlow(ctx: CanvasRenderingContext2D, place: Place, time: number, active: boolean) {
-  const pulse = 0.5 + Math.sin(time * 3) * 0.5;
-  const out = place.side === "south" ? { x: 0, y: 14 } : place.side === "north" ? { x: 0, y: -14 } : place.side === "west" ? { x: -14, y: 0 } : { x: 14, y: 0 };
-  ctx.save();
-  ctx.globalAlpha = active ? 0.85 : 0.35 + pulse * 0.3;
-  ctx.fillStyle = place.color;
-  ctx.beginPath();
-  ctx.arc(place.door.x + out.x, place.door.y + out.y, active ? 16 : 12 + pulse * 4, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-}
-
-export function drawWaypointArrow(ctx: CanvasRenderingContext2D, from: Point, to: Point, color: string) {
-  const angle = Math.atan2(to.y - from.y, to.x - from.x);
-  ctx.save();
-  ctx.translate(from.x + Math.cos(angle) * 34, from.y + Math.sin(angle) * 34);
-  ctx.rotate(angle);
-  ctx.fillStyle = color;
-  ctx.globalAlpha = 0.9;
-  ctx.beginPath();
-  ctx.moveTo(12, 0);
-  ctx.lineTo(-6, -8);
-  ctx.lineTo(-2, 0);
-  ctx.lineTo(-6, 8);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
 }

@@ -37,6 +37,6 @@ export function SituationGame({
   }
 
   return (
-    <DialogueGame game={game} background={background} title={title} accent={accent} onExit={onExit} onFreeTalk={() => setMode("free")} />
+    <DialogueGame kind={kind} game={game} background={background} title={title} accent={accent} onExit={onExit} onFreeTalk={() => setMode("free")} />
   );
 }

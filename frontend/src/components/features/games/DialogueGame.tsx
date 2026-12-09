@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { DialogueMood, DialogueOption, DialogueState, dialogueNode, pickLine, pickReaction } from "@/lib/types/dialogue";
-import { speak, stopSpeaking } from "@/lib/speak";
+import { DialogueMood, DialogueOption, DialogueState, SituationKind, dialogueNode, pickLine, pickReaction } from "@/lib/types/dialogue";
+import { prepareScriptedVoice, speakScripted, stopScripted } from "@/lib/scripted-voice";
 import { Recognition, closestMatch, createRecognition, isRecognitionSupported } from "@/lib/speech-recognition";
 import { shuffle } from "@/lib/random";
 import { SERIF } from "@/lib/fonts";
@@ -10,6 +10,7 @@ import type { GameConfig } from "./games";
 import { GameToast, useToast } from "./GameToast";
 import { GameShell } from "./GameShell";
 import { AccentButton } from "./AccentButton";
+import { useEmbeddedStage } from "./EmbeddedStage";
 const MATCH_THRESHOLD = 0.6;
 const NOTE_DURATION = 4200;
 
@@ -33,6 +34,7 @@ function MicIcon() {
 }
 
 export function DialogueGame({
+  kind,
   game,
   background,
   title,
@@ -40,6 +42,7 @@ export function DialogueGame({
   onExit,
   onFreeTalk,
 }: {
+  kind: SituationKind;
   game: GameConfig;
   background: string;
   title: string;
@@ -54,7 +57,7 @@ export function DialogueGame({
   const [options, setOptions] = useState<DialogueOption[]>([]);
   const [steps, setSteps] = useState<Step[]>([]);
   const [attempts, setAttempts] = useState(0);
-  const [bubble, setBubble] = useState("");
+  const [bubble, setBubble] = useState<string[]>([]);
   const [reply, setReply] = useState("");
   const [talking, setTalking] = useState(false);
   const [mood, setMood] = useState<DialogueMood>("neutral");
@@ -62,6 +65,7 @@ export function DialogueGame({
   const { toast, notify, clear } = useToast();
   const recognition = useRef<Recognition | null>(null);
   const micSupported = useSyncExternalStore(subscribeNothing, isRecognitionSupported, () => false);
+  const embedded = useEmbeddedStage(mood, talking);
 
   const node = dialogueNode(dialogue, nodeId);
   const finished = phase !== "intro" && node.options.length === 0;
@@ -69,7 +73,7 @@ export function DialogueGame({
 
   useEffect(
     () => () => {
-      stopSpeaking();
+      stopScripted();
       recognition.current?.abort();
     },
     [],
@@ -81,10 +85,10 @@ export function DialogueGame({
     setListening(false);
   }
 
-  function say(text: string) {
+  function say(parts: string[]) {
     stopListening();
-    setBubble(text);
-    speak(text, { onStart: () => setTalking(true), onEnd: () => setTalking(false) });
+    setBubble(parts);
+    speakScripted(kind, parts, { onStart: () => setTalking(true), onEnd: () => setTalking(false) });
   }
 
   function enter(id: string, state: DialogueState, prefix?: string) {
@@ -94,7 +98,7 @@ export function DialogueGame({
     setOptions(shuffle(next.options));
     setAttempts(0);
     if (next.options.length === 0) setMood("happy");
-    say(prefix ? `${prefix} ${line}` : line);
+    say(prefix ? [prefix, line] : [line]);
   }
 
   function start() {
@@ -104,6 +108,7 @@ export function DialogueGame({
     setMood("neutral");
     clear();
     setPhase("playing");
+    prepareScriptedVoice();
     enter(dialogue.start, {});
   }
 
@@ -115,7 +120,7 @@ export function DialogueGame({
       setAttempts(attempts + 1);
       setMood("confused");
       notify("wrong", option.note, NOTE_DURATION);
-      say(pickReaction(option.reaction) ?? "Sorry?");
+      say([pickReaction(option.reaction) ?? "Sorry?"]);
       return;
     }
     const state = { ...vars, ...option.set };
@@ -155,7 +160,7 @@ export function DialogueGame({
     };
     instance.onerror = () => setListening(false);
     instance.onend = () => setListening(false);
-    stopSpeaking();
+    stopScripted();
     setListening(true);
     instance.start();
   }
@@ -164,12 +169,12 @@ export function DialogueGame({
   const firstTry = steps.filter((step) => step.option.tone === "natural" && step.attempts === 0).length;
   const toReview = steps.filter((step) => step.option.tone !== "natural" || step.attempts > 0);
 
-  const bubbleView = phase === "playing" && bubble && (
+  const bubbleView = phase === "playing" && bubble.length > 0 && (
     <div className="absolute top-3 sm:top-6 left-1/2 -translate-x-1/2 w-[min(92%,40rem)]">
       <div className="relative rounded-3xl bg-stone-50 text-stone-900 px-5 py-3 shadow-2xl">
         <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-stone-500">{dialogue.character}</p>
         <p className="text-lg sm:text-xl leading-snug" style={SERIF}>
-          {bubble}
+          {bubble.join(" ")}
         </p>
         <button
           type="button"
@@ -219,6 +224,12 @@ export function DialogueGame({
           Conversa livre com IA (sem opções)
         </button>
       )}
+      <p className="text-xs text-stone-500 text-center">
+        Vozes do roteiro:{" "}
+        <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-300">
+          elevenlabs.io
+        </a>
+      </p>
     </div>
   );
 
@@ -318,7 +329,7 @@ export function DialogueGame({
       overlay={phase === "intro" ? intro : phase === "done" ? summary : undefined}
       footer={answers}
     >
-      <Scene talking={talking} mood={mood} served={finished} state={vars} />
+      {!embedded && <Scene talking={talking} mood={mood} served={finished} state={vars} />}
       {bubbleView}
       {ticketView}
       <GameToast toast={toast} className="bottom-4" />

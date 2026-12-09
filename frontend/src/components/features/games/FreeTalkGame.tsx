@@ -18,6 +18,7 @@ import { SERIF } from "@/lib/fonts";
 import type { GameConfig } from "./games";
 import { GameToast, useToast } from "./GameToast";
 import { GameShell } from "./GameShell";
+import { useEmbeddedStage } from "./EmbeddedStage";
 import { AccentButton } from "./AccentButton";
 
 const NOTE_DURATION = 5200;
@@ -80,6 +81,7 @@ export function FreeTalkGame({
   const [bubble, setBubble] = useState("");
   const [talking, setTalking] = useState(false);
   const [mood, setMood] = useState<DialogueMood>("neutral");
+  const embedded = useEmbeddedStage(mood, talking);
   const [loading, setLoading] = useState(false);
   const [finished, setFinished] = useState(false);
   const [listening, setListening] = useState(false);
@@ -400,7 +402,7 @@ export function FreeTalkGame({
       overlay={phase === "intro" ? intro : phase === "done" ? summary : undefined}
       footer={footer}
     >
-      <Scene talking={talking} mood={mood} served={finished} state={{}} />
+      {!embedded && <Scene talking={talking} mood={mood} served={finished} state={{}} />}
       {bubbleView}
       <GameToast toast={toast} className="bottom-4" />
     </GameShell>
