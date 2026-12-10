@@ -53,6 +53,14 @@ function CityPreview({ onStart, accent }: { onStart: () => void; accent: string 
           <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-200">
             elevenlabs.io
           </a>
+          {" · "}Modelos 3D:{" "}
+          <a href="https://kenney.nl" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-200">
+            Kenney
+          </a>
+          {" e "}
+          <a href="https://quaternius.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-200">
+            Quaternius
+          </a>
         </p>
       </div>
     </div>

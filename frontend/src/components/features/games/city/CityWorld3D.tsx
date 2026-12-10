@@ -8,21 +8,10 @@ import type { DialogueMood } from "@/lib/types/dialogue";
 import { GameShell } from "../GameShell";
 import { SituationGame } from "../SituationGame";
 import { EmbeddedStage, StageBridge } from "../EmbeddedStage";
-import { LANES, PLACES, Place, Point, START, WALK_LOOPS, WORLD_H, WORLD_W, doorstep, lanePoint, move, nearestPlace, pointOnLoop } from "./world";
+import { LANES, PLACES, Place, Point, START, WALK_LOOPS, WORLD_H, WORLD_W, blocked, doorstep, lanePoint, move, nearestPlace, pointOnLoop } from "./world";
 import { buildStaticLayer } from "./draw";
-import {
-  EYE_HEIGHT,
-  Interior,
-  Person,
-  S,
-  animatePerson,
-  buildCity,
-  buildInterior,
-  drawFace,
-  makeCar,
-  makePerson,
-  roomBlocked,
-} from "./scene3d";
+import { MODELS, Rig, fitModel, loadCharacter, loadModel, makeRig, replaceWith, setGait } from "./models";
+import { EYE_HEIGHT, Interior, Person, S, animatePerson, buildCity, buildInterior, drawBubble, drawFace, makeCar, makePerson, roomBlocked } from "./scene3d";
 
 const WALK_SPEED = 45;
 const RUN_SPEED = 85;
@@ -35,8 +24,21 @@ const SHIRTS = ["#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#a855f7", "#ec4899"
 const SKINS = ["#f1c7a8", "#e0b088", "#c68863", "#8d5a3b", "#5c3a24"];
 const HAIRS = ["#1c1917", "#3b2314", "#78350f", "#d6b370", "#57534e"];
 const CAR_COLORS = ["#dc2626", "#2563eb", "#e5e7eb", "#16a34a", "#eab308", "#111827", "#7c3aed", "#ea580c"];
-const MOVE_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight"]);
-const SIDE_YAW: Record<Place["side"], number> = { south: Math.PI / 2, north: -Math.PI / 2, east: 0, west: Math.PI };
+const MOVE_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight", "ControlLeft"]);
+const DOUBLE_TAP_MS = 300;
+const WALKERS_PER_LOOP = 7;
+const CAMERA_BACK = 2.3;
+const CAMERA_UP = 2.05;
+const SHOULDER = 0.5;
+const CAR_HALF_LENGTH = 22;
+const CAR_HALF_WIDTH = 10;
+const PLAYER_SIZE = 9;
+const SIDE_YAW: Record<Place["side"], number> = {
+  south: Math.PI / 2,
+  north: -Math.PI / 2,
+  east: 0,
+  west: Math.PI,
+};
 
 interface Walker {
   loop: number;
@@ -45,6 +47,7 @@ interface Walker {
   direction: 1 | -1;
   step: number;
   person: Person;
+  rig?: Rig;
 }
 
 interface Car {
@@ -68,9 +71,16 @@ function distanceText(from: Point, to: Point): string {
   return feet > 1000 ? `${(feet / 5280).toFixed(2)} mi` : `${Math.round(feet / 10) * 10} ft`;
 }
 
-function promptLabel(prompt: NonNullable<Prompt>): { verb: string; target: string } {
+function promptLabel(prompt: NonNullable<Prompt>): {
+  verb: string;
+  target: string;
+} {
   if (prompt.kind === "enter") return { verb: "Entrar", target: prompt.place.name };
-  if (prompt.kind === "talk") return { verb: "Falar com", target: PERSON_TITLE[prompt.place.id] ?? "atendente" };
+  if (prompt.kind === "talk")
+    return {
+      verb: "Falar com",
+      target: PERSON_TITLE[prompt.place.id] ?? "atendente",
+    };
   return { verb: "Sair para", target: "a rua" };
 }
 
@@ -89,12 +99,21 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
     container.current = node;
     setReady(node !== null);
   }, []);
-  const player = useRef({ x: START.x, y: START.y, yaw: -Math.PI / 2, pitch: 0, step: 0 });
+  const player = useRef({
+    x: START.x,
+    y: START.y,
+    yaw: -Math.PI / 2,
+    pitch: 0,
+    step: 0,
+  });
   const room = useRef({ inside: null as Place | null, x: 0, z: 0 });
   const keys = useRef(new Set<string>());
   const stick = useRef<Point>({ x: 0, y: 0 });
   const busy = useRef(false);
-  const character = useRef<{ mood: DialogueMood; talking: boolean }>({ mood: "neutral", talking: false });
+  const character = useRef<{ mood: DialogueMood; talking: boolean }>({
+    mood: "neutral",
+    talking: false,
+  });
   const waypointRef = useRef<Place | null>(null);
   const promptRef = useRef<Prompt>(null);
   const actRef = useRef<() => void>(() => {});
@@ -103,11 +122,25 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
   const [playing, setPlaying] = useState<Place | null>(null);
   const [waypoint, setWaypoint] = useState<Place | null>(null);
   const [listOpen, setListOpen] = useState(false);
+  const [confirmExit, setConfirmExit] = useState(false);
+  const confirmRef = useRef(false);
+  const windowed = useRef(false);
+  const [fullscreen, setFullscreen] = useState(true);
   const [locked, setLocked] = useState(false);
-  const [stickView, setStickView] = useState<{ base: Point; knob: Point } | null>(null);
+  const [stickView, setStickView] = useState<{
+    base: Point;
+    knob: Point;
+  } | null>(null);
   const [distance, setDistance] = useState("");
   const touch = useSyncExternalStore(subscribeNothing, coarsePointer, () => false);
   const lookDrag = useRef<{ id: number; x: number; y: number } | null>(null);
+  const sprint = useRef({ active: false, lastW: 0 });
+  const exitRef = useRef(onExit);
+  useEffect(() => {
+    exitRef.current = onExit;
+  }, [onExit]);
+  const thirdPerson = useRef(true);
+  const [view, setView] = useState<"third" | "first">("third");
 
   const bridge = useMemo<StageBridge>(
     () => ({
@@ -142,7 +175,13 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
     if (current.kind === "exit") {
       const place = current.place;
       const spot = doorstep(place, 30);
-      player.current = { ...player.current, x: spot.x, y: spot.y, yaw: SIDE_YAW[place.side], pitch: 0 };
+      player.current = {
+        ...player.current,
+        x: spot.x,
+        y: spot.y,
+        yaw: SIDE_YAW[place.side],
+        pitch: 0,
+      };
       room.current = { inside: null, x: 0, z: 0 };
       setInside(null);
       return;
@@ -163,6 +202,47 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
     character.current = { mood: "neutral", talking: false };
   }, []);
 
+  const openConfirm = useCallback(() => {
+    if (busy.current) return;
+    busy.current = true;
+    confirmRef.current = true;
+    releaseInput();
+    setListOpen(false);
+    setConfirmExit(true);
+  }, [releaseInput]);
+
+  const closeConfirm = useCallback(() => {
+    busy.current = false;
+    confirmRef.current = false;
+    setConfirmExit(false);
+    const root = document.documentElement;
+    if (!windowed.current && !document.fullscreenElement && root.requestFullscreen) root.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    const root = document.documentElement;
+    if (document.fullscreenElement) {
+      windowed.current = true;
+      document.exitFullscreen().catch(() => {});
+    } else {
+      windowed.current = false;
+      root.requestFullscreen?.({ navigationUI: "hide" }).catch(() => {});
+    }
+    busy.current = false;
+    confirmRef.current = false;
+    setConfirmExit(false);
+  }, []);
+
+  function travel(place: Place) {
+    const spot = doorstep(place, 30);
+    player.current = { ...player.current, x: spot.x, y: spot.y, yaw: SIDE_YAW[place.side] + Math.PI, pitch: 0 };
+    if (waypointRef.current?.id === place.id) {
+      waypointRef.current = null;
+      setWaypoint(null);
+    }
+    setListOpen(false);
+  }
+
   function chooseWaypoint(place: Place) {
     const next = waypointRef.current?.id === place.id ? null : place;
     waypointRef.current = next;
@@ -172,16 +252,53 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
 
   useEffect(() => {
     function down(event: KeyboardEvent) {
-      if (event.code === "Escape" && busy.current) {
-        leaveConversation();
+      if (confirmRef.current) {
+        if (event.code === "Escape") {
+          event.preventDefault();
+          closeConfirm();
+        } else if (event.code === "Enter") {
+          event.preventDefault();
+          exitRef.current();
+        } else if (event.code === "KeyF") {
+          event.preventDefault();
+          toggleFullscreen();
+        }
         return;
+      }
+      if (event.code === "Escape") {
+        event.preventDefault();
+        if (busy.current) leaveConversation();
+        else openConfirm();
+        return;
+      }
+      if (event.code === "KeyM" && !busy.current && !event.repeat) {
+        const target = event.target as HTMLElement | null;
+        if (!target || (target.tagName !== "INPUT" && target.tagName !== "TEXTAREA")) {
+          if (document.pointerLockElement) document.exitPointerLock();
+          setListOpen((open) => !open);
+          return;
+        }
       }
       if (busy.current) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+      if (event.code === "KeyV" && !event.repeat) {
+        thirdPerson.current = !thirdPerson.current;
+        setView(thirdPerson.current ? "third" : "first");
+      }
       if (MOVE_KEYS.has(event.code)) {
+        if ((event.code === "KeyW" || event.code === "ArrowUp") && !event.repeat) {
+          const now = performance.now();
+          if (now - sprint.current.lastW < DOUBLE_TAP_MS) sprint.current.active = true;
+          sprint.current.lastW = now;
+        }
         keys.current.add(event.code);
         event.preventDefault();
+        const canvas = container.current?.querySelector("canvas");
+        if (canvas && !document.pointerLockElement && !coarsePointer()) {
+          const request = canvas.requestPointerLock() as unknown as Promise<void> | undefined;
+          request?.catch?.(() => {});
+        }
       }
       if (event.code === "KeyE" || event.code === "Enter" || event.code === "Space") {
         if (promptRef.current) {
@@ -192,9 +309,11 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
     }
     function up(event: KeyboardEvent) {
       keys.current.delete(event.code);
+      if (event.code === "KeyW" || event.code === "ArrowUp") sprint.current.active = false;
     }
     function blur() {
       keys.current.clear();
+      sprint.current.active = false;
     }
     function lockChange() {
       setLocked(document.pointerLockElement === container.current?.querySelector("canvas"));
@@ -218,7 +337,42 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
       document.removeEventListener("pointerlockchange", lockChange);
       if (document.pointerLockElement) document.exitPointerLock();
     };
-  }, [leaveConversation]);
+  }, [leaveConversation, openConfirm, closeConfirm, toggleFullscreen]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const keyboard = (
+      navigator as Navigator & {
+        keyboard?: {
+          lock?: (keys: string[]) => Promise<void>;
+          unlock?: () => void;
+        };
+      }
+    ).keyboard;
+    let entered = false;
+    function change() {
+      setFullscreen(Boolean(document.fullscreenElement));
+      if (document.fullscreenElement) {
+        entered = true;
+        keyboard?.lock?.(["Escape"]).catch(() => {});
+        return;
+      }
+      if (!entered) return;
+      entered = false;
+      if (windowed.current) return;
+      if (confirmRef.current) return;
+      if (busy.current) leaveConversation();
+      else openConfirm();
+    }
+    document.addEventListener("fullscreenchange", change);
+    if (!document.fullscreenElement && root.requestFullscreen) root.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+    return () => {
+      document.removeEventListener("fullscreenchange", change);
+      keyboard?.unlock?.();
+      entered = false;
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+  }, [leaveConversation, openConfirm]);
 
   useEffect(() => {
     const box = container.current;
@@ -252,7 +406,7 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
     const meshes = buildCity(city);
 
     const walkers: Walker[] = WALK_LOOPS.flatMap((loop, index) =>
-      Array.from({ length: 2 }, () => {
+      Array.from({ length: WALKERS_PER_LOOP }, () => {
         const person = makePerson(pick(SHIRTS), pick(SKINS), pick(HAIRS));
         city.add(person.group);
         return {
@@ -271,16 +425,82 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
       return Array.from({ length: 1 }, () => {
         const mesh = makeCar(pick(CAR_COLORS));
         city.add(mesh);
-        return { lane: index, position: lane.from + Math.random() * length, speed: CAR_SPEED, mesh };
+        return {
+          lane: index,
+          position: lane.from + Math.random() * length,
+          speed: CAR_SPEED,
+          mesh,
+        };
       });
     });
 
+    let disposed = false;
+    const treeUrls = [MODELS.treeTall, MODELS.trees];
+    meshes.trees.forEach((group, index) => {
+      loadModel(treeUrls[index % 2]!)
+        .then((model) => {
+          if (!disposed) replaceWith(group, fitModel(model, { length: 3.2 }, index * 1.7));
+        })
+        .catch(() => {});
+    });
+    cars.forEach((car, index) => {
+      if (index % 2 !== 0) return;
+      loadModel(MODELS.trucks[(index / 2) % MODELS.trucks.length]!)
+        .then((model) => {
+          if (!disposed) replaceWith(car.mesh, fitModel(model, { length: 4.6 }, -Math.PI / 2));
+        })
+        .catch(() => {});
+    });
+
+    loadCharacter(MODELS.player)
+      .then((gltf) => {
+        if (disposed) return;
+        avatarRig = makeRig(gltf, 1.78);
+        avatarRig.actions.walk.timeScale = 1.5;
+        avatarRig.actions.run.timeScale = 1.15;
+        replaceWith(avatar.group, avatarRig.holder);
+      })
+      .catch(() => {});
+    walkers.forEach((walker, index) => {
+      loadCharacter(MODELS.people[index % MODELS.people.length]!)
+        .then((gltf) => {
+          if (disposed) return;
+          const rig = makeRig(gltf, 1.62 + Math.random() * 0.2);
+          rig.mixer.setTime(Math.random() * 2);
+          walker.rig = rig;
+          replaceWith(walker.person.group, rig.holder);
+        })
+        .catch(() => {});
+    });
+
     const interiors = new Map<string, Interior>();
+    const staff = new Map<string, { rig: Rig; canvas: HTMLCanvasElement; texture: THREE.CanvasTexture; sprite: THREE.Sprite }>();
     function interiorFor(place: Place): Interior {
       let built = interiors.get(place.id);
       if (!built) {
-        built = buildInterior(place);
-        interiors.set(place.id, built);
+        const room = buildInterior(place);
+        built = room;
+        interiors.set(place.id, room);
+        const url = MODELS.staff[place.id];
+        if (url)
+          loadCharacter(url)
+            .then((gltf) => {
+              if (disposed) return;
+              const rig = makeRig(gltf, 1.72);
+              replaceWith(room.npc.group, rig.holder);
+              const canvas = document.createElement("canvas");
+              canvas.width = 128;
+              canvas.height = 128;
+              const texture = new THREE.CanvasTexture(canvas);
+              texture.colorSpace = THREE.SRGBColorSpace;
+              const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthTest: false }));
+              sprite.scale.set(0.55, 0.55, 1);
+              sprite.position.y = 2.25;
+              room.npc.group.add(sprite);
+              staff.set(place.id, { rig, canvas, texture, sprite });
+              faceKey = "";
+            })
+            .catch(() => {});
       }
       return built;
     }
@@ -309,6 +529,22 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
     let mouthTimer = 0;
     let mouthOpen = false;
     const target = new THREE.Vector3();
+    const avatar = makePerson(accent, "#e0b088", "#1c1917", "#1e293b");
+    let stride = 0;
+    let sprinting = false;
+    let avatarRig: Rig | null = null;
+    let cameraDistance = CAMERA_BACK;
+    let cameraScene: THREE.Scene | null = null;
+
+    function hitsCar(x: number, y: number): boolean {
+      return cars.some((car) => {
+        const lane = LANES[car.lane]!;
+        const spot = lanePoint(lane, car.position);
+        const along = lane.axis === "x" ? Math.abs(x - spot.x) : Math.abs(y - spot.y);
+        const across = lane.axis === "x" ? Math.abs(y - spot.y) : Math.abs(x - spot.x);
+        return along < CAR_HALF_LENGTH + PLAYER_SIZE && across < CAR_HALF_WIDTH + PLAYER_SIZE;
+      });
+    }
 
     function input(): { forward: number; strafe: number; running: boolean } {
       let forward = 0;
@@ -320,7 +556,12 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
       if (k.has("KeyA")) strafe -= 1;
       forward -= stick.current.y;
       strafe += stick.current.x;
-      const running = k.has("ShiftLeft") || k.has("ShiftRight") || Math.hypot(stick.current.x, stick.current.y) > 0.92;
+      const running =
+        (sprint.current.active && forward > 0) ||
+        k.has("ShiftLeft") ||
+        k.has("ShiftRight") ||
+        k.has("ControlLeft") ||
+        Math.hypot(stick.current.x, stick.current.y) > 0.92;
       return { forward, strafe, running };
     }
 
@@ -347,18 +588,30 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
           const dx = ((cos * forward - sin * strafe) / length) * speed * dt;
           const dy = ((sin * forward + cos * strafe) / length) * speed * dt;
           const next = move(me, dx, dy);
-          me.x = next.x;
-          me.y = next.y;
+          const wasInside = hitsCar(me.x, me.y);
+          if (wasInside || !hitsCar(next.x, next.y)) {
+            me.x = next.x;
+            me.y = next.y;
+          } else if (!hitsCar(next.x, me.y)) me.x = next.x;
+          else if (!hitsCar(me.x, next.y)) me.y = next.y;
           me.step += dt * (running ? 13 : 9);
-        }
+          sprinting = running;
+          stride = Math.min(1, stride + dt * 6);
+        } else stride = Math.max(0, stride - dt * 6);
       }
 
       for (const walker of walkers) {
         const loop = WALK_LOOPS[walker.loop]!;
         const here = pointOnLoop(loop, walker.distance);
-        if (Math.hypot(here.point.x - me.x, here.point.y - me.y) > 18) {
+        const walking = Math.hypot(here.point.x - me.x, here.point.y - me.y) > 18;
+        if (walking) {
           walker.distance += walker.speed * walker.direction * dt;
           walker.step += dt * walker.speed * 0.6;
+        }
+        if (walker.rig) {
+          setGait(walker.rig, walking ? "walk" : "idle");
+          walker.rig.actions.walk.timeScale = walker.speed / 12;
+          walker.rig.mixer.update(dt);
         }
         const spot = pointOnLoop(loop, walker.distance);
         walker.person.group.position.set(spot.point.x * S, 0.06, spot.point.y * S);
@@ -406,13 +659,49 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
         setDistance(text);
       }
 
-      const bob = Math.sin(me.step) * 0.04;
-      camera.position.set(me.x * S, EYE_HEIGHT + bob, me.y * S);
-      target.set(
-        camera.position.x + Math.cos(me.yaw) * Math.cos(me.pitch),
-        camera.position.y + Math.sin(me.pitch),
-        camera.position.z + Math.sin(me.yaw) * Math.cos(me.pitch),
-      );
+      placeCamera(city, me.x * S, me.y * S, me.yaw, me.pitch, me.step, dt, (wx, wz) => blocked({ x: wx / S, y: wz / S }, 3));
+    }
+
+    function placeCamera(
+      scene: THREE.Scene,
+      x: number,
+      z: number,
+      yaw: number,
+      pitch: number,
+      step: number,
+      dt: number,
+      solid: (wx: number, wz: number) => boolean,
+    ) {
+      if (avatar.group.parent !== scene) scene.add(avatar.group);
+      avatar.group.visible = thirdPerson.current;
+      avatar.group.position.set(x, scene === city ? 0.06 : 0, z);
+      avatar.group.rotation.y = Math.PI / 2 - yaw;
+      animatePerson(avatar, step, stride);
+      if (avatarRig) {
+        setGait(avatarRig, stride > 0.3 ? (sprinting ? "run" : "walk") : "idle");
+        avatarRig.mixer.update(dt);
+      }
+      const cos = Math.cos(yaw);
+      const sin = Math.sin(yaw);
+      if (!thirdPerson.current) {
+        const bob = Math.sin(step) * 0.04 * stride;
+        camera.position.set(x, EYE_HEIGHT + bob, z);
+        target.set(x + cos * Math.cos(pitch), camera.position.y + Math.sin(pitch), z + sin * Math.cos(pitch));
+        camera.lookAt(target);
+        return;
+      }
+      const rightX = -sin * SHOULDER;
+      const rightZ = cos * SHOULDER;
+      let allowed = 0.5;
+      while (allowed < CAMERA_BACK && !solid(x - cos * (allowed + 0.1) + rightX, z - sin * (allowed + 0.1) + rightZ)) allowed += 0.1;
+      if (cameraScene !== scene) {
+        cameraScene = scene;
+        cameraDistance = allowed;
+      } else if (allowed < cameraDistance) cameraDistance += (allowed - cameraDistance) * Math.min(1, dt * 18);
+      else cameraDistance += (allowed - cameraDistance) * Math.min(1, dt * 4);
+      const back = cameraDistance * Math.cos(pitch * 0.6);
+      camera.position.set(x - cos * back + rightX, Math.max(0.5, CAMERA_UP - Math.sin(pitch) * 1.3), z - sin * back + rightZ);
+      target.set(x + cos * 6 + rightX, 1.65 + Math.sin(pitch) * 6, z + sin * 6 + rightZ);
       camera.lookAt(target);
     }
 
@@ -442,7 +731,9 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
           if (!roomBlocked(interior, spot.x + dx, spot.z)) spot.x += dx;
           if (!roomBlocked(interior, spot.x, spot.z + dz)) spot.z += dz;
           me.step += dt * (running ? 11 : 8);
-        }
+          sprinting = running;
+          stride = Math.min(1, stride + dt * 6);
+        } else stride = Math.max(0, stride - dt * 6);
         const nearTalk = Math.hypot(spot.x - interior.talkSpot.x, spot.z - interior.talkSpot.y) < 2.2;
         const nearDoor = Math.hypot(spot.x - interior.doorSpot.x, spot.z - interior.doorSpot.y) < 1.3;
         setPromptFrom(nearTalk ? { kind: "talk", place } : nearDoor ? { kind: "exit", place } : null);
@@ -465,23 +756,29 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
         mouthOpen = !mouthOpen;
       }
       if (!talking) mouthOpen = false;
-      const key = `${place.id}:${mood}:${mouthOpen}`;
-      if (key !== faceKey) {
-        faceKey = key;
-        drawFace(interior.face.canvas.getContext("2d")!, mood, mouthOpen, interior.face.skin);
-        interior.face.texture.needsUpdate = true;
+      const member = staff.get(place.id);
+      if (member) {
+        member.rig.mixer.update(dt);
+        const frame = Math.floor(time * 3);
+        const key = `${place.id}:${mood}:${talking}:${talking && mood === "neutral" ? frame : 0}`;
+        if (key !== faceKey) {
+          faceKey = key;
+          drawBubble(member.canvas.getContext("2d")!, mood, talking, frame);
+          member.texture.needsUpdate = true;
+        }
+      } else {
+        const key = `${place.id}:${mood}:${mouthOpen}`;
+        if (key !== faceKey) {
+          faceKey = key;
+          drawFace(interior.face.canvas.getContext("2d")!, mood, mouthOpen, interior.face.skin);
+          interior.face.texture.needsUpdate = true;
+        }
       }
       interior.npc.head.position.y = 1.8 + Math.sin(time * 2) * 0.01;
       interior.npc.group.rotation.y = Math.sin(time * 0.7) * 0.08;
 
-      const bob = Math.sin(me.step) * 0.03;
-      camera.position.set(spot.x, EYE_HEIGHT + bob, spot.z);
-      target.set(
-        spot.x + Math.cos(me.yaw) * Math.cos(me.pitch),
-        camera.position.y + Math.sin(me.pitch),
-        spot.z + Math.sin(me.yaw) * Math.cos(me.pitch),
-      );
-      camera.lookAt(target);
+      if (busy.current) stride = Math.max(0, stride - dt * 6);
+      placeCamera(interior.scene, spot.x, spot.z, me.yaw, me.pitch, me.step, dt, (wx, wz) => roomBlocked(interior, wx, wz, 0.2));
       return interior.scene;
     }
 
@@ -497,6 +794,16 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
       ctx.globalAlpha = 0.9;
       ctx.drawImage(layer, 0, 0, w, h);
       ctx.globalAlpha = 1;
+      ctx.fillStyle = "#fde68a";
+      for (const walker of walkers) {
+        const spot = pointOnLoop(WALK_LOOPS[walker.loop]!, walker.distance).point;
+        ctx.fillRect(spot.x * scale - 1, spot.y * scale - 1, 2, 2);
+      }
+      ctx.fillStyle = "#f87171";
+      for (const car of cars) {
+        const spot = lanePoint(LANES[car.lane]!, car.position);
+        ctx.fillRect(spot.x * scale - 2, spot.y * scale - 2, 4, 4);
+      }
       for (const place of PLACES) {
         const spot = doorstep(place);
         ctx.fillStyle = place.color;
@@ -540,12 +847,13 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
     frame = requestAnimationFrame(tick);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
       renderer.dispose();
       canvas.remove();
     };
-  }, [ready]);
+  }, [ready, accent]);
 
   function stickStart(event: ReactPointerEvent<HTMLDivElement>) {
     if (busy.current) return;
@@ -564,7 +872,13 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
     const length = Math.hypot(dx, dy);
     const clamped = length > radius ? { x: (dx / length) * radius, y: (dy / length) * radius } : { x: dx, y: dy };
     stick.current = { x: clamped.x / radius, y: clamped.y / radius };
-    setStickView({ base: stickView.base, knob: { x: stickView.base.x + clamped.x, y: stickView.base.y + clamped.y } });
+    setStickView({
+      base: stickView.base,
+      knob: {
+        x: stickView.base.x + clamped.x,
+        y: stickView.base.y + clamped.y,
+      },
+    });
   }
 
   function stickEnd() {
@@ -575,7 +889,11 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
   function lookStart(event: ReactPointerEvent<HTMLDivElement>) {
     if (busy.current) return;
     event.currentTarget.setPointerCapture(event.pointerId);
-    lookDrag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    lookDrag.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+    };
   }
 
   function lookMove(event: ReactPointerEvent<HTMLDivElement>) {
@@ -602,54 +920,81 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
           : "Explore the city";
 
   return (
-    <GameShell title="Cidade · Metanoia" status={status} background="#9fc8ec" accent={accent} onExit={onExit} blockEscape={playing !== null || locked}>
+    <GameShell title="Cidade · Metanoia" status={status} background="#9fc8ec" accent={accent} onExit={onExit} blockEscape bare>
       <div ref={attachContainer} className="absolute inset-0 overflow-hidden touch-none select-none">
         {!playing && (
           <>
-            <span className="pointer-events-none absolute left-1/2 top-1/2 w-1.5 h-1.5 -ml-[3px] -mt-[3px] rounded-full bg-white/80 shadow" />
-
-            {!touch && !locked && (
-              <p className="pointer-events-none absolute top-3 left-4 text-xs text-white bg-black/50 rounded-full px-3 py-1.5" style={SANS}>
-                Clique na tela para olhar com o mouse · WASD anda · Shift corre · E interage · Esc solta o mouse
-              </p>
+            {view === "first" && (
+              <span className="pointer-events-none absolute left-1/2 top-1/2 w-1.5 h-1.5 -ml-[3px] -mt-[3px] rounded-full bg-white/80 shadow" />
             )}
+
+            <div className="pointer-events-none absolute top-3 left-4 flex flex-col items-start gap-2" style={SANS}>
+              <p className="flex items-center gap-2 rounded-full bg-black/55 px-3 py-1.5">
+                <span className="text-emerald-400 text-lg leading-none">◈</span>
+                <span className="text-xs font-semibold tracking-[0.2em] uppercase text-stone-100">Metanoia Lab</span>
+                <span className="text-xs text-stone-300 border-l border-white/20 pl-2 ml-1">{status}</span>
+              </p>
+              {!touch && (
+                <p className="text-xs text-white/90 bg-black/45 rounded-full px-3 py-1.5">
+                  {locked ? "Mouse gira" : "Clique na tela para girar com o mouse"} · W anda (dois toques e segura corre) · E interage · V câmera · M destinos · Esc menu
+                </p>
+              )}
+            </div>
 
             <canvas
               ref={minimap}
               width={220}
               height={Math.round((220 * WORLD_H) / WORLD_W)}
               className="pointer-events-none absolute rounded-xl border border-white/30 bg-black/60"
-              style={touch ? { top: 12, left: 12, width: 132 } : { bottom: 14, left: 14, width: 200 }}
+              style={touch ? { top: 56, left: 12, width: 132 } : { bottom: 14, left: 14, width: 200 }}
               aria-hidden="true"
             />
 
             {!inside && (
               <div className="absolute top-3 right-3 flex flex-col items-end gap-2" style={SANS}>
-                <button
-                  type="button"
-                  onClick={() => setListOpen(!listOpen)}
-                  aria-expanded={listOpen}
-                  className="flex items-center gap-2 rounded-full bg-black/60 border border-stone-600 px-4 py-2 text-sm text-stone-100 hover:border-stone-400 cursor-pointer"
-                >
-                  <MapPin size={15} style={{ color: "#c084fc" }} />
-                  {waypoint ? `${waypoint.name} · ${distance}` : "Destinations"}
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setListOpen(!listOpen)}
+                    aria-expanded={listOpen}
+                    className="flex items-center gap-2 rounded-full bg-black/60 border border-stone-600 px-4 py-2 text-sm text-stone-100 hover:border-stone-400 cursor-pointer"
+                  >
+                    <MapPin size={15} style={{ color: "#c084fc" }} />
+                    {waypoint ? `${waypoint.name} · ${distance}` : "Destinations"}
+                    {!touch && <kbd className="ml-1 rounded bg-white/15 px-1.5 text-[0.65rem]">M</kbd>}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={openConfirm}
+                    aria-label="Sair da cidade"
+                    className="w-9 h-9 rounded-full bg-black/60 border border-stone-600 text-stone-100 hover:border-stone-400 cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
                 {listOpen && (
                   <ul className="w-64 rounded-2xl bg-stone-950/95 border border-stone-700 p-2 shadow-2xl">
                     {PLACES.map((place) => (
-                      <li key={place.id}>
+                      <li key={place.id} className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => travel(place)}
+                          className="flex-1 flex items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-white/5 cursor-pointer"
+                        >
+                          <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: place.color }} />
+                          <span className="flex flex-col">
+                            <span className="text-sm text-stone-200">{place.name}</span>
+                            <span className="text-xs text-stone-500">Ir agora · {place.title}</span>
+                          </span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => chooseWaypoint(place)}
-                          className="w-full flex items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-white/5 cursor-pointer"
+                          aria-label={waypoint?.id === place.id ? `Desmarcar ${place.name}` : `Marcar ${place.name} no mapa`}
+                          title={waypoint?.id === place.id ? "Desmarcar" : "Marcar no mapa e ir andando"}
+                          className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/10 cursor-pointer"
                         >
-                          <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: place.color }} />
-                          <span className="text-sm text-stone-200">{place.name}</span>
-                          {waypoint?.id === place.id ? (
-                            <X size={14} className="ml-auto text-stone-400" />
-                          ) : (
-                            <span className="ml-auto text-xs text-stone-500">{place.title}</span>
-                          )}
+                          {waypoint?.id === place.id ? <X size={15} className="text-stone-300" /> : <MapPin size={15} style={{ color: "#c084fc" }} />}
                         </button>
                       </li>
                     ))}
@@ -667,7 +1012,13 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
                   style={{ borderColor: prompt.place.color }}
                 >
                   {!touch && (
-                    <kbd className="rounded-md px-2 py-0.5 text-xs font-bold" style={{ backgroundColor: prompt.place.color, color: "#0c0a09" }}>
+                    <kbd
+                      className="rounded-md px-2 py-0.5 text-xs font-bold"
+                      style={{
+                        backgroundColor: prompt.place.color,
+                        color: "#0c0a09",
+                      }}
+                    >
                       E
                     </kbd>
                   )}
@@ -691,9 +1042,18 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
                     <>
                       <span
                         className="absolute w-28 h-28 -ml-14 -mt-14 rounded-full border-2 border-white/40 bg-white/10"
-                        style={{ left: stickView.base.x, top: stickView.base.y }}
+                        style={{
+                          left: stickView.base.x,
+                          top: stickView.base.y,
+                        }}
                       />
-                      <span className="absolute w-12 h-12 -ml-6 -mt-6 rounded-full bg-white/70" style={{ left: stickView.knob.x, top: stickView.knob.y }} />
+                      <span
+                        className="absolute w-12 h-12 -ml-6 -mt-6 rounded-full bg-white/70"
+                        style={{
+                          left: stickView.knob.x,
+                          top: stickView.knob.y,
+                        }}
+                      />
                     </>
                   ) : (
                     <span className="absolute left-6 bottom-6 text-xs text-white/80" style={SANS}>
@@ -721,6 +1081,43 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
           <EmbeddedStage.Provider value={bridge}>
             <SituationGame kind={playing.kind} title={playing.title} accent={playing.color} onExit={leaveConversation} />
           </EmbeddedStage.Provider>
+        )}
+
+        {confirmExit && (
+          <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/55 backdrop-blur-[2px] p-4" style={SANS}>
+            <div role="alertdialog" aria-labelledby="city-exit-title" className="w-full max-w-md rounded-3xl border border-stone-700 bg-stone-900/95 p-6 shadow-2xl text-center space-y-4">
+              <p className="text-emerald-400 text-2xl">◈</p>
+              <h2 id="city-exit-title" className="text-xl font-semibold text-white" style={SERIF}>
+                Jogo pausado
+              </h2>
+              <p className="text-sm text-stone-400">Continue de onde parou, saia só da tela cheia ou volte para a página do tópico.</p>
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                className="w-full py-2.5 rounded-full border border-stone-700 text-sm text-stone-300 hover:border-stone-500 hover:text-white cursor-pointer"
+              >
+                {fullscreen ? "Sair da tela cheia e continuar jogando" : "Voltar para a tela cheia"} <span className="text-xs text-stone-500">(F)</span>
+              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={closeConfirm}
+                  className="py-3 rounded-full border border-stone-600 text-stone-200 hover:border-stone-400 cursor-pointer"
+                >
+                  Continuar <span className="text-xs text-stone-500">(Esc)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => exitRef.current()}
+                  className="py-3 rounded-full font-semibold cursor-pointer"
+                  style={{ backgroundColor: accent, color: "#0c0a09" }}
+                >
+                  Sair da cidade <span className="text-xs opacity-70">(Enter)</span>
+                </button>
+              </div>
+            </div>
+          </div>
         )}
       </div>
     </GameShell>

@@ -4,7 +4,7 @@ import { cafeDialogue } from "./cafe";
 import { checkinDialogue } from "./airport-checkin";
 import { pharmacyDialogue } from "./pharmacy";
 import { supermarketDialogue } from "./supermarket";
-import { PLACES, START, blocked, doorstep, move, nearestPlace } from "@/components/features/games/city/world";
+import { PLACES, START, TREES, blocked, doorstep, move, nearestPlace } from "@/components/features/games/city/world";
 
 function allLines(line: DialogueText | DialogueText[] | undefined, state: DialogueState): string[] {
   const list = line === undefined ? [] : Array.isArray(line) ? line : [line];
@@ -125,5 +125,17 @@ describe("cidade", () => {
     const outside = doorstep(cafe, 24);
     const after = move(outside, 0, -60);
     expect(after.y).toBe(outside.y);
+  });
+
+  it("não atravessa árvore", () => {
+    expect(TREES.length).toBeGreaterThan(5);
+    for (const tree of TREES) expect(blocked(tree)).toBe(true);
+  });
+
+  it("as lojas da cidade ficam perto do ponto de partida", () => {
+    for (const place of PLACES.filter((item) => item.kind !== "checkin")) {
+      const door = doorstep(place);
+      expect(Math.hypot(door.x - START.x, door.y - START.y)).toBeLessThan(450);
+    }
   });
 });

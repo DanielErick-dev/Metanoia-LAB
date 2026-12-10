@@ -81,8 +81,8 @@ export const PLACES: Place[] = [
     title: "Farmácia",
     color: "#2dd4bf",
     sign: "PHARMACY",
-    building: { x: 962, y: 540, w: 220, h: 198 },
-    door: { x: 1072, y: 738 },
+    building: { x: 608, y: 540, w: 230, h: 198 },
+    door: { x: 723, y: 738 },
     side: "south",
   },
   {
@@ -116,11 +116,9 @@ export const AIRPORT_ZONE: Rect = { x: CITY_W, y: 0, w: WORLD_W - CITY_W, h: WOR
 export const RUNWAY: Rect = { x: 2160, y: 80, w: 100, h: 1440 };
 
 const SPECIAL_FILLERS: Record<string, Rect[]> = {
-  "1,1": [
-    { x: 608, y: 540, w: 230, h: 198 },
-    { x: 362, y: 362, w: 476, h: 160 },
-  ],
+  "1,1": [{ x: 362, y: 362, w: 476, h: 160 }],
   "2,1": [
+    { x: 962, y: 540, w: 220, h: 198 },
     { x: 1198, y: 540, w: 240, h: 198 },
     { x: 962, y: 362, w: 476, h: 160 },
   ],
@@ -148,6 +146,29 @@ export const FILLERS: Rect[] = BLOCKS.flatMap(fillerBuildings);
 
 export const SOLIDS: Rect[] = [...FILLERS, ...PLACES.map((place) => place.building)];
 
+function seededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+}
+
+export const TREE_RADIUS = 12;
+
+export const TREES: Point[] = (() => {
+  const random = seededRandom(7);
+  const list: Point[] = [];
+  for (let i = 0; i < 40; i++) {
+    const x = PARK.x + SIDEWALK + 30 + random() * (PARK.w - SIDEWALK * 2 - 60);
+    const y = PARK.y + SIDEWALK + 30 + random() * (PARK.h - SIDEWALK * 2 - 60);
+    if (Math.hypot((x - POND.cx) / (POND.rx + 40), (y - POND.cy) / (POND.ry + 40)) < 1) continue;
+    if (list.some((tree) => Math.hypot(tree.x - x, tree.y - y) < 45)) continue;
+    list.push({ x, y });
+  }
+  return list;
+})();
+
 function circleHitsRect(point: Point, radius: number, rect: Rect): boolean {
   const nearestX = Math.max(rect.x, Math.min(point.x, rect.x + rect.w));
   const nearestY = Math.max(rect.y, Math.min(point.y, rect.y + rect.h));
@@ -163,6 +184,7 @@ function insidePond(point: Point, radius: number): boolean {
 export function blocked(point: Point, radius = PLAYER_RADIUS): boolean {
   if (point.x < radius || point.y < radius || point.x > WORLD_W - radius || point.y > WORLD_H - radius) return true;
   if (insidePond(point, radius)) return true;
+  if (TREES.some((tree) => Math.hypot(point.x - tree.x, point.y - tree.y) < TREE_RADIUS + radius)) return true;
   return SOLIDS.some((rect) => circleHitsRect(point, radius, rect));
 }
 

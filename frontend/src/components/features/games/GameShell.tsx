@@ -15,6 +15,7 @@ export function GameShell({
   overlay,
   footer,
   blockEscape,
+  bare,
   children,
 }: {
   title: string;
@@ -26,6 +27,7 @@ export function GameShell({
   overlay?: ReactNode;
   footer?: ReactNode;
   blockEscape?: boolean;
+  bare?: boolean;
   children: ReactNode;
 }) {
   const embedded = useContext(EmbeddedStage) !== null;
@@ -76,10 +78,13 @@ export function GameShell({
           className="fixed inset-0 z-50 flex flex-col text-stone-100 outline-none"
           style={{ ...SANS, backgroundColor: background }}
         >
-          <div className="flex items-center justify-between gap-4 px-4 sm:px-8 py-3 border-b border-stone-800/80 bg-black/30">
-            <Dialog.Title className="text-xs font-bold tracking-[0.16em] uppercase" style={{ color: accent }}>
-              {title}
-            </Dialog.Title>
+          {bare && <Dialog.Title className="sr-only">{title}</Dialog.Title>}
+          <div className={bare ? "hidden" : "flex items-center justify-between gap-4 px-4 sm:px-8 py-3 border-b border-stone-800/80 bg-black/30"}>
+            {!bare && (
+              <Dialog.Title className="text-xs font-bold tracking-[0.16em] uppercase" style={{ color: accent }}>
+                {title}
+              </Dialog.Title>
+            )}
             <div className="flex items-center gap-4">
               {status && <span className="text-xs uppercase tracking-[0.14em] text-stone-400">{status}</span>}
               <Dialog.Close
