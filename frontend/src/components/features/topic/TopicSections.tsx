@@ -288,7 +288,7 @@ export function TopicSections({ sections, accent }: TopicSectionsProps) {
             {section.flow && section.flow.length > 0 && <FlowDiagram steps={section.flow} accent={accent} />}
 
             {section.code && (
-              <CodeBlock code={section.code} language={section.language} notes={section.notes} accent={accent} />
+              <CodeBlock code={section.code} language={section.language} notes={section.notes} marker={section.noteMarker} accent={accent} />
             )}
 
             {section.image && (

@@ -17,9 +17,9 @@ function money(value: number): string {
 
 export const pharmacyDialogue = defineDialogue({
   character: "Pharmacist",
-  characterIntro: "o farmacêutico",
+  characterIntro: "a farmacêutica",
   enterLabel: "Ir até o balcão",
-  goal: "Explique o que está sentindo, responda às perguntas do farmacêutico, entenda como tomar o remédio e pague.",
+  goal: "Explique o que está sentindo, responda às perguntas da farmacêutica, entenda como tomar o remédio e pague.",
   start: "greet",
   nodes: {
     greet: {

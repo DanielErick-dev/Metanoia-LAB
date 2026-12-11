@@ -6,7 +6,7 @@ export const inglesSituacaoAeroportoCheckIn: TopicData = {
   subtitle: "Faça o check-in no balcão da companhia aérea, do destino ao cartão de embarque, falando com a atendente em inglês",
   categorySlug: "situacoes",
   accent: "#60a5fa",
-  status: "em-construcao",
+  status: "em-breve",
   game: "checkin",
   intro:
     "O balcão de check-in de um aeroporto: a atendente fala em inglês e você responde escolhendo a frase ou falando no microfone. Destino, passaporte, bagagem, assento e cartão de embarque, e no final aparece o que soaria mais natural.",

@@ -6,7 +6,7 @@ export const inglesSituacaoCafeteria: TopicData = {
   subtitle: "Peça um café no balcão, do oi ao pagamento, falando com a barista em inglês",
   categorySlug: "situacoes",
   accent: "#34d399",
-  status: "em-construcao",
+  status: "em-breve",
   game: "cafe",
   intro:
     "Uma cafeteria pra praticar: a barista fala em inglês e você responde escolhendo a frase ou falando no microfone. Cada resposta tem uma reação, e no final aparece o que soaria mais natural.",

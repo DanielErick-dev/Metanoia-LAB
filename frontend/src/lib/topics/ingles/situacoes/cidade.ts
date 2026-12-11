@@ -9,7 +9,7 @@ export const inglesSituacaoCidade: TopicData = {
   status: "em-construcao",
   map: "city",
   intro:
-    "Um mapa no estilo dos jogos de mundo aberto, só que pequeno e focado na conversa: escolha um lugar, vá até lá e resolva a situação falando em inglês, com respostas prontas ou em conversa livre com IA.",
+    "Um mapa no estilo dos jogos de mundo aberto, só que pequeno e focado na conversa: escolha um lugar, vá até lá e resolva a situação falando em inglês, com respostas prontas ou conversando por voz, ao vivo, com IA.",
   sections: [],
-  relatedSlugs: ["cafeteria", "aeroporto-check-in", "farmacia"],
+  relatedSlugs: ["farmacia", "aeroporto"],
 };

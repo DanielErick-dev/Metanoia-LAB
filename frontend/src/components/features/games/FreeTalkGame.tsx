@@ -2,18 +2,13 @@
 
 import { FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DialogueMood, SituationKind } from "@/lib/types/dialogue";
-import { AiReply, ChatTurn, ConversationError, MAX_MESSAGE_LENGTH, MAX_PLAYER_TURNS, Verdict } from "@/lib/conversation/protocol";
+import { AiReply, ChatTurn, ConversationError, MAX_MESSAGE_LENGTH, MAX_PLAYER_TURNS, MAX_TURN_LENGTH, Verdict } from "@/lib/conversation/protocol";
 import { PERSONAS } from "@/lib/conversation/personas";
 import { speak } from "@/lib/speak";
-import {
-  canUseNaturalVoice,
-  loadNaturalVoice,
-  naturalVoiceSnapshot,
-  speakNatural,
-  stopNaturalVoice,
-  subscribeNaturalVoice,
-} from "@/lib/natural-voice";
+import { canUseNaturalVoice, loadNaturalVoice, naturalVoiceSnapshot, speakNatural, stopNaturalVoice, subscribeNaturalVoice } from "@/lib/natural-voice";
 import { Recognition, createRecognition, isRecognitionSupported } from "@/lib/speech-recognition";
+import { LiveError, LiveSession, LiveState, canUseLive, startLive } from "@/lib/live-session";
+import type { LineReview } from "@/lib/conversation/gemini";
 import { SERIF } from "@/lib/fonts";
 import type { GameConfig } from "./games";
 import { GameToast, useToast } from "./GameToast";
@@ -33,6 +28,20 @@ const ERRORS: Record<ConversationError, string> = {
 
 type Phase = "intro" | "playing" | "done";
 
+const LIVE_ERRORS: Record<LiveError, string> = {
+  mic: "Não deu pra usar o microfone. Libere o acesso no navegador ou siga digitando.",
+  rate_limited: "A conversa por voz ao vivo bateu o limite por agora. Seguimos no modo normal.",
+  unavailable: "A conversa por voz ao vivo não está ligada neste site. Seguimos no modo normal.",
+  failed: "A conversa por voz ao vivo caiu. Seguimos no modo normal, de onde parou.",
+};
+
+const LIVE_STATUS: Record<LiveState, string> = {
+  connecting: "Connecting…",
+  listening: "Listening — just talk",
+  speaking: "Speaking…",
+  closed: "",
+};
+
 interface PlayerLine {
   text: string;
   verdict: Verdict;
@@ -49,7 +58,17 @@ function pick<T>(items: T[]): T {
 
 function MicIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" />
       <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
     </svg>
@@ -93,6 +112,15 @@ export function FreeTalkGame({
   const voiceState = useSyncExternalStore(subscribeNaturalVoice, naturalVoiceSnapshot, () => idleVoice);
   const [naturalChoice, setNaturalChoice] = useState(true);
   const natural = voiceCapable && naturalChoice;
+  const liveCapable = useSyncExternalStore(subscribeNothing, canUseLive, () => false);
+  const [live, setLive] = useState<LiveState | null>(null);
+  const [muted, setMuted] = useState(false);
+  const [heard, setHeard] = useState("");
+  const session = useRef<LiveSession | null>(null);
+  const historyRef = useRef<ChatTurn[]>([]);
+  useEffect(() => {
+    historyRef.current = history;
+  }, [history]);
 
   const playerTurns = history.filter((turn) => turn.role === "player").length;
   const outOfTurns = playerTurns >= MAX_PLAYER_TURNS;
@@ -102,6 +130,7 @@ export function FreeTalkGame({
       stopNaturalVoice();
       recognition.current?.abort();
       request.current?.abort();
+      session.current?.stop();
     },
     [],
   );
@@ -134,6 +163,105 @@ export function FreeTalkGame({
     say(opening);
   }
 
+  function stopLive() {
+    const current = session.current;
+    session.current = null;
+    current?.stop();
+    setLive(null);
+    setTalking(false);
+  }
+
+  async function review(before: ChatTurn[], message: string, answer: string) {
+    try {
+      const response = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind, history: before.slice(-MAX_PLAYER_TURNS * 2), message: message.slice(0, MAX_MESSAGE_LENGTH), answer }),
+      });
+      if (!response.ok) return;
+      const result = (await response.json()) as LineReview;
+      setLines((current) => [...current, { text: message, verdict: result.verdict, better: result.better, note: result.note }]);
+      setMood(result.mood);
+      showFeedback({ ...result, reply: answer });
+      if (result.done) setFinished(true);
+    } catch {}
+  }
+
+  async function startLiveTalk() {
+    request.current?.abort();
+    stopNaturalVoice();
+    setHistory([]);
+    historyRef.current = [];
+    setLines([]);
+    setInput("");
+    setHeard("");
+    setBubble("");
+    setFinished(false);
+    setMuted(false);
+    setMood("thinking");
+    clear();
+    setPhase("playing");
+    setLive("connecting");
+    const opened = await startLive(kind, {
+      onState: (state) => {
+        if (state === "closed") return;
+        setLive(state);
+        setTalking(state === "speaking");
+        if (state === "listening") setMood((current) => (current === "thinking" ? "neutral" : current));
+      },
+      onUserText: (text) => setHeard(text),
+      onCharacterText: (text) => setBubble(text),
+      onTurn: (user, character) => {
+        const before = historyRef.current;
+        const added: ChatTurn[] = [];
+        if (user) added.push({ role: "player", text: user.slice(0, MAX_TURN_LENGTH) });
+        if (character) added.push({ role: "character", text: character.slice(0, MAX_TURN_LENGTH) });
+        const next = [...before, ...added];
+        historyRef.current = next;
+        setHistory(next);
+        setHeard("");
+        if (user) void review(before, user, character);
+        if (next.filter((turn) => turn.role === "player").length >= MAX_PLAYER_TURNS) {
+          setFinished(true);
+          setTimeout(stopLive, 4000);
+        }
+      },
+      onError: (error) => {
+        session.current = null;
+        setLive(null);
+        setTalking(false);
+        setMood("neutral");
+        notify("wrong", LIVE_ERRORS[error], NOTE_DURATION);
+        if (historyRef.current.length === 0) {
+          const opening = pick(PERSONAS[kind].openings);
+          setHistory([{ role: "character", text: opening }]);
+          say(opening);
+        }
+      },
+    });
+    if (opened) session.current = opened;
+  }
+
+  const liveMode = useRef(false);
+
+  function begin(useLive: boolean) {
+    liveMode.current = useLive;
+    if (useLive) void startLiveTalk();
+    else start();
+  }
+
+  function finish() {
+    stopLive();
+    stopNaturalVoice();
+    setPhase("done");
+  }
+
+  function toggleMute() {
+    const next = !muted;
+    setMuted(next);
+    session.current?.setMuted(next);
+  }
+
   function showFeedback(reply: AiReply) {
     if (reply.verdict === "natural") {
       notify("right", "Natural!", 1600);
@@ -147,6 +275,11 @@ export function FreeTalkGame({
   async function send(raw: string) {
     const message = raw.trim().slice(0, MAX_MESSAGE_LENGTH);
     if (!message || loading || finished || outOfTurns) return;
+    if (session.current) {
+      session.current.sendText(message);
+      setInput("");
+      return;
+    }
     stopListening();
     stopNaturalVoice();
     setInput("");
@@ -256,7 +389,10 @@ export function FreeTalkGame({
       <p className="text-stone-300">{dialogue.goal}</p>
       <ul className="text-sm text-stone-400 space-y-1.5 list-disc pl-5">
         <li>Aqui não tem opções: você fala{micSupported ? " no microfone" : ""} ou escreve o que quiser, como faria lá de verdade.</li>
-        <li>{dialogue.characterIntro.charAt(0).toUpperCase() + dialogue.characterIntro.slice(1)} responde na hora, e cada frase sua recebe um retorno: natural, dá pra melhorar ou não deu pra entender.</li>
+        <li>
+          {dialogue.characterIntro.charAt(0).toUpperCase() + dialogue.characterIntro.slice(1)} responde na hora, e cada frase sua recebe um retorno: natural, dá
+          pra melhorar ou não deu pra entender.
+        </li>
         <li>Até {MAX_PLAYER_TURNS} falas por conversa. Precisa de internet.</li>
       </ul>
       {voiceCapable && (
@@ -268,14 +404,27 @@ export function FreeTalkGame({
             className="mt-1 accent-current"
             style={{ color: accent }}
           />
-          <span>
-            Voz natural (roda no seu aparelho). Na primeira vez baixa cerca de 90 MB; enquanto carrega, a voz do navegador fala no lugar.
-          </span>
+          <span>Voz natural (roda no seu aparelho). Na primeira vez baixa cerca de 90 MB; enquanto carrega, a voz do navegador fala no lugar.</span>
         </label>
       )}
-      <AccentButton accent={accent} onClick={start} className="w-full text-base py-3">
-        Começar a conversa
-      </AccentButton>
+      {liveCapable && (
+        <AccentButton accent={accent} onClick={() => begin(true)} className="w-full text-base py-3 flex items-center justify-center gap-2">
+          <MicIcon /> Conversar por voz, ao vivo
+        </AccentButton>
+      )}
+      {liveCapable ? (
+        <button
+          type="button"
+          onClick={() => begin(false)}
+          className="w-full py-3 rounded-full border border-stone-700 text-stone-200 hover:border-stone-500 cursor-pointer transition-colors"
+        >
+          Conversar digitando ou falando por vez
+        </button>
+      ) : (
+        <AccentButton accent={accent} onClick={() => begin(false)} className="w-full text-base py-3">
+          Começar a conversa
+        </AccentButton>
+      )}
       <button type="button" onClick={onScript} className="w-full text-sm text-stone-400 hover:text-stone-200 cursor-pointer">
         Prefiro o roteiro com opções
       </button>
@@ -304,7 +453,7 @@ export function FreeTalkGame({
         <p className="text-stone-300">{lines.length > 0 ? "Todas as frases soaram naturais." : "Você ainda não falou nada nessa conversa."}</p>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <AccentButton accent={accent} onClick={start} className="text-sm py-3">
+        <AccentButton accent={accent} onClick={() => begin(liveMode.current)} className="text-sm py-3">
           Conversar de novo
         </AccentButton>
         <button
@@ -321,13 +470,41 @@ export function FreeTalkGame({
   const footer = phase === "playing" && (
     <div className="border-t border-stone-800 bg-black/40 px-4 sm:px-8 py-4">
       <div className="max-w-4xl mx-auto space-y-3">
-        {lines.length > 0 && (
+        {live && (
+          <div className="flex items-center gap-3">
+            <span
+              className="flex-1 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm"
+              style={{ borderColor: `${accent}70`, color: live === "listening" && !muted ? accent : "#d6d3d1" }}
+              aria-live="polite"
+            >
+              <span
+                className={`w-2.5 h-2.5 rounded-full ${live === "listening" && !muted ? "animate-pulse" : ""}`}
+                style={{ backgroundColor: live === "speaking" ? "#a8a29e" : muted ? "#57534e" : accent }}
+              />
+              {muted ? "Microphone off" : LIVE_STATUS[live]}
+              {heard && (
+                <span className="text-stone-300 truncate" style={SERIF}>
+                  “{heard}”
+                </span>
+              )}
+            </span>
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-pressed={muted}
+              className="px-4 py-3 rounded-xl border border-stone-700 text-stone-200 hover:border-stone-500 cursor-pointer text-xs font-semibold"
+            >
+              {muted ? "Unmute" : "Mute"}
+            </button>
+          </div>
+        )}
+        {!heard && lines.length > 0 && (
           <p className="text-sm text-stone-400" style={SERIF}>
             You: <span className="text-stone-200">“{lines[lines.length - 1]!.text}”</span>
           </p>
         )}
         {finished || outOfTurns ? (
-          <AccentButton accent={accent} onClick={() => setPhase("done")} className="w-full text-base py-3">
+          <AccentButton accent={accent} onClick={finish} className="w-full text-base py-3">
             See how you did
           </AccentButton>
         ) : (
@@ -350,7 +527,7 @@ export function FreeTalkGame({
               >
                 Send
               </button>
-              {micSupported && (
+              {micSupported && !live && (
                 <button
                   type="button"
                   onClick={listen}
@@ -375,7 +552,7 @@ export function FreeTalkGame({
             {playerTurns} / {MAX_PLAYER_TURNS}
           </span>
           {!finished && lines.length > 0 && (
-            <button type="button" onClick={() => setPhase("done")} className="hover:text-stone-300 cursor-pointer">
+            <button type="button" onClick={finish} className="hover:text-stone-300 cursor-pointer">
               End conversation
             </button>
           )}
@@ -389,11 +566,13 @@ export function FreeTalkGame({
       title={`${title} · ${dialogue.character} · AI`}
       status={
         phase === "playing"
-          ? natural && voiceState.status === "loading"
-            ? `Loading voice ${voiceState.progress}%`
-            : loading
-              ? "Thinking…"
-              : `${playerTurns} / ${MAX_PLAYER_TURNS}`
+          ? live
+            ? LIVE_STATUS[live]
+            : natural && voiceState.status === "loading"
+              ? `Loading voice ${voiceState.progress}%`
+              : loading
+                ? "Thinking…"
+                : `${playerTurns} / ${MAX_PLAYER_TURNS}`
           : undefined
       }
       background={background}

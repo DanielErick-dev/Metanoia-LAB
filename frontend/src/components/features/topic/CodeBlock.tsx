@@ -13,10 +13,11 @@ interface CodeBlockProps {
   code: string;
   language?: string;
   notes?: CodeNote[];
+  marker?: "plus";
   accent?: string;
 }
 
-export function CodeBlock({ code, language = "bash", notes = [], accent = "#009688" }: CodeBlockProps) {
+export function CodeBlock({ code, language = "bash", notes = [], marker, accent = "#009688" }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const [openNotes, setOpenNotes] = useState<number[]>([]);
   const sortedNotes = [...notes].sort((a, b) => a.line - b.line);
@@ -114,7 +115,7 @@ export function CodeBlock({ code, language = "bash", notes = [], accent = "#0096
                             : { borderColor: `${accent}99`, color: accent, background: `${accent}1a` }
                         }
                       >
-                        {noteIndex + 1}
+                        {marker === "plus" ? (isOpen ? "−" : "+") : noteIndex + 1}
                       </button>
                     )}
                   </div>
@@ -124,12 +125,14 @@ export function CodeBlock({ code, language = "bash", notes = [], accent = "#0096
                         className="my-1.5 flex gap-3 rounded-lg border border-white/5 bg-black/30 px-4 py-3 whitespace-normal"
                         style={{ fontFamily: "var(--font-dm-sans), sans-serif" }}
                       >
-                        <span
-                          className="mt-0.5 shrink-0 text-[0.7rem] font-semibold tracking-widest uppercase"
-                          style={{ color: accent }}
-                        >
-                          {noteIndex + 1}
-                        </span>
+                        {marker !== "plus" && (
+                          <span
+                            className="mt-0.5 shrink-0 text-[0.7rem] font-semibold tracking-widest uppercase"
+                            style={{ color: accent }}
+                          >
+                            {noteIndex + 1}
+                          </span>
+                        )}
                         <p className="text-[0.85rem] leading-relaxed text-stone-300">{note.text}</p>
                       </div>
                     </div>

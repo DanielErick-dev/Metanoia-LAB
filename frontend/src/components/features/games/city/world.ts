@@ -20,7 +20,7 @@ export const CITY_W = 1700;
 export const ROAD_HALF = 40;
 export const SIDEWALK = 22;
 export const LANE_OFFSET = 20;
-export const PLAYER_RADIUS = 10;
+export const PLAYER_RADIUS = 5;
 
 export const ROADS_X = [300, 900, 1500];
 export const ROADS_Y = [300, 800, 1300];
@@ -144,7 +144,27 @@ function fillerBuildings(block: Block): Rect[] {
 
 export const FILLERS: Rect[] = BLOCKS.flatMap(fillerBuildings);
 
-export const SOLIDS: Rect[] = [...FILLERS, ...PLACES.map((place) => place.building)];
+export interface ParkedCar {
+  x: number;
+  y: number;
+  facing: 1 | -1;
+  color: number;
+}
+
+export const PARKED_CARS: ParkedCar[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((stall): ParkedCar[] => {
+  const x = PARKING.x + 33 + stall * 46;
+  if (x > PARKING.x + PARKING.w - 20) return [];
+  const list: ParkedCar[] = [];
+  if (stall % 2 === 0 || stall === 3) list.push({ x, y: PARKING.y + 30, facing: 1, color: stall });
+  if (stall % 3 !== 1) list.push({ x, y: PARKING.y + PARKING.h - 30, facing: -1, color: stall + 4 });
+  return list;
+});
+
+export const SOLIDS: Rect[] = [
+  ...FILLERS,
+  ...PLACES.map((place) => place.building),
+  ...PARKED_CARS.map((car) => ({ x: car.x - 10, y: car.y - 22, w: 20, h: 44 })),
+];
 
 function seededRandom(seed: number): () => number {
   let state = seed >>> 0;
@@ -181,10 +201,104 @@ function insidePond(point: Point, radius: number): boolean {
   return dx * dx + dy * dy < 1;
 }
 
+export type PropKind = "lamp" | "tree" | "bench" | "bin" | "hydrant" | "newsbox" | "signal" | "seat";
+
+export interface StreetProp extends Point {
+  kind: PropKind;
+  radius: number;
+  ry: number;
+  out: Point;
+  k: number;
+  half?: Point;
+}
+
+const PROP_RADIUS: Record<PropKind, number> = { lamp: 1.5, tree: 5, bench: 9, bin: 3, hydrant: 2, newsbox: 3, signal: 2, seat: 8 };
+
+function hitsProp(point: Point, radius: number, item: StreetProp): boolean {
+  if (Math.abs(point.x - item.x) > 20 || Math.abs(point.y - item.y) > 20) return false;
+  if (item.half) return circleHitsRect(point, radius, { x: item.x - item.half.x, y: item.y - item.half.y, w: item.half.x * 2, h: item.half.y * 2 });
+  return Math.hypot(point.x - item.x, point.y - item.y) < item.radius + radius;
+}
+
+function prop(kind: PropKind, x: number, y: number, ry: number, out: Point, k: number): StreetProp {
+  const item: StreetProp = { kind, x, y, ry, out, k, radius: PROP_RADIUS[kind] };
+  if (kind === "bench") item.half = out.y !== 0 ? { x: 9, y: 4 } : { x: 4, y: 9 };
+  return item;
+}
+
+function insideSolid(x: number, y: number): boolean {
+  return SOLIDS.some((rect) => x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h);
+}
+
+function blocksOpening(x: number, y: number, out: Point): boolean {
+  const along = { x: Math.abs(out.y), y: Math.abs(out.x) };
+  const depth = SIDEWALK + 4;
+  const inner = (t: number) => insideSolid(x - out.x * depth + along.x * t, y - out.y * depth + along.y * t);
+  const gap = [-16, -8, 0, 8, 16].some((t) => !inner(t));
+  return gap && (inner(-45) || inner(45));
+}
+
+export const STREET_PROPS: StreetProp[] = (() => {
+  const doors = PLACES.map((place) => place.door);
+  const list: StreetProp[] = [];
+  for (const block of BLOCKS) {
+    const edges: { from: Point; to: Point; out: Point }[] = [];
+    const curb = 4;
+    if (block.y > 0) edges.push({ from: { x: block.x, y: block.y + curb }, to: { x: block.x + block.w, y: block.y + curb }, out: { x: 0, y: -1 } });
+    if (block.y + block.h < WORLD_H) edges.push({ from: { x: block.x, y: block.y + block.h - curb }, to: { x: block.x + block.w, y: block.y + block.h - curb }, out: { x: 0, y: 1 } });
+    if (block.x > 0) edges.push({ from: { x: block.x + curb, y: block.y }, to: { x: block.x + curb, y: block.y + block.h }, out: { x: -1, y: 0 } });
+    if (block.x + block.w < CITY_W) edges.push({ from: { x: block.x + block.w - curb, y: block.y }, to: { x: block.x + block.w - curb, y: block.y + block.h }, out: { x: 1, y: 0 } });
+    const park = block.x === PARK.x && block.y === PARK.y;
+    edges.forEach((edge, edgeIndex) => {
+      const length = Math.hypot(edge.to.x - edge.from.x, edge.to.y - edge.from.y);
+      const steps = Math.floor((length - 60) / 70);
+      const ry = Math.atan2(edge.out.x, edge.out.y);
+      for (let k = 0; k <= steps; k++) {
+        const t = (30 + k * ((length - 60) / Math.max(1, steps))) / length;
+        const x = edge.from.x + (edge.to.x - edge.from.x) * t;
+        const y = edge.from.y + (edge.to.y - edge.from.y) * t;
+        if (doors.some((door) => Math.hypot(door.x - x, door.y - y) < 60)) continue;
+        if (blocksOpening(x, y, edge.out)) continue;
+        const slot = (k + edgeIndex) % 4;
+        if (slot === 0) list.push(prop("lamp", x, y, ry, edge.out, k));
+        else if (slot === 2) {
+          if (!park) list.push(prop("tree", x, y, ry, edge.out, k));
+        } else if (slot === 1 && k % 2 === 0) {
+          list.push(prop("bench", x, y, ry, edge.out, k));
+          const binX = x + (edge.out.y !== 0 ? 12 : 0);
+          const binY = y + (edge.out.x !== 0 ? 12 : 0);
+          if (!blocksOpening(binX, binY, edge.out)) list.push(prop("bin", binX, binY, ry, edge.out, k));
+        } else if (slot === 3) list.push(prop(k % 3 === 0 ? "hydrant" : k % 3 === 1 ? "newsbox" : "bin", x, y, ry, edge.out, k));
+      }
+    });
+  }
+  for (const rx of ROADS_X) {
+    for (const ry of ROADS_Y) {
+      const corner = ROAD_HALF + 3;
+      for (const [sx, sy] of [
+        [-1, -1],
+        [1, -1],
+        [1, 1],
+        [-1, 1],
+      ] as const)
+        list.push(prop("signal", rx + sx * corner, ry + sy * corner, 0, { x: sx, y: sy }, 0));
+    }
+  }
+  for (let i = 0; i < 6; i++) {
+    const angle = (i / 6) * Math.PI * 2 + 0.3;
+    list.push(prop("seat", POND.cx + Math.cos(angle) * (POND.rx + 22), POND.cy + Math.sin(angle) * (POND.ry + 22), 0, { x: 0, y: 0 }, 0));
+  }
+  list.push(prop("seat", 1040, 751, 0, { x: 0, y: 0 }, 0));
+  list.push(prop("signal", 1020, 755, 0, { x: 0, y: 0 }, 0));
+  for (const y of [360, 382, 404, 428]) list.push(prop("signal", 1688, y, 0, { x: 0, y: 0 }, 0));
+  return list;
+})();
+
 export function blocked(point: Point, radius = PLAYER_RADIUS): boolean {
   if (point.x < radius || point.y < radius || point.x > WORLD_W - radius || point.y > WORLD_H - radius) return true;
   if (insidePond(point, radius)) return true;
   if (TREES.some((tree) => Math.hypot(point.x - tree.x, point.y - tree.y) < TREE_RADIUS + radius)) return true;
+  if (STREET_PROPS.some((item) => hitsProp(point, radius, item))) return true;
   return SOLIDS.some((rect) => circleHitsRect(point, radius, rect));
 }
 

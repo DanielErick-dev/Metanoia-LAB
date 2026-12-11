@@ -124,6 +124,7 @@ export interface TopicSection {
   code?: string;
   language?: string;
   notes?: CodeNote[];
+  noteMarker?: "plus";
   flow?: FlowStep[];
   image?: TopicImage;
   examples?: TopicExample[];

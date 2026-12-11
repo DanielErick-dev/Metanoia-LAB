@@ -5,6 +5,7 @@ import {
   FILLERS,
   HIGHWAY,
   PARK,
+  PARKED_CARS,
   PARKING,
   PLACES,
   POND,
@@ -203,8 +204,8 @@ function drawParking(ctx: CanvasRenderingContext2D) {
     ctx.stroke();
   }
   const parked = ["#b91c1c", "#1d4ed8", "#e5e7eb", "#15803d", "#a16207", "#6b21a8"];
-  parked.forEach((color, i) => {
-    drawCarShape(ctx, { x: PARKING.x + 33 + i * 92, y: PARKING.y + 30 }, Math.PI / 2, color);
+  PARKED_CARS.forEach((car) => {
+    drawCarShape(ctx, { x: car.x, y: car.y }, (car.facing * Math.PI) / 2, parked[car.color % parked.length]!);
   });
 }
 

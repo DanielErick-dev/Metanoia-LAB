@@ -3,7 +3,7 @@ import { TopicData } from "@/lib/types/topic";
 export const fastapiModelsOrm: TopicData = {
   slug: "models-orm-banco-de-dados",
   title: "Capítulo 7 — Conectando o FastAPI ao banco de dados",
-  subtitle: "Saindo da lista em memória: o que é um ORM, as partes do SQLAlchemy (Core, ORM, engine e session), a diferença entre model e schema, o nosso primeiro model de missões e o primeiro teste gravando e lendo direto do banco",
+  subtitle: "Saindo da lista em memória: o que é um ORM, as partes do SQLAlchemy (Core, ORM, engine e session), a diferença entre model e schema, o nosso primeiro model de missões, o primeiro teste gravando e lendo direto do banco e a configuração do Alembic com a primeira migração",
   categorySlug: "fastapi",
   accent: "#009688",
   status: "em-construcao",
@@ -24,6 +24,11 @@ export const fastapiModelsOrm: TopicData = {
       "Entender o caminho do model até o banco com a analogia do restaurante",
       "Criar a fixture session com um banco SQLite em memória",
       "Testar a criação e a busca de uma missão direto no banco",
+      "Criar o Settings com a URL do banco",
+      "Entender o que é o Alembic e para que servem as migrações",
+      "Inicializar o Alembic e conhecer os arquivos gerados",
+      "Ligar o env.py ao table_registry e ao Settings",
+      "Gerar a primeira migração com o autogenerate",
     ],
   },
   sections: [
@@ -297,6 +302,157 @@ def test_create_mission(session):
       body: "Rodamos os testes como de costume. O resultado final é que os 9 testes passam: os 8 da API que já tínhamos mais esse novo teste do model.",
       code: `uv run pytest -v`,
       language: "bash",
+    },
+    {
+      heading: "Configurando o banco com o Alembic",
+      body: "Agora que validamos que os testes rodam, vamos iniciar as configurações do ambiente do banco de dados juntamente com o Alembic (explico já já o que ele é). Primeiro criamos, dentro do nosso diretório principal (app), um arquivo de configuração settings.py:",
+      code: `from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    DATABASE_URL: str = 'sqlite:///database.db'`,
+      language: "python",
+    },
+    {
+      heading: "A URL do banco",
+      body: "Definimos aqui a URL do nosso banco de dados. O certo é colocá-la em um .env, mas para fins didáticos faremos assim APENAS por enquanto.",
+    },
+    {
+      heading: "O banco fora do Git",
+      body: "Em seguida, dentro do nosso .gitignore, colocamos o arquivo do banco. Isso porque o banco não pode ser rastreado pelo Git: ele não deve ir para o GitHub, apenas ficar no seu próprio ambiente (seja local, seja produção).",
+      code: `database.db`,
+      language: "text",
+    },
+    {
+      heading: "Instalando o Alembic",
+      body: "Em seguida instalamos o Alembic:",
+      code: `uv add alembic`,
+      language: "bash",
+    },
+    {
+      heading: "O que é o Alembic",
+      body: "O Alembic é a ferramenta oficial de migração de banco de dados do ecossistema SQLAlchemy. Em termos mais simples, ele é como se fosse um Git para a estrutura (schema) do nosso banco de dados. Dentro da nossa analogia, ele seria um engenheiro de reforma: imagine que eu já tenha o banco de dados com vários dados reais cadastrados (uma despensa com várias prateleiras cheias de comida) e preciso adicionar uma nova divisão em uma das prateleiras sem apagar nenhuma das outras. É aqui que entra o Alembic: ele monta a divisão na prateleira sem estragar as comidas que já estão lá e deixa anotado como fazer o rollback (o caminho de volta, desmontar a divisão da prateleira). Em termos técnicos, ele é responsável por versionar as mudanças estruturais no banco de dados.\n\nObs.: se você já usou Django, ele é como o manage.py makemigrations e o manage.py migrate na gestão das migrações.",
+    },
+    {
+      heading: "Inicializando o Alembic",
+      body: "Agora que temos ele instalado, precisamos rodar o seu comando de inicialização:",
+      code: `uv run alembic init migrations`,
+      language: "bash",
+    },
+    {
+      heading: "A estrutura gerada",
+      body: "Isso vai gerar a estrutura abaixo. Clique no + ao lado de cada arquivo para ver para que ele serve:",
+      code: `migrations/
+├── env.py
+├── README
+├── script.py.mako
+└── versions/
+alembic.ini`,
+      language: "text",
+      noteMarker: "plus",
+      notes: [
+        { line: 2, text: "O motor de execução que o Alembic roda sempre que executamos um comando. É aqui também que fazemos as conexões, como por exemplo com os nossos models." },
+        { line: 3, text: "Apenas uma descrição padrão que vem junto dentro da pasta. Pode ignorar." },
+        { line: 4, text: "O template das nossas migrações: toda vez que rodarmos alembic revision, o Alembic usa esse arquivo para gerar o novo arquivo Python de migração com todas as informações (veremos mais sobre isso depois)." },
+        { line: 5, text: "Guarda o histórico dos arquivos de migração .py (o histórico das reformas do engenheiro)." },
+        { line: 6, text: "Um arquivo de configuração bem geral." },
+      ],
+    },
+    {
+      heading: "Ajustando o migrations/env.py",
+      body: "Agora precisamos ajustar algumas configurações no nosso migrations/env.py. Com as alterações, o começo dele fica assim (o restante do arquivo, com as funções run_migrations_offline e run_migrations_online, continua como veio). Eu tenho o costume de remover os comentários também, mas fica a seu critério:",
+      code: `from logging.config import fileConfig
+
+from sqlalchemy import engine_from_config
+from sqlalchemy import pool
+
+from alembic import context
+
+from app.models import table_registry
+from app.settings import Settings
+
+config = context.config
+config.set_main_option('sqlalchemy.url', Settings().DATABASE_URL)
+
+if config.config_file_name is not None:
+    fileConfig(config.config_file_name)
+
+target_metadata = table_registry.metadata`,
+      language: "python",
+      notes: [
+        { line: 8, text: "Importamos o table_registry, o caderno do gerente onde a Mission está registrada." },
+        { line: 9, text: "Importamos o Settings que acabamos de criar." },
+        { line: 12, text: "Sobrescrevemos a URL do banco para apontar para o nosso banco de dados, vinda do Settings." },
+        { line: 17, text: "Entregamos o estado desejado das tabelas do banco: a planta da despensa na mão do engenheiro (o Alembic)." },
+      ],
+    },
+    {
+      heading: "Por que não mudar direto no alembic.ini?",
+      body: "Possível questionamento: por que não alterar diretamente a variável sqlalchemy.url = driver://user:pass@localhost/dbname do alembic.ini? A resposta é que sobrescrevê-la no env.py nos permite utilizar variáveis de ambiente, evitando a exposição de URLs. Ganhamos também uma única fonte de verdade, que é o Settings: tanto o Alembic quanto a API do FastAPI utilizarão o mesmo Settings.",
+    },
+    {
+      heading: "A primeira migração",
+      body: "A partir desse momento temos o nosso Alembic configurado e pronto para gerar a primeira migração:",
+      code: `uv run alembic revision --autogenerate -m "create missions table"`,
+      language: "bash",
+    },
+    {
+      heading: "O arquivo de migração",
+      body: "Com esse comando, o Alembic gera um arquivo de migração dentro da pasta versions, algo como:",
+      code: `"""create missions table
+
+Revision ID: c05d5d3d7129
+Revises:
+Create Date: 2026-12-10 19:07:13.528908
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+
+# revision identifiers, used by Alembic.
+revision: str = 'c05d5d3d7129'
+down_revision: Union[str, Sequence[str], None] = None
+branch_labels: Union[str, Sequence[str], None] = None
+depends_on: Union[str, Sequence[str], None] = None
+
+
+def upgrade() -> None:
+    """Upgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    op.create_table('missions',
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.Column('title', sa.String(), nullable=False),
+    sa.Column('reward', sa.Double(), nullable=False),
+    sa.Column('difficulty', sa.Integer(), nullable=False),
+    sa.Column('created_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=False),
+    sa.PrimaryKeyConstraint('id'),
+    sa.UniqueConstraint('title')
+    )
+    # ### end Alembic commands ###
+
+
+def downgrade() -> None:
+    """Downgrade schema."""
+    # ### commands auto generated by Alembic - please adjust! ###
+    op.drop_table('missions')
+    # ### end Alembic commands ###`,
+      language: "python",
+      notes: [
+        { line: 20, text: "upgrade: os comandos que serão executados, de forma organizada." },
+        { line: 23, text: "Cria a tabela missions com todas as suas colunas." },
+        { line: 35, text: "downgrade: o caminho de volta, que retrocede o que o upgrade fez." },
+        { line: 38, text: "Nesse caso, apaga a tabela missions inteira." },
+      ],
+    },
+    {
+      heading: "Revisão, não execução",
+      body: "Observe que o Alembic descreve exatamente o que ele capturou e o que pretende fazer nessa migração. Essa migração ainda não altera nada no banco de dados, apenas prepara: é uma revisão geral, por isso o comando revision.",
+    },
+    {
+      heading: "O database.db",
+      body: "Observe que agora também foi criado o arquivo database.db: ao rodar o comando e verificar que o arquivo não existe, o SQLite já o cria automaticamente, colocando dentro do banco a tabela alembic_version (ainda vazia) para os próximos passos.",
     },
   ],
   relatedSlugs: [],
