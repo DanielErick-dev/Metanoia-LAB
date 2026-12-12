@@ -10,6 +10,7 @@ export const MODELS = {
     pharmacy: "/models/meshy/atendentes/farmaceutica.glb",
     supermarket: "/models/meshy/atendentes/caixa-mercado.glb",
     airport: "/models/quaternius/Male_Suit.glb",
+    office: "/models/quaternius/Male_Casual_Hoodie.glb",
   } as Record<string, string>,
   people: [1, 2, 3, 4].map((index) => `/models/meshy/pedestres/pedestre-${index}.glb`),
 };

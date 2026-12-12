@@ -1,5 +1,6 @@
 import type { SituationKind } from "./types/dialogue";
 import { LIVE_URL } from "./conversation/live";
+import { PERSONAS, liveOpening } from "./conversation/personas";
 
 export type LiveError = "mic" | "rate_limited" | "unavailable" | "failed";
 export type LiveState = "connecting" | "listening" | "speaking" | "closed";
@@ -18,7 +19,6 @@ export interface LiveSession {
   setMuted: (muted: boolean) => void;
 }
 
-const OPENING = "[The customer walks up to you. Greet them first.]";
 const OUTPUT_RATE = 24000;
 
 const CAPTURE_WORKLET = `
@@ -189,7 +189,7 @@ export async function startLive(kind: SituationKind, handlers: LiveHandlers): Pr
     if (message.setupComplete) {
       ready = true;
       handlers.onState("listening");
-      socket?.send(JSON.stringify({ realtimeInput: { text: OPENING } }));
+      socket?.send(JSON.stringify({ realtimeInput: { text: liveOpening(PERSONAS[kind]) } }));
       return;
     }
     if (message.goAway && turns === 0) {

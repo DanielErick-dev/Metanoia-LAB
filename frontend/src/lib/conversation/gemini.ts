@@ -1,6 +1,6 @@
 import { DIALOGUE_MOODS } from "@/lib/types/dialogue";
 import { AiReply, ChatTurn, VERDICTS, parseAiReply } from "./protocol";
-import { PERSONAS, WALK_UP, systemPrompt } from "./personas";
+import { PERSONAS, arrivalOf, systemPrompt, visitorOf } from "./personas";
 import { SituationKind } from "@/lib/types/dialogue";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
@@ -25,7 +25,7 @@ export function buildGeminiBody(kind: SituationKind, history: ChatTurn[], messag
   return {
     systemInstruction: { parts: [{ text: systemPrompt(PERSONAS[kind]) }] },
     contents: [
-      { role: "user", parts: [{ text: WALK_UP }] },
+      { role: "user", parts: [{ text: arrivalOf(PERSONAS[kind]) }] },
       ...turns.map((turn) => ({ role: turn.role === "player" ? "user" : "model", parts: [{ text: turn.text }] })),
     ],
     generationConfig: {
@@ -96,14 +96,16 @@ export type LineReview = Omit<AiReply, "reply">;
 
 export function buildReviewBody(kind: SituationKind, history: ChatTurn[], message: string, answer: string) {
   const persona = PERSONAS[kind];
+  const visitor = visitorOf(persona);
+  const Visitor = visitor.charAt(0).toUpperCase() + visitor.slice(1);
   const transcript = [...history, { role: "player" as const, text: message }, ...(answer ? [{ role: "character" as const, text: answer }] : [])]
-    .map((turn) => `${turn.role === "player" ? "Customer" : "Employee"}: ${turn.text}`)
+    .map((turn) => `${turn.role === "player" ? Visitor : "Employee"}: ${turn.text}`)
     .join("\n");
   const instructions = [
     `You review spoken lines of a Brazilian adult practicing ${persona.language} in a role-play.`,
-    `The employee is ${persona.role}, at ${persona.setting}. The customer is here to: ${persona.task}.`,
-    "The customer's line came from speech recognition, so ignore punctuation, capitalization and small transcription slips.",
-    "Review ONLY the customer's last line:",
+    `The employee is ${persona.role}, at ${persona.setting}. The ${visitor} is here to: ${persona.task}.`,
+    `The ${visitor}'s line came from speech recognition, so ignore punctuation, capitalization and small transcription slips.`,
+    `Review ONLY the ${visitor}'s last line:`,
     '- verdict "natural": a native speaker could say it exactly like that in this situation.',
     '- verdict "ok": understandable, but stiff, too formal, or with a small mistake.',
     '- verdict "unclear": hard to understand or clearly wrong.',

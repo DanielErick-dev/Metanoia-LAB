@@ -926,6 +926,135 @@ function decorateCafe(room: Room, board: { title: string; rows: string[] }) {
   scene.add(rug);
 }
 
+function skylineTexture(): THREE.CanvasTexture {
+  return canvasTexture(1024, 256, (ctx) => {
+    const sky = ctx.createLinearGradient(0, 0, 0, 256);
+    sky.addColorStop(0, "#7cc4f0");
+    sky.addColorStop(1, "#dff1fb");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, 1024, 256);
+    const random = seeded(23);
+    let x = 0;
+    while (x < 1024) {
+      const w = 50 + random() * 90;
+      const h = 70 + random() * 150;
+      const tone = 120 + Math.floor(random() * 60);
+      ctx.fillStyle = `rgb(${tone - 20},${tone},${tone + 20})`;
+      ctx.fillRect(x, 256 - h, w - 6, h);
+      ctx.fillStyle = "rgba(224,242,254,0.55)";
+      for (let wy = 256 - h + 10; wy < 246; wy += 16) for (let wx = x + 6; wx < x + w - 14; wx += 14) if (random() < 0.8) ctx.fillRect(wx, wy, 7, 8);
+      x += w;
+    }
+  });
+}
+
+function whiteboardTexture(): THREE.CanvasTexture {
+  return canvasTexture(512, 280, (ctx) => {
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, 512, 280);
+    ctx.lineWidth = 4;
+    ctx.font = "22px monospace";
+    ctx.textAlign = "center";
+    const boxes: [string, string, number][] = [
+      ["client", "#2563eb", 30],
+      ["API", "#16a34a", 190],
+      ["DB", "#9333ea", 350],
+    ];
+    for (const [label, color, bx] of boxes) {
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.strokeRect(bx, 30, 130, 56);
+      ctx.fillText(label, bx + 65, 66);
+    }
+    ctx.strokeStyle = "#475569";
+    ctx.beginPath();
+    ctx.moveTo(160, 58);
+    ctx.lineTo(190, 58);
+    ctx.moveTo(320, 58);
+    ctx.lineTo(350, 58);
+    ctx.stroke();
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#334155";
+    ctx.fillText("GET /users/42  ->  200 OK", 30, 140);
+    ctx.fillText("POST /users    ->  201", 30, 174);
+    ctx.fillStyle = "#dc2626";
+    ctx.fillText("TODO: write tests!", 30, 230);
+    ctx.fillStyle = "#fde68a";
+    ctx.fillRect(360, 150, 120, 100);
+    ctx.fillStyle = "#78350f";
+    ctx.textAlign = "center";
+    ctx.font = "20px sans-serif";
+    ctx.fillText("ship it", 420, 192);
+    ctx.fillText("friday", 420, 220);
+  });
+}
+
+function officeDesk(room: Room) {
+  const { batch, counterZ } = room;
+  const wood = "#8b5e3c";
+  batch.box(3, 0.05, 1.2, "#b07a4f", 0, 0.76, counterZ);
+  for (const side of [-1, 1]) batch.box(0.06, 0.74, 1.1, wood, side * 1.42, 0.37, counterZ);
+  batch.box(2.8, 0.5, 0.04, wood, 0, 0.45, counterZ + 0.5);
+  batch.box(2.8, 0.04, 0.05, "#fb923c", 0, 0.7, counterZ + 0.53);
+  room.solids.push({ x: -1.5, z: counterZ - 0.6, w: 3, d: 1.2 });
+}
+
+function decorateOffice(room: Room) {
+  const { scene, batch, halfW, halfD, counterZ, height } = room;
+  lightPanels(room, [-3, 0, 3], [-2.5, 0.5, 3]);
+
+  const logo = signBoard("BRIGHTLOOP", "#fb923c", "#ffffff", 3.2, 0.6);
+  logo.position.set(0, 2.45, -halfD + 0.05);
+  scene.add(logo);
+  poster(scene, whiteboardTexture(), 2.4, 1.3, 3.5, 1.55, -halfD + 0.05, 0, "#94a3b8");
+  batch.box(2.4, 0.05, 0.12, "#94a3b8", 3.5, 0.86, -halfD + 0.1);
+  for (let i = 0; i < 3; i++) batch.box(0.12, 0.025, 0.025, ["#2563eb", "#16a34a", "#dc2626"][i]!, 3 + i * 0.2, 0.9, -halfD + 0.12);
+  prop(scene, "furniture/bookcaseClosedWide", { height: 1.9 }, -3.6, -halfD + 0.3);
+  prop(scene, "furniture/books", { length: 0.35 }, -3.8, -halfD + 0.3, 0, 1.92);
+  prop(scene, "furniture/bookcaseOpen", { height: 1.9 }, -5.1, -halfD + 0.3);
+  for (const x of [-2.2, 2.2]) {
+    plant(batch, x, counterZ - 0.35, 1.3, "#f5f5f4");
+    solid(room, x, counterZ - 0.35, 0.6, 0.6);
+  }
+
+  officeDesk(room);
+  prop(scene, "furniture/computerScreen", { height: 0.42 }, -0.55, counterZ - 0.2, 0, 0.785);
+  prop(scene, "furniture/computerKeyboard", { length: 0.45 }, -0.55, counterZ - 0.38, 0, 0.785);
+  prop(scene, "furniture/chairDesk", { height: 1.05 }, 1.05, counterZ - 1.1, Math.PI * 0.8);
+  batch.box(0.3, 0.012, 0.22, "#fefce8", 0.6, 0.79, counterZ + 0.15, 0.2);
+  batch.box(0.15, 0.01, 0.01, "#1e3a8a", 0.62, 0.8, counterZ + 0.12, 0.6);
+  batch.cylinder(0.045, 0.04, 0.1, "#f8fafc", 1.0, 0.835, counterZ - 0.1, 12);
+  batch.cylinder(0.046, 0.046, 0.02, "#fb923c", 1.0, 0.86, counterZ - 0.1, 12);
+  for (const x of [-0.7, 0.7]) {
+    chair(batch, x, counterZ + 1.0, Math.PI, "#334155");
+    solid(room, x, counterZ + 1.0, 0.5, 0.5);
+  }
+
+  poster(scene, skylineTexture(), 6.4, 1.7, -halfW + 0.03, 1.65, 0.6, Math.PI / 2, "#1f2937");
+  for (let i = 0; i <= 4; i++) batch.box(0.06, 1.7, 0.06, "#1f2937", -halfW + 0.07, 1.65, 0.6 - 3.2 + i * 1.6);
+  batch.box(0.25, 0.06, 6.5, "#e5e7eb", -halfW + 0.12, 0.78, 0.6);
+
+  runner(room, "#475569", halfW - 1.6, 1.4, 2.6, 3);
+  prop(scene, "furniture/loungeSofa", { length: 2 }, halfW - 0.55, 1.4, Math.PI / 2);
+  solid(room, halfW - 0.55, 1.4, 1, 2.1);
+  prop(scene, "furniture/tableCoffee", { length: 1 }, halfW - 1.8, 1.4, Math.PI / 2);
+  solid(room, halfW - 1.8, 1.4, 0.6, 1);
+  for (let i = 0; i < 2; i++) batch.box(0.22, 0.03, 0.3, ["#fb923c", "#38bdf8"][i]!, halfW - 1.85, 0.42 + i * 0.03, 1.2 + i * 0.3, i * 0.4);
+  poster(scene, posterTexture("SHIP IT", "every friday", "#1e293b", "#fb923c"), 0.7, 0.93, halfW - 0.03, 1.9, 0.4, -Math.PI / 2);
+  poster(scene, posterTexture("LEARN", "every day", "#1e293b", "#38bdf8"), 0.7, 0.93, halfW - 0.03, 1.9, 2.4, -Math.PI / 2);
+  prop(scene, "furniture/sideTable", { height: 0.75 }, halfW - 0.4, 3.9);
+  prop(scene, "furniture/kitchenCoffeeMachine", { height: 0.4 }, halfW - 0.4, 3.9, -Math.PI / 2, 0.75);
+  solid(room, halfW - 0.4, 3.9, 0.6, 0.6);
+  plant(batch, halfW - 0.45, -1.2, 1.2, "#f5f5f4");
+  solid(room, halfW - 0.45, -1.2, 0.5, 0.5);
+
+  prop(scene, "furniture/coatRackStanding", { height: 1.8 }, -2.4, halfD - 0.4);
+  solid(room, -2.4, halfD - 0.4, 0.5, 0.5);
+  prop(scene, "furniture/pottedPlant", { height: 1.3 }, -halfW + 0.5, halfD - 0.5);
+  solid(room, -halfW + 0.5, halfD - 0.5, 0.6, 0.6);
+  clock(scene, 2.4, height - 0.7, halfD - 0.06, Math.PI, 0.22);
+}
+
 interface InteriorStyle {
   wall: string;
   ceiling: string;
@@ -966,6 +1095,13 @@ const STYLES: Record<string, InteriorStyle> = {
       rows: Object.values(CHECKIN_FLIGHTS).map((flight) => `${flight.flight}  ${flight.city}  ${flight.departs}`),
     },
   },
+  office: {
+    wall: "#eef2f6",
+    ceiling: "#f8fafc",
+    floor: { a: "#4b5563", b: "#525c6b", grout: "#3f4753", size: 0.5 },
+    npc: { shirt: "#334155", skin: "#d6a17c", hair: "#3f2a1d" },
+    board: { title: "BRIGHTLOOP", rows: [] },
+  },
 };
 
 const COUNTER_COLOR: Record<string, string> = { pharmacy: "#f8fafc", supermarket: "#e5e7eb", airport: "#e2e8f0" };
@@ -975,7 +1111,8 @@ export function buildInterior(place: Place): Interior {
   const cafe = place.id === "cafe";
   const halfW = place.id === "supermarket" ? 9 : 6;
   const halfD = place.id === "supermarket" ? 7 : 5;
-  const height = place.id === "airport" ? 6 : 3.4;
+  const office = place.id === "office";
+  const height = place.id === "airport" ? 6 : office ? 3.2 : 3.4;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(style.wall);
   scene.add(cafe ? new THREE.HemisphereLight("#fff1dc", "#5a4030", 1.5) : new THREE.HemisphereLight("#ffffff", "#6b6b6b", 1.35));
@@ -1018,11 +1155,13 @@ export function buildInterior(place: Place): Interior {
   const solids: RoomSolid[] = [];
   const counterZ = -halfD + 2.3;
   const room: Room = { scene, batch, solids, halfW, halfD, height, counterZ };
-  const counter = box(6.4, 1.05, 0.9, cafe ? new THREE.MeshLambertMaterial({ map: slats() }) : (COUNTER_COLOR[place.id] ?? "#9ca3af"));
-  counter.position.set(0, 0.525, counterZ);
-  scene.add(counter);
-  batch.box(6.6, 0.08, 1.05, cafe ? "#e9e4dc" : "#f5f5f4", 0, 1.09, counterZ);
-  solids.push({ x: -3.3, z: counterZ - 0.55, w: 6.6, d: 1.1 });
+  if (!office) {
+    const counter = box(6.4, 1.05, 0.9, cafe ? new THREE.MeshLambertMaterial({ map: slats() }) : (COUNTER_COLOR[place.id] ?? "#9ca3af"));
+    counter.position.set(0, 0.525, counterZ);
+    scene.add(counter);
+    batch.box(6.6, 0.08, 1.05, cafe ? "#e9e4dc" : "#f5f5f4", 0, 1.09, counterZ);
+    solids.push({ x: -3.3, z: counterZ - 0.55, w: 6.6, d: 1.1 });
+  }
   solids.push({ x: -halfW, z: -halfD, w: halfW * 2, d: counterZ - 0.55 + halfD });
 
   const npc = makePerson(style.npc.shirt, style.npc.skin, style.npc.hair, "#1f2937");
@@ -1036,6 +1175,7 @@ export function buildInterior(place: Place): Interior {
   if (place.id === "pharmacy") decoratePharmacy(room);
   if (place.id === "supermarket") decorateSupermarket(room);
   if (place.id === "airport") decorateAirport(room, style.board.rows);
+  if (office) decorateOffice(room);
   scene.add(batch.build());
 
   return {

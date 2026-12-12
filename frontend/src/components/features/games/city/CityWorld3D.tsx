@@ -126,6 +126,7 @@ const PERSON_TITLE: Record<string, string> = {
   pharmacy: "a farmacêutica",
   supermarket: "a caixa",
   airport: "a atendente",
+  office: "o entrevistador",
 };
 
 export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => void }) {
@@ -1231,6 +1232,9 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
                 <span className="text-emerald-400 text-lg leading-none">◈</span>
                 <span className="text-xs font-semibold tracking-[0.2em] uppercase text-stone-100">Metanoia Lab</span>
                 <span className="text-xs text-stone-300 border-l border-white/20 pl-2 ml-1">{status}</span>
+                <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-amber-300">
+                  Em desenvolvimento
+                </span>
               </p>
               {!touch && (
                 <p className="text-xs text-white/90 bg-black/45 rounded-full px-3 py-1.5">
@@ -1417,6 +1421,7 @@ export function CityWorld3D({ accent, onExit }: { accent: string; onExit: () => 
                 Jogo pausado
               </h2>
               <p className="text-sm text-stone-400">Continue de onde parou, saia só da tela cheia ou volte para a página do tópico.</p>
+              <p className="text-xs text-amber-300/90">A cidade ainda está em desenvolvimento: novidades e correções chegam aos poucos.</p>
               <button
                 type="button"
                 onClick={toggleFullscreen}

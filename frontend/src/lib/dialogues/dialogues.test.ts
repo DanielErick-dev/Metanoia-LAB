@@ -4,6 +4,7 @@ import { cafeDialogue } from "./cafe";
 import { checkinDialogue } from "./airport-checkin";
 import { pharmacyDialogue } from "./pharmacy";
 import { supermarketDialogue } from "./supermarket";
+import { interviewDialogue } from "./interview";
 import { PLACES, START, TREES, blocked, doorstep, move, nearestPlace } from "@/components/features/games/city/world";
 
 function allLines(line: DialogueText | DialogueText[] | undefined, state: DialogueState): string[] {
@@ -16,6 +17,7 @@ const DIALOGUES: Record<string, Dialogue> = {
   checkin: checkinDialogue,
   pharmacy: pharmacyDialogue,
   supermarket: supermarketDialogue,
+  interview: interviewDialogue,
 };
 
 function reachable(dialogue: Dialogue): Set<string> {
@@ -109,6 +111,22 @@ describe("farmácia e supermercado", () => {
   });
 });
 
+describe("entrevista de emprego", () => {
+  it("responde a pergunta que a pessoa fez no final", () => {
+    for (const text of allLines(interviewDialogue.nodes.answer?.line, { ask: "salary" })) expect(text).toContain("eighty-five thousand");
+    for (const text of allLines(interviewDialogue.nodes.answer?.line, {})) expect(text).toContain("technical interview");
+  });
+
+  it("monta as anotações com a vaga e a data de início", () => {
+    expect(interviewDialogue.ticket({ role: "backend", start: "Right away" })).toEqual([
+      "Junior Back-End Developer · Brightloop",
+      "Interviewer: Mark, Engineering Manager",
+      "Start: Right away",
+      "Next step: technical interview",
+    ]);
+  });
+});
+
 describe("cidade", () => {
   it("o ponto de partida e a calçada de cada porta estão livres", () => {
     expect(blocked(START)).toBe(false);
@@ -133,7 +151,7 @@ describe("cidade", () => {
   });
 
   it("as lojas da cidade ficam perto do ponto de partida", () => {
-    for (const place of PLACES.filter((item) => item.kind !== "checkin")) {
+    for (const place of PLACES.filter((item) => item.kind !== "checkin" && item.kind !== "interview")) {
       const door = doorstep(place);
       expect(Math.hypot(door.x - START.x, door.y - START.y)).toBeLessThan(450);
     }

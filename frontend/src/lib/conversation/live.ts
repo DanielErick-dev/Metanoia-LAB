@@ -8,6 +8,7 @@ export const LIVE_VOICES: Record<SituationKind, string> = {
   checkin: "Kore",
   pharmacy: "Leda",
   supermarket: "Zephyr",
+  interview: "Charon",
 };
 
 export const LIVE_URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained";

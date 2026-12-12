@@ -14,6 +14,7 @@ export const GAME_BACKGROUNDS: Record<SituationKind, string> = {
   checkin: "#0f1623",
   pharmacy: "#0c1a19",
   supermarket: "#111827",
+  interview: "#0f172a",
 };
 
 export const MAP_BACKGROUNDS: Record<NonNullable<TopicData["map"]>, string> = {

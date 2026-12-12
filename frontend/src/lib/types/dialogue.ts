@@ -1,6 +1,6 @@
-export type SituationKind = "cafe" | "checkin" | "pharmacy" | "supermarket";
+export type SituationKind = "cafe" | "checkin" | "pharmacy" | "supermarket" | "interview";
 
-export const SITUATION_KINDS: SituationKind[] = ["cafe", "checkin", "pharmacy", "supermarket"];
+export const SITUATION_KINDS: SituationKind[] = ["cafe", "checkin", "pharmacy", "supermarket", "interview"];
 
 export type DialogueTone = "natural" | "formal" | "odd";
 export type DialogueState = Record<string, string>;

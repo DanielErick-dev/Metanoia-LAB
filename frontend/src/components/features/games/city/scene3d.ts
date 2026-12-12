@@ -239,13 +239,14 @@ function placeFront(place: Place): { center: THREE.Vector3; rotation: number } {
   return { center: toWorld(b.x + b.w + 0.6, place.door.y), rotation: Math.PI / 2 };
 }
 
-const PLACE_HEIGHT: Record<string, number> = { cafe: 11, pharmacy: 11, supermarket: 9, airport: 14 };
+const PLACE_HEIGHT: Record<string, number> = { cafe: 11, pharmacy: 11, supermarket: 9, airport: 14, office: 19 };
 
 const PLACE_PALETTE: Record<string, Palette> = {
   cafe: { wall: "#8a4b32", trim: "#f1e4cc", style: "brick" },
   pharmacy: { wall: "#e8e1d4", trim: "#2f6f62", style: "classic" },
   supermarket: { wall: "#d9c7a7", trim: "#5b4636", style: "modern" },
   airport: { wall: "#c7d2d8", trim: "#334155", style: "office" },
+  office: { wall: "#3f4b5c", trim: "#fb923c", style: "office" },
 };
 
 export interface CityMeshes {

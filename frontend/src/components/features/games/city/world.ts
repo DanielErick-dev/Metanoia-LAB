@@ -107,6 +107,17 @@ export const PLACES: Place[] = [
     door: { x: 1780, y: 800 },
     side: "west",
   },
+  {
+    id: "office",
+    kind: "interview",
+    name: "Brightloop · Job interview",
+    title: "Entrevista de emprego (dev)",
+    color: "#fb923c",
+    sign: "BRIGHTLOOP",
+    building: { x: 1198, y: 540, w: 240, h: 198 },
+    door: { x: 1318, y: 738 },
+    side: "south",
+  },
 ];
 
 export const PARK = blockAt(2, 2);
@@ -119,7 +130,6 @@ const SPECIAL_FILLERS: Record<string, Rect[]> = {
   "1,1": [{ x: 362, y: 362, w: 476, h: 160 }],
   "2,1": [
     { x: 962, y: 540, w: 220, h: 198 },
-    { x: 1198, y: 540, w: 240, h: 198 },
     { x: 962, y: 362, w: 476, h: 160 },
   ],
   "1,2": [],

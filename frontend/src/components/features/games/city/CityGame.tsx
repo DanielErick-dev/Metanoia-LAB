@@ -34,6 +34,9 @@ function CityPreview({ onStart, accent }: { onStart: () => void; accent: string 
     <div className="relative overflow-hidden rounded-3xl border border-stone-800 aspect-[3/2] bg-[#14171c]">
       <canvas ref={canvas} className="block w-full h-full opacity-70" aria-hidden="true" />
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/45 px-6 text-center" style={SANS}>
+        <span className="rounded-full border border-amber-400/60 bg-amber-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">
+          Em desenvolvimento
+        </span>
         <p className="max-w-md text-stone-200">
           Ande pela cidade em 3D, em primeira pessoa: entre nos lugares, vá até o balcão e resolva cada situação falando em inglês, com respostas prontas ou em conversa livre com a IA.
         </p>
@@ -45,6 +48,9 @@ function CityPreview({ onStart, accent }: { onStart: () => void; accent: string 
             </li>
           ))}
         </ul>
+        <p className="max-w-md text-xs text-amber-200/80">
+          O jogo ainda está em desenvolvimento: lugares, personagens, vozes e visual vão mudar, e podem aparecer bugs.
+        </p>
         <AccentButton accent={accent} onClick={onStart} className="px-8 py-3 text-base">
           Entrar na cidade
         </AccentButton>

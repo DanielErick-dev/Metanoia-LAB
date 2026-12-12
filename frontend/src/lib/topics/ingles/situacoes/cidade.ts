@@ -3,7 +3,7 @@ import { TopicData } from "@/lib/types/topic";
 export const inglesSituacaoCidade: TopicData = {
   slug: "cidade",
   title: "Cidade",
-  subtitle: "Um jogo de mapa: cafeteria, farmácia, supermercado e aeroporto, conversando em inglês americano com quem estiver lá",
+  subtitle: "Um jogo de mapa: cafeteria, farmácia, supermercado, aeroporto e entrevista de emprego para devs, conversando em inglês americano com quem estiver lá",
   categorySlug: "situacoes",
   accent: "#c084fc",
   status: "em-construcao",
