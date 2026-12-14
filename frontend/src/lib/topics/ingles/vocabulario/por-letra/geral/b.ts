@@ -602,4 +602,18 @@ export const entries: VocabEntry[] = [
       { label: "Adjetivo", text: "buzzing = agitado, animado.", example: "The school is buzzing with news.", exampleTranslation: "A escola está agitada com as notícias." },
     ],
   },
+  {
+    term: "by",
+    translation: "por; até (prazo); de (meio); ao lado de",
+    example: "The book was written by a priest.",
+    exampleTranslation: "O livro foi escrito por um padre.",
+    more: [
+      { label: "Uso", text: "Na voz passiva, by introduz quem ou o que fez a ação.", example: "Fooled by what?", exampleTranslation: "Enganado pelo quê?" },
+      { label: "Outro sentido", text: "até (prazo).", example: "I need it by Friday.", exampleTranslation: "Preciso disso até sexta." },
+      { label: "Outro sentido", text: "de (meio de transporte ou pagamento).", example: "We went by car.", exampleTranslation: "A gente foi de carro." },
+      { label: "Outro sentido", text: "ao lado de, perto de.", example: "She sat by the window.", exampleTranslation: "Ela sentou perto da janela." },
+      { label: "Expressão", text: "by what standard? = segundo qual critério?", example: "Good by what standard?", exampleTranslation: "Bom segundo qual critério?" },
+      { label: "Expressão", text: "by the way = aliás, a propósito.", example: "By the way, I saw your brother yesterday.", exampleTranslation: "Aliás, eu vi seu irmão ontem." },
+    ],
+  },
 ];

@@ -93,6 +93,18 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "relieve",
+    translation: "aliviar",
+    example: "This medicine relieves the pain.",
+    exampleTranslation: "Esse remédio alivia a dor.",
+    conjugation: { base: "relieve", past: "relieved", participle: "relieved", irregular: false },
+    more: [
+      { label: "Adjetivo", text: "relieved = aliviado.", example: "I was relieved when she called.", exampleTranslation: "Fiquei aliviado quando ela ligou." },
+      { label: "Uso", text: "Como bored, o adjetivo com -ed descreve quem sente: relieved é a pessoa aliviada." },
+      { label: "Substantivo", text: "relief = alívio.", example: "What a relief!", exampleTranslation: "Que alívio!" },
+    ],
+  },
+  {
     term: "relinquish",
     translation: "renunciar, abrir mão (formal)",
     example: "She had to relinquish the throne.",

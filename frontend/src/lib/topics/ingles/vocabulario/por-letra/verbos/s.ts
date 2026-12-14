@@ -384,6 +384,18 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "spot",
+    translation: "avistar, perceber, notar",
+    example: "I spotted him in the crowd.",
+    exampleTranslation: "Eu o avistei na multidão.",
+    conjugation: { base: "spot", past: "spotted", participle: "spotted", irregular: false },
+    more: [
+      { label: "Exemplo", example: "Can you spot the mistake?", exampleTranslation: "Você consegue achar o erro?" },
+      { label: "Substantivo", text: "spot = lugar, ponto; mancha.", example: "I found a parking spot.", exampleTranslation: "Achei uma vaga pra estacionar." },
+      { label: "Adjetivo", text: "spotted = pintado, com manchas.", example: "They have a spotted dog.", exampleTranslation: "Eles têm um cachorro pintado." },
+    ],
+  },
+  {
     term: "stand",
     translation: "ficar de pé; aguentar",
     example: "Everyone, please stand up.",

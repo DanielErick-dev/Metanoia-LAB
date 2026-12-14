@@ -115,6 +115,18 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "fault",
+    translation: "culpa; defeito, falha",
+    example: "It's not your fault.",
+    exampleTranslation: "A culpa não é sua.",
+    more: [
+      { label: "Expressão", text: "at fault = culpado, responsável.", example: "The other driver was at fault.", exampleTranslation: "O outro motorista foi o culpado." },
+      { label: "Outro sentido", text: "falha, defeito (em máquina, sistema).", example: "The crash was caused by a software fault.", exampleTranslation: "A pane foi causada por uma falha de software." },
+      { label: "Outro sentido", text: "falha geológica.", example: "The city was built on a fault line.", exampleTranslation: "A cidade foi construída sobre uma falha geológica." },
+      { label: "Diferença", text: "fault é o substantivo culpa; blame é o verbo culpar." },
+    ],
+  },
+  {
     term: "feature",
     translation: "recurso, funcionalidade",
     example: "What's all this about a new feature?",

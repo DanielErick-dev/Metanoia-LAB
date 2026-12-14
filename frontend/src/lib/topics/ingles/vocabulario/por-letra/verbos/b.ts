@@ -116,6 +116,17 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "blame",
+    translation: "culpar / culpa",
+    example: "I blame him for the delay.",
+    exampleTranslation: "Eu culpo ele pelo atraso.",
+    conjugation: { base: "blame", past: "blamed", participle: "blamed", irregular: false },
+    more: [
+      { label: "Expressão", text: "be to blame = ser o culpado.", example: "Nobody is to blame for the accident.", exampleTranslation: "Ninguém é culpado pelo acidente." },
+      { label: "Diferença", text: "blame é o verbo culpar; fault é o substantivo culpa.", example: "Don't blame me, it's not my fault.", exampleTranslation: "Não me culpa, a culpa não é minha." },
+    ],
+  },
+  {
     term: "blend",
     translation: "bater (no liquidificador), misturar",
     example: "Blend the fruit with milk.",

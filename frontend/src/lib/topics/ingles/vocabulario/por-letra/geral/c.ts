@@ -58,6 +58,8 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Posso pagar no cartão?",
     more: [
       { label: "Expressão", text: "credit card = cartão de crédito.", example: "Developers should be able to charge credit cards.", exampleTranslation: "Os desenvolvedores devem conseguir cobrar cartões de crédito." },
+      { label: "Expressão", text: "card trick = truque de cartas (de mágica, com baralho).", example: "He taught me some card tricks.", exampleTranslation: "Ele me ensinou uns truques de cartas." },
+      { label: "Uso", text: "Em card trick, o primeiro substantivo descreve o segundo: truque de cartas. Igual a chess game (jogo de xadrez) e phone number (número de telefone)." },
     ],
   },
   {

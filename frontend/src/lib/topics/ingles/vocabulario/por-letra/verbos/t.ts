@@ -33,6 +33,17 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "teach",
+    translation: "ensinar",
+    example: "She taught me how to swim.",
+    exampleTranslation: "Ela me ensinou a nadar.",
+    conjugation: { base: "teach", past: "taught", participle: "taught", irregular: true },
+    more: [
+      { label: "Diferença", text: "taught = ensinou; thought = pensou (passado de think).", example: "I thought you taught English.", exampleTranslation: "Eu pensei que você ensinava inglês." },
+      { label: "Substantivo", text: "teacher = professor.", example: "My teacher is very patient.", exampleTranslation: "Meu professor é muito paciente." },
+    ],
+  },
+  {
     term: "tell",
     translation: "contar, dizer (a alguém)",
     example: "Calm down and tell me what happened.",

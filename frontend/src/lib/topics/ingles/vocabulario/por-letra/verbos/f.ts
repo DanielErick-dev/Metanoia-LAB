@@ -130,6 +130,18 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "fool",
+    translation: "enganar, iludir / tolo, bobo",
+    example: "He was fooled by the fake email.",
+    exampleTranslation: "Ele foi enganado pelo e-mail falso.",
+    conjugation: { base: "fool", past: "fooled", participle: "fooled", irregular: false },
+    more: [
+      { label: "Expressão", text: "Don't be fooled. = Não se deixe enganar.", example: "Don't be fooled by his smile.", exampleTranslation: "Não se deixe enganar pelo sorriso dele." },
+      { label: "Substantivo", text: "fool = tolo, bobo.", example: "I felt like a fool.", exampleTranslation: "Eu me senti um bobo." },
+      { label: "Expressão", text: "April Fools' Day = Dia da Mentira (1º de abril).", example: "He played a prank on me on April Fools' Day.", exampleTranslation: "Ele me pregou uma peça no Dia da Mentira." },
+    ],
+  },
+  {
     term: "forge",
     translation: "forjar, falsificar",
     example: "In the absence of verification, anyone can forge requests.",

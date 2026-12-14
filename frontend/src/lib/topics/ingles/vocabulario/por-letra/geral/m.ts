@@ -53,6 +53,21 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Passe margarina no pão.",
   },
   {
+    term: "marshal",
+    translation: "oficial (militar, policial, de bombeiros) / organizar, reunir",
+    example: "A US marshal arrested the fugitive.",
+    exampleTranslation: "Um oficial federal dos EUA prendeu o fugitivo.",
+    conjugation: { base: "marshal", past: "marshaled", participle: "marshaled", irregular: false },
+    more: [
+      { label: "Expressão", text: "field marshal = marechal de campo (o posto mais alto do exército).", example: "He was promoted to field marshal.", exampleTranslation: "Ele foi promovido a marechal de campo." },
+      { label: "Expressão", text: "fire marshal = oficial do corpo de bombeiros que investiga incêndios e fiscaliza a segurança.", example: "The fire marshal closed the club.", exampleTranslation: "O inspetor dos bombeiros fechou a boate." },
+      { label: "Verbo", text: "marshal = organizar, reunir com cuidado (pessoas, ideias).", example: "Give me a minute to marshal my thoughts.", exampleTranslation: "Me dá um minuto pra organizar os pensamentos." },
+      { label: "Variação", british: true, text: "Passado e particípio com dois L: marshalled." },
+      { label: "Diferença", text: "Marshall, com dois L, quase sempre é nome próprio (sobrenome ou lugar)." },
+      { label: "Diferença", text: "martial = marcial, soa igual a marshal.", example: "He practices martial arts.", exampleTranslation: "Ele pratica artes marciais." },
+    ],
+  },
+  {
     term: "mask",
     translation: "máscara",
     example: "Wear a mask if you're sick.",
