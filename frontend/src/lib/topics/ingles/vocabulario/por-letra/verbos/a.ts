@@ -171,6 +171,17 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "assist",
+    translation: "ajudar, auxiliar",
+    example: "A nurse assisted the doctor during the surgery.",
+    exampleTranslation: "Uma enfermeira auxiliou o médico na cirurgia.",
+    conjugation: { base: "assist", past: "assisted", participle: "assisted", irregular: false },
+    more: [
+      { label: "Diferença", text: "Não é assistir. Assistir é watch.", example: "We watched the game together.", exampleTranslation: "A gente assistiu o jogo junto." },
+      { label: "Substantivo", text: "assist = assistência (no futebol, basquete).", example: "He scored one goal and made two assists.", exampleTranslation: "Ele fez um gol e deu duas assistências." },
+    ],
+  },
+  {
     term: "assure",
     translation: "assegurar, garantir (a alguém)",
     example: "I assure you, it's safe.",
@@ -178,6 +189,18 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "assure", past: "assured", participle: "assured", irregular: false },
     more: [
       { label: "Diferença", text: "assure é convencer alguém; ensure é garantir que algo aconteça." },
+    ],
+  },
+  {
+    term: "attend",
+    translation: "comparecer a, frequentar, assistir (aula, reunião, evento)",
+    example: "She attends church every Sunday.",
+    exampleTranslation: "Ela frequenta a igreja todo domingo.",
+    conjugation: { base: "attend", past: "attended", participle: "attended", irregular: false },
+    more: [
+      { label: "Exemplo", example: "I didn't attend the meeting.", exampleTranslation: "Eu não compareci à reunião." },
+      { label: "Diferença", text: "Atender o telefone é answer ou pick up. Atender um cliente é serve ou help.", example: "Can you answer the phone?", exampleTranslation: "Você pode atender o telefone?" },
+      { label: "Expressão", text: "attend to = cuidar de, dar atenção a (formal).", example: "I have some business to attend to.", exampleTranslation: "Tenho uns assuntos pra resolver." },
     ],
   },
   {

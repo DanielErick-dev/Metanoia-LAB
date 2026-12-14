@@ -203,6 +203,8 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "protect against attacks = proteger contra ataques.", example: "A firewall helps protect against attacks.", exampleTranslation: "Um firewall ajuda a proteger contra ataques." },
       { label: "Expressão", text: "checked against = conferido com, comparado com.", example: "Validate the input against a schema.", exampleTranslation: "Valide a entrada com base em um schema." },
+      { label: "Expressão", text: "be up against = estar enfrentando, estar diante de (algo difícil).", example: "He doesn't know what he's up against.", exampleTranslation: "Ele não sabe o que está enfrentando." },
+      { label: "Exemplo", example: "We're up against a deadline.", exampleTranslation: "Estamos correndo contra o prazo." },
     ],
   },
   {
@@ -577,6 +579,18 @@ export const entries: VocabEntry[] = [
       { label: "Uso", text: "Pra situação, é constrangedor, aquele clima esquisito em que ninguém sabe o que falar. Pra pessoa, é desajeitado, sem jeito.", example: "He’s awkward around new people.", exampleTranslation: "Ele fica sem jeito perto de gente nova." },
       { label: "Expressão", text: "an awkward moment = um momento constrangedor.", example: "There was an awkward moment when nobody spoke.", exampleTranslation: "Teve um momento constrangedor em que ninguém falou." },
       { label: "Outro sentido", text: "inconveniente, complicado.", example: "Is this an awkward time?", exampleTranslation: "É uma hora ruim?" },
+    ],
+  },
+  {
+    term: "axe",
+    translation: "machado",
+    example: "He chopped the wood with an axe.",
+    exampleTranslation: "Ele cortou a lenha com um machado.",
+    more: [
+      { label: "Variação", text: "No inglês americano também se escreve ax." },
+      { label: "Expressão", text: "have an axe to grind = ter um interesse pessoal ou um ressentimento, um motivo particular por trás de uma ação.", example: "He has an axe to grind with his old boss.", exampleTranslation: "Ele tem contas pessoais a acertar com o antigo chefe." },
+      { label: "Exemplo", example: "A transformed light fairy with a royal axe to grind.", exampleTranslation: "Uma fada da luz transformada, com contas de realeza a acertar." },
+      { label: "Origem", text: "Vem da imagem de alguém que quer o machado afiado na pedra de amolar e, por isso, age com segundas intenções." },
     ],
   },
 ];

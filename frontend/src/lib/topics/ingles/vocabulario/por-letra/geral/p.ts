@@ -58,6 +58,15 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "parent",
+    translation: "pai ou mãe; parents = pais",
+    example: "My parents live in the countryside.",
+    exampleTranslation: "Meus pais moram no interior.",
+    more: [
+      { label: "Diferença", text: "parents = pais; parentes = relatives.", example: "All my relatives came for Christmas.", exampleTranslation: "Todos os meus parentes vieram pro Natal." },
+    ],
+  },
+  {
     term: "part",
     translation: "parte",
     example: "This is the best part.",

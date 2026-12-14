@@ -42,6 +42,11 @@ export const entries: VocabEntry[] = [
     example: "I can't bear this heat.",
     exampleTranslation: "Eu não aguento esse calor.",
     conjugation: { base: "bear", past: "bore", participle: "borne", irregular: true },
+    more: [
+      { label: "Exemplo", example: "I can't bear it.", exampleTranslation: "Eu não aguento isso." },
+      { label: "Expressão", text: "bear in mind = ter em mente.", example: "Bear in mind that the store closes at six.", exampleTranslation: "Tenha em mente que a loja fecha às seis." },
+      { label: "Substantivo", text: "bear = urso.", example: "We saw a bear near the river.", exampleTranslation: "A gente viu um urso perto do rio." },
+    ],
   },
   {
     term: "become",

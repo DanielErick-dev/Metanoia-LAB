@@ -217,6 +217,8 @@ export const entries: VocabEntry[] = [
       { label: "Substantivo", text: "turn = vez.", example: "It's your turn.", exampleTranslation: "É a sua vez." },
       { label: "Expressão", text: "Your turn. = Sua vez.", example: "Your turn, I already moved.", exampleTranslation: "Sua vez, eu já joguei." },
       { label: "Expressão", text: "my turn = minha vez.", example: "It's my turn.", exampleTranslation: "É a minha vez." },
+      { label: "Phrasal verb", text: "turn out (to be) = acabar se revelando, no fim ser.", example: "The plan turned out to be a mistake.", exampleTranslation: "O plano acabou se revelando um erro." },
+      { label: "Exemplo", example: "It turned out that he was right.", exampleTranslation: "No fim das contas, ele tinha razão." },
     ],
   },
 ];

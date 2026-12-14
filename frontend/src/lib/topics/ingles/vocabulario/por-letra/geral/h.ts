@@ -135,6 +135,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "hellbent",
+    translation: "obstinado, decidido a todo custo",
+    example: "They're hellbent on destruction.",
+    exampleTranslation: "Eles estão decididos a destruir tudo.",
+    more: [
+      { label: "Variação", text: "Também escrito hell-bent." },
+      { label: "Uso", text: "hellbent on + substantivo ou -ing. Tom forte e informal.", example: "He's hellbent on winning the title.", exampleTranslation: "Ele tá decidido a ganhar o título a qualquer custo." },
+    ],
+  },
+  {
     term: "hellion",
     translation: "encrenqueiro, pestinha",
     example: "That little hellion broke the window.",
@@ -223,6 +233,17 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "hoard",
+    translation: "acúmulo guardado, estoque escondido (tesouro)",
+    example: "The dragon sat on its hoard of gold.",
+    exampleTranslation: "O dragão ficava sentado no seu tesouro de ouro.",
+    conjugation: { base: "hoard", past: "hoarded", participle: "hoarded", irregular: false },
+    more: [
+      { label: "Verbo", text: "hoard = acumular, estocar.", example: "People hoarded toilet paper during the pandemic.", exampleTranslation: "As pessoas estocaram papel higiênico na pandemia." },
+      { label: "Diferença", text: "horde = horda, multidão. Soa igual a hoard e as duas são confundidas na escrita." },
+    ],
+  },
+  {
     term: "holder",
     translation: "quem segura; portador, titular; suporte",
     example: "Put your drink in the cup holder.",
@@ -265,6 +286,16 @@ export const entries: VocabEntry[] = [
     translation: "com sorte, espero que",
     example: "This is what will hopefully be a great year.",
     exampleTranslation: "Isso é o que espero que seja um ótimo ano.",
+  },
+  {
+    term: "horde",
+    translation: "horda, multidão",
+    example: "A horde of zombies surrounded the house.",
+    exampleTranslation: "Uma horda de zumbis cercou a casa.",
+    more: [
+      { label: "Exemplo", example: "Hordes of tourists visit the city every summer.", exampleTranslation: "Multidões de turistas visitam a cidade todo verão." },
+      { label: "Diferença", text: "hoard = tesouro guardado, estoque. Soa igual a horde." },
+    ],
   },
   {
     term: "huge",

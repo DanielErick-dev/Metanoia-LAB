@@ -374,6 +374,7 @@ export const entries: VocabEntry[] = [
       { label: "Expressão", text: "last time = última vez.", example: "When was the last time you saw him?", exampleTranslation: "Quando foi a última vez que você o viu?" },
       { label: "Expressão", text: "one more time = mais uma vez, só mais uma.", example: "Can you play it one more time?", exampleTranslation: "Você pode tocar só mais uma vez?" },
       { label: "Expressão", text: "at times = às vezes (mais formal que sometimes).", example: "At times, the work is really hard.", exampleTranslation: "Às vezes o trabalho é bem difícil." },
+      { label: "Diferença", text: "time não é time de futebol. Time (equipe) é team.", example: "Our team won the game.", exampleTranslation: "O nosso time ganhou o jogo." },
     ],
   },
   {
@@ -563,6 +564,16 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "O firewall bloqueia tráfego de entrada.",
     more: [
       { label: "Outro sentido", text: "trânsito.", example: "I’m stuck in traffic.", exampleTranslation: "Estou preso no trânsito." },
+    ],
+  },
+  {
+    term: "trainee",
+    translation: "aprendiz, pessoa em treinamento",
+    example: "She's a trainee at the bank.",
+    exampleTranslation: "Ela é trainee no banco.",
+    more: [
+      { label: "Diferença", text: "Não é treinador. Treinador é coach ou trainer." },
+      { label: "Diferença", text: "Estagiário (estudante fazendo estágio) é intern.", example: "He's working as an intern this summer.", exampleTranslation: "Ele tá trabalhando como estagiário neste verão." },
     ],
   },
   {

@@ -2,12 +2,33 @@ import { VocabEntry } from "@/lib/types/topic";
 
 export const entries: VocabEntry[] = [
   {
+    term: "fabric",
+    translation: "tecido, pano",
+    example: "This shirt is made of a soft fabric.",
+    exampleTranslation: "Essa camisa é feita de um tecido macio.",
+    more: [
+      { label: "Diferença", text: "Não é fábrica. Fábrica é factory." },
+      { label: "Expressão", text: "the fabric of society = a estrutura da sociedade.", example: "Corruption damages the fabric of society.", exampleTranslation: "A corrupção prejudica a estrutura da sociedade." },
+    ],
+  },
+  {
     term: "factory",
     translation: "fábrica",
     example: "The factory shut down last year.",
     exampleTranslation: "A fábrica fechou ano passado.",
     more: [
       { label: "Em tecnologia", text: "factory = padrão de projeto que cria objetos.", example: "Use a factory to create the database connection.", exampleTranslation: "Usa uma factory pra criar a conexão com o banco." },
+    ],
+  },
+  {
+    term: "faculty",
+    translation: "corpo docente (os professores de uma universidade)",
+    example: "The faculty voted on the new rules.",
+    exampleTranslation: "Os professores votaram as novas regras.",
+    more: [
+      { label: "Diferença", text: "Não é faculdade. Faculdade é college ou university." },
+      { label: "Outro sentido", british: true, text: "divisão de uma universidade.", example: "She teaches at the Faculty of Law.", exampleTranslation: "Ela dá aula na Faculdade de Direito." },
+      { label: "Outro sentido", text: "faculdade mental, capacidade.", example: "At ninety, he still had all his faculties.", exampleTranslation: "Aos noventa anos, ele ainda tinha todas as faculdades mentais." },
     ],
   },
   {

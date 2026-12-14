@@ -291,4 +291,13 @@ export const entries: VocabEntry[] = [
     example: "Too much sun exposure is bad for your skin.",
     exampleTranslation: "Exposição demais ao sol faz mal pra pele.",
   },
+  {
+    term: "exquisite",
+    translation: "requintado, primoroso, de uma beleza delicada",
+    example: "The hotel has an exquisite view of the sea.",
+    exampleTranslation: "O hotel tem uma vista primorosa do mar.",
+    more: [
+      { label: "Diferença", text: "Não é esquisito. Esquisito é weird ou strange.", example: "That guy is a bit weird.", exampleTranslation: "Aquele cara é meio esquisito." },
+    ],
+  },
 ];

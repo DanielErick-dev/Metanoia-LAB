@@ -40,6 +40,7 @@ import { inglesAeroporto } from "./ingles/vocabulario/aeroporto";
 import { inglesFarmacia } from "./ingles/vocabulario/farmacia";
 import { inglesXadrez } from "./ingles/vocabulario/xadrez";
 import { inglesVezesFrequencia } from "./ingles/vocabulario/vezes-frequencia";
+import { inglesFalsosCognatos } from "./ingles/vocabulario/falsos-cognatos";
 import { someAnyNo } from "./ingles/gramatica/some-any-no";
 import { inglesPresentPerfectContinuous } from "./ingles/gramatica/present-perfect-continuous";
 import { inglesFaltar } from "./ingles/gramatica/faltar";
@@ -100,6 +101,7 @@ const allTopics: TopicData[] = [
   inglesFarmacia,
   inglesXadrez,
   inglesVezesFrequencia,
+  inglesFalsosCognatos,
   pytestDjangoConfiguracao,
   pytestDjangoMarcacaoDb,
   pytestDjangoParametroDb,

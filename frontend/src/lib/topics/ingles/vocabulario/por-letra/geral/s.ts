@@ -206,6 +206,27 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "sensible",
+    translation: "sensato, ajuizado, prático",
+    example: "That's a sensible decision.",
+    exampleTranslation: "Essa é uma decisão sensata.",
+    more: [
+      { label: "Diferença", text: "Não é sensível. Sensível é sensitive." },
+      { label: "Exemplo", example: "Wear sensible shoes, we'll walk a lot.", exampleTranslation: "Usa um sapato confortável, a gente vai andar muito." },
+    ],
+  },
+  {
+    term: "sensitive",
+    translation: "sensível",
+    example: "My teeth are sensitive to cold.",
+    exampleTranslation: "Meus dentes são sensíveis ao frio.",
+    more: [
+      { label: "Exemplo", example: "He's very sensitive about his weight.", exampleTranslation: "Ele é muito sensível quando o assunto é o peso dele." },
+      { label: "Outro sentido", text: "sigiloso, delicado (informação, assunto).", example: "Don't log sensitive data like passwords.", exampleTranslation: "Não grave dados sensíveis como senhas no log." },
+      { label: "Diferença", text: "sensible = sensato." },
+    ],
+  },
+  {
     term: "server",
     translation: "servidor",
     example: "The server may crash, or worse, lose data.",
@@ -854,6 +875,15 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Ela tem fortes habilidades de liderança.",
     more: [
       { label: "Forma", text: "Comparativo: stronger.", example: "After the surgery, she came back stronger than ever.", exampleTranslation: "Depois da cirurgia, ela voltou mais forte do que nunca." },
+    ],
+  },
+  {
+    term: "student",
+    translation: "aluno, estudante",
+    example: "She's a student at the university.",
+    exampleTranslation: "Ela é estudante na universidade.",
+    more: [
+      { label: "Expressão", text: "student body = corpo estudantil, todos os alunos.", example: "The student body voted for a new president.", exampleTranslation: "Os alunos elegeram um novo presidente do grêmio." },
     ],
   },
   {

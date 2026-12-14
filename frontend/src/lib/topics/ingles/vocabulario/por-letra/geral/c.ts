@@ -286,6 +286,12 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "citadel",
+    translation: "cidadela, fortaleza",
+    example: "The soldiers retreated to the citadel.",
+    exampleTranslation: "Os soldados recuaram pra cidadela.",
+  },
+  {
     term: "class",
     translation: "aula; turma; classe",
     example: "I'm looking forward to my English class tomorrow.",
@@ -338,6 +344,18 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Limpe a mesa com um pano úmido.",
   },
   {
+    term: "coach",
+    translation: "treinador, técnico (de equipe)",
+    example: "The coach changed the strategy.",
+    exampleTranslation: "O técnico mudou a estratégia.",
+    more: [
+      { label: "Expressão", text: "life coach = mentor, coach de vida.", example: "She hired a life coach to change careers.", exampleTranslation: "Ela contratou uma coach de vida pra mudar de carreira." },
+      { label: "Outro sentido", british: true, text: "ônibus de viagem.", example: "We took a coach to London.", exampleTranslation: "A gente pegou um ônibus pra Londres." },
+      { label: "Verbo", text: "coach = treinar (um time, uma pessoa).", example: "He coaches the school team.", exampleTranslation: "Ele treina o time da escola." },
+      { label: "Diferença", text: "Treinador de academia é personal trainer." },
+    ],
+  },
+  {
     term: "code",
     translation: "código",
     example: "Security experts vetted the code.",
@@ -371,6 +389,16 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Coloca a jaqueta, tá frio.",
     more: [
       { label: "Substantivo", text: "cold = resfriado.", example: "I caught a cold.", exampleTranslation: "Peguei um resfriado." },
+    ],
+  },
+  {
+    term: "college",
+    translation: "faculdade",
+    example: "She's in her second year of college.",
+    exampleTranslation: "Ela tá no segundo ano da faculdade.",
+    more: [
+      { label: "Diferença", text: "college = faculdade; colégio = school, high school.", example: "My brother is still in high school.", exampleTranslation: "Meu irmão ainda tá no colégio." },
+      { label: "Outro sentido", british: true, text: "instituição pra quem tem 16 a 18 anos ou curso técnico, antes da universidade.", example: "He's studying mechanics at a local college.", exampleTranslation: "Ele estuda mecânica numa escola técnica da cidade." },
     ],
   },
   {

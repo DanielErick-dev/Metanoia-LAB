@@ -146,6 +146,16 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "prescribe", past: "prescribed", participle: "prescribed", irregular: false },
   },
   {
+    term: "pretend",
+    translation: "fingir",
+    example: "He pretended to be asleep.",
+    exampleTranslation: "Ele fingiu que tava dormindo.",
+    conjugation: { base: "pretend", past: "pretended", participle: "pretended", irregular: false },
+    more: [
+      { label: "Diferença", text: "Não é pretender. Pretender é intend ou plan.", example: "I intend to travel next year.", exampleTranslation: "Pretendo viajar ano que vem." },
+    ],
+  },
+  {
     term: "prevail",
     translation: "prevalecer, vencer",
     example: "Justice prevails.",
@@ -216,6 +226,31 @@ export const entries: VocabEntry[] = [
     example: "The hotel provides free towels.",
     exampleTranslation: "O hotel fornece toalhas de graça.",
     conjugation: { base: "provide", past: "provided", participle: "provided", irregular: false },
+  },
+  {
+    term: "pull",
+    translation: "puxar",
+    example: "Pull the door to open it.",
+    exampleTranslation: "Puxa a porta pra abrir.",
+    conjugation: { base: "pull", past: "pulled", participle: "pulled", irregular: false },
+    more: [
+      { label: "Diferença", text: "pull = puxar; push = empurrar. Nas portas: PULL = puxe, PUSH = empurre." },
+      { label: "Phrasal verb", text: "pull over = encostar o carro.", example: "The police told him to pull over.", exampleTranslation: "A polícia mandou ele encostar o carro." },
+      { label: "Em tecnologia", text: "git pull = puxar as mudanças do repositório remoto.", example: "Run git pull before you start working.", exampleTranslation: "Roda git pull antes de começar a trabalhar." },
+    ],
+  },
+  {
+    term: "push",
+    translation: "empurrar; apertar (botão)",
+    example: "Push the door, don't pull it.",
+    exampleTranslation: "Empurra a porta, não puxa.",
+    conjugation: { base: "push", past: "pushed", participle: "pushed", irregular: false },
+    more: [
+      { label: "Diferença", text: "Não é puxar. Puxar é pull." },
+      { label: "Outro sentido", text: "apertar (botão).", example: "Push the button to call the elevator.", exampleTranslation: "Aperta o botão pra chamar o elevador." },
+      { label: "Outro sentido", text: "pressionar, insistir com alguém.", example: "Don't push him, he needs time.", exampleTranslation: "Não pressiona ele, ele precisa de tempo." },
+      { label: "Em tecnologia", text: "git push = enviar os commits pro repositório remoto.", example: "Don't push to main without a review.", exampleTranslation: "Não dá push na main sem revisão." },
+    ],
   },
   {
     term: "put",

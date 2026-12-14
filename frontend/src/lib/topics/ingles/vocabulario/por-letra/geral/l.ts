@@ -205,6 +205,15 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "library",
+    translation: "biblioteca",
+    example: "I borrowed this book from the library.",
+    exampleTranslation: "Peguei esse livro emprestado na biblioteca.",
+    more: [
+      { label: "Diferença", text: "library = biblioteca; livraria = bookstore.", example: "I bought it at a bookstore downtown.", exampleTranslation: "Comprei numa livraria no centro." },
+    ],
+  },
+  {
     term: "light",
     translation: "luz / leve; acender",
     example: "Turn on the lights, please.",
@@ -312,5 +321,8 @@ export const entries: VocabEntry[] = [
     translation: "almoço",
     example: "Let's have lunch together.",
     exampleTranslation: "Vamos almoçar juntos.",
+    more: [
+      { label: "Diferença", text: "Não é lanche. Lanche é snack.", example: "I had a quick snack before the meeting.", exampleTranslation: "Comi um lanche rápido antes da reunião." },
+    ],
   },
 ];

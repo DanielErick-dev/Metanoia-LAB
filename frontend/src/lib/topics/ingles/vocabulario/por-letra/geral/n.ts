@@ -169,6 +169,17 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "novel",
+    translation: "romance (livro)",
+    example: "She's reading a novel by Jane Austen.",
+    exampleTranslation: "Ela tá lendo um romance da Jane Austen.",
+    more: [
+      { label: "Diferença", text: "Não é novela. Novela de TV é soap opera.", example: "My grandma watches a soap opera every night.", exampleTranslation: "Minha avó assiste novela toda noite." },
+      { label: "Adjetivo", text: "novel = novo, inovador, original.", example: "They came up with a novel solution.", exampleTranslation: "Eles chegaram numa solução inovadora." },
+      { label: "Substantivo", text: "novelist = romancista, escritor de romances." },
+    ],
+  },
+  {
     term: "now",
     translation: "agora",
     example: "I'm heading out now, see you later!",
