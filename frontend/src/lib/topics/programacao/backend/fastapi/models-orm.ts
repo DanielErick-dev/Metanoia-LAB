@@ -3,7 +3,7 @@ import { TopicData } from "@/lib/types/topic";
 export const fastapiModelsOrm: TopicData = {
   slug: "models-orm-banco-de-dados",
   title: "Capítulo 7 — Conectando o FastAPI ao banco de dados",
-  subtitle: "Saindo da lista em memória: o que é um ORM, as partes do SQLAlchemy (Core, ORM, engine e session), a diferença entre model e schema, o nosso primeiro model de missões, o primeiro teste gravando e lendo direto do banco e a configuração do Alembic com a primeira migração",
+  subtitle: "Saindo da lista em memória: o que é um ORM, as partes do SQLAlchemy (Core, ORM, engine e session), a diferença entre model e schema, o nosso primeiro model de missões, o primeiro teste gravando e lendo direto do banco e a configuração do Alembic com a primeira migração, revisada e aplicada no banco",
   categorySlug: "fastapi",
   accent: "#009688",
   status: "em-construcao",
@@ -24,11 +24,13 @@ export const fastapiModelsOrm: TopicData = {
       "Entender o caminho do model até o banco com a analogia do restaurante",
       "Criar a fixture session com um banco SQLite em memória",
       "Testar a criação e a busca de uma missão direto no banco",
-      "Criar o Settings com a URL do banco",
+      "Instalar o pydantic-settings e criar o Settings com a URL do banco",
       "Entender o que é o Alembic e para que servem as migrações",
       "Inicializar o Alembic e conhecer os arquivos gerados",
       "Ligar o env.py ao table_registry e ao Settings",
       "Gerar a primeira migração com o autogenerate",
+      "Entender o que o --autogenerate compara e por que revisar a migração",
+      "Aplicar a migração com o alembic upgrade head",
     ],
   },
   sections: [
@@ -305,7 +307,21 @@ def test_create_mission(session):
     },
     {
       heading: "Configurando o banco com o Alembic",
-      body: "Agora que validamos que os testes rodam, vamos iniciar as configurações do ambiente do banco de dados juntamente com o Alembic (explico já já o que ele é). Primeiro criamos, dentro do nosso diretório principal (app), um arquivo de configuração settings.py:",
+      body: "Agora que validamos que os testes rodam, vamos iniciar as configurações do ambiente do banco de dados juntamente com o Alembic (explico já já o que ele é). Primeiro instalamos o pydantic-settings, a lib que vamos usar no nosso arquivo de configuração:",
+      code: `uv add pydantic-settings`,
+      language: "bash",
+    },
+    {
+      heading: "Hífen na instalação, underline na importação",
+      body: "Na instalação o nome do pacote é com hífen (pydantic-settings), que é o nome oficial dele no PyPI. Na importação é com underline (pydantic_settings), porque o Python não aceita hífen em nome de módulo. Então: uv add pydantic-settings para instalar e from pydantic_settings import BaseSettings no código.",
+    },
+    {
+      heading: "Por que instalar se ele já veio junto?",
+      body: "O pydantic-settings já veio instalado junto com o fastapi[standard], lá do capítulo 2, então o import funcionaria mesmo sem esse passo. O problema é que ele está no projeto só porque o fastapi[standard] precisa dele. Se em uma versão futura o fastapi[standard] deixar de depender do pydantic-settings, ele some do ambiente na próxima atualização e o nosso import quebra por não encontrá-lo. Instalando direto, ele passa a ser uma dependência nossa, listada no pyproject.toml, e continua lá independentemente do que o FastAPI fizer.",
+    },
+    {
+      heading: "O arquivo app/settings.py",
+      body: "Agora criamos o arquivo de configuração app/settings.py:",
       code: `from pydantic_settings import BaseSettings
 
 
@@ -397,6 +413,10 @@ target_metadata = table_registry.metadata`,
       language: "bash",
     },
     {
+      heading: "A importância do --autogenerate",
+      body: "O --autogenerate faz uma comparação entre o metadata e as tabelas atuais do banco de dados. O metadata é a planta da despensa: o desenho de como as prateleiras devem ficar, montado a partir dos nossos models e entregue ao Alembic no target_metadata do env.py. As tabelas atuais do banco são a despensa como ela está hoje, de verdade. O engenheiro de reforma (o Alembic) coloca a planta do lado da despensa, vê o que está diferente e anota na migração só o que precisa mudar. Como o nosso banco ainda está vazio, a diferença é a tabela missions inteira.\n\nSem o --autogenerate, o Alembic gera o arquivo de migração com o upgrade e o downgrade vazios, e nós mesmos teríamos que escrever cada comando na mão.",
+    },
+    {
       heading: "O arquivo de migração",
       body: "Com esse comando, o Alembic gera um arquivo de migração dentro da pasta versions, algo como:",
       code: `"""create missions table
@@ -451,8 +471,57 @@ def downgrade() -> None:
       body: "Observe que o Alembic descreve exatamente o que ele capturou e o que pretende fazer nessa migração. Essa migração ainda não altera nada no banco de dados, apenas prepara: é uma revisão geral, por isso o comando revision.",
     },
     {
+      heading: "O please adjust!",
+      body: "Repare no comentário que o Alembic deixa no upgrade e no downgrade: commands auto generated by Alembic - please adjust! (comandos gerados automaticamente pelo Alembic, por favor ajuste!). O autogenerate nem sempre é perfeito: ele só enxerga a diferença entre a planta e a despensa, não a intenção por trás dela. Por isso é sempre bom revisar a migração antes de sair aplicando, para evitar perda de dados.",
+    },
+    {
+      heading: "Exemplo: renomear uma coluna",
+      body: "Imagine que a nossa tabela missions já está em produção, com várias missões cadastradas, e tem uma coluna opcional description. Decidimos renomeá-la para details no model e rodamos o autogenerate. O Alembic compara a planta com a despensa e vê uma coluna description que não existe mais na planta e uma coluna details que não existe no banco. Ele não tem como saber que é a mesma coluna com outro nome, então gera isto:",
+      code: `def upgrade() -> None:
+    op.add_column('missions', sa.Column('details', sa.String(), nullable=True))
+    op.drop_column('missions', 'description')`,
+      language: "python",
+      notes: [
+        { line: 2, text: "Cria uma coluna details nova e vazia." },
+        { line: 3, text: "Apaga a coluna description inteira, junto com todas as descrições já cadastradas." },
+      ],
+    },
+    {
+      heading: "Corrigindo a migração antes de aplicar",
+      body: "Se aplicássemos essa migração sem revisar, todas as descrições cadastradas seriam perdidas: a coluna antiga é apagada e a nova nasce vazia. Na revisão, trocamos os dois comandos por um único que só renomeia a coluna, mantendo os dados (e ajustamos o downgrade para fazer o caminho de volta):",
+      code: `def upgrade() -> None:
+    op.alter_column('missions', 'description', new_column_name='details')
+
+
+def downgrade() -> None:
+    op.alter_column('missions', 'details', new_column_name='description')`,
+      language: "python",
+      notes: [
+        { line: 2, text: "Renomeia a coluna description para details, sem tocar nos dados." },
+        { line: 6, text: "O caminho de volta: renomeia details para description de novo." },
+      ],
+    },
+    {
       heading: "O database.db",
       body: "Observe que agora também foi criado o arquivo database.db: ao rodar o comando e verificar que o arquivo não existe, o SQLite já o cria automaticamente, colocando dentro do banco a tabela alembic_version (ainda vazia) para os próximos passos.",
+    },
+    {
+      heading: "Aplicando a migração",
+      body: "Agora que temos nossas migrações prontas e já devidamente revisadas, vamos aplicar essas migrações com o seguinte comando (o head é a migração mais recente, então ele aplica todas as que ainda não foram aplicadas, até a última):",
+      code: `uv run alembic upgrade head`,
+      language: "bash",
+    },
+    {
+      heading: "A saída do upgrade",
+      body: "A saída será algo como:",
+      code: `INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> c05d5d3d7129, create missions table`,
+      language: "text",
+      notes: [
+        { line: 1, text: "O Alembic identificou que o banco é um SQLite." },
+        { line: 3, text: "Nada antes da seta: o banco saiu do zero para a migração c05d5d3d7129, que cria a tabela missions. A partir daqui a tabela missions existe no database.db e a alembic_version guarda o ID dessa migração, para o Alembic saber em que ponto o banco está." },
+      ],
     },
   ],
   relatedSlugs: [],
