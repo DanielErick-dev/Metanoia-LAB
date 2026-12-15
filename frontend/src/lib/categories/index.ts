@@ -50,6 +50,13 @@ const allCategories: CategoryData[] = [
     image: "/images/ingles.jpg",
   },
   {
+    slug: "japones",
+    title: "Japonês",
+    subtitle: "Palavras e frases que fui aprendendo, com áudio",
+    accent: "#f87171",
+    status: "em-construcao",
+  },
+  {
     slug: "programacao",
     title: "Programação",
     subtitle: "Ferramentas, boas práticas e ecossistema de desenvolvimento",

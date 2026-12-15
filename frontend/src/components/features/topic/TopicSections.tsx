@@ -46,7 +46,16 @@ function summaryLabel(entry: VocabEntry): string {
 }
 
 function expressionMatches(entry: ExpressionEntry, query: string): boolean {
-  return [entry.phrase, entry.translation, entry.explanation, entry.example, entry.exampleTranslation]
+  return [
+    entry.phrase,
+    entry.native,
+    entry.translation,
+    entry.explanation,
+    entry.example,
+    entry.exampleNative,
+    entry.exampleTranslation,
+    ...(entry.variants ?? []).flatMap((variant) => [variant.phrase, variant.native, variant.translation]),
+  ]
     .filter((value): value is string => Boolean(value))
     .some((text) => normalize(text).includes(query));
 }
@@ -380,6 +389,11 @@ export function TopicSections({ sections, accent }: TopicSectionsProps) {
                       >
                         {entry.phrase}
                       </span>
+                      {entry.native && (
+                        <span lang="ja" className="text-stone-400">
+                          {entry.native}
+                        </span>
+                      )}
                       <SpeakButton text={entry.phrase} accent={accent} />
                       <span className="text-sm" style={{ color: accent }}>
                         {entry.translation}
@@ -399,10 +413,33 @@ export function TopicSections({ sections, accent }: TopicSectionsProps) {
                           <span>“{entry.example}”</span>
                           <SpeakButton text={entry.example} accent={accent} />
                         </p>
+                        {entry.exampleNative && (
+                          <p lang="ja" className="text-sm text-stone-400 mt-1">
+                            {entry.exampleNative}
+                          </p>
+                        )}
                         {entry.exampleTranslation && (
                           <p className="text-sm text-stone-500 mt-1">{entry.exampleTranslation}</p>
                         )}
                       </div>
+                    )}
+                    {entry.variants && entry.variants.length > 0 && (
+                      <ul className="mt-4 space-y-2">
+                        {entry.variants.map((variant) => (
+                          <li key={variant.phrase} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+                            <span className="text-stone-200" style={{ fontFamily: "var(--font-lora), Georgia, serif" }}>
+                              {variant.phrase}
+                            </span>
+                            {variant.native && (
+                              <span lang="ja" className="text-stone-400">
+                                {variant.native}
+                              </span>
+                            )}
+                            <SpeakButton text={variant.phrase} accent={accent} />
+                            <span className="text-stone-500">{variant.translation}</span>
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
                 ))}

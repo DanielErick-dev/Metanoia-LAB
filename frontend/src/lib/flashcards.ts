@@ -3,9 +3,11 @@ import { TopicData } from "./types/topic";
 export interface Flashcard {
   id: string;
   front: string;
+  native?: string;
   translation: string;
   note?: string;
   example?: string;
+  exampleNative?: string;
   exampleTranslation?: string;
   group?: string;
   verb?: boolean;
@@ -49,9 +51,11 @@ export function getFlashcardsForTopic(topic: TopicData): Flashcard[] {
       cards.push({
         id: slugifyId(entry.phrase),
         front: entry.phrase,
+        native: entry.native,
         translation: entry.translation,
         note: entry.explanation,
         example: entry.example,
+        exampleNative: entry.exampleNative,
         exampleTranslation: entry.exampleTranslation,
         group: section.heading,
       });

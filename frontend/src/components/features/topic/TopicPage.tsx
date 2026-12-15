@@ -264,6 +264,20 @@ export function TopicPage({ topic, relatedTopics }: TopicPageProps) {
             )}
 
             <TopicSections sections={topic.sections} accent={topic.accent} />
+
+            {topic.audioCredit && (
+              <p className="text-xs text-stone-500" style={{ fontFamily: "var(--font-dm-sans), sans-serif" }}>
+                Voz dos áudios:{" "}
+                <a
+                  href={topic.audioCredit.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 hover:text-stone-300 transition-colors"
+                >
+                  {topic.audioCredit.text}
+                </a>
+              </p>
+            )}
           </article>
 
           <aside

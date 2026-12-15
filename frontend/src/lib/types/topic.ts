@@ -41,12 +41,21 @@ export interface VocabEntry {
   more?: VocabMore[];
 }
 
+export interface ExpressionVariant {
+  phrase: string;
+  native?: string;
+  translation: string;
+}
+
 export interface ExpressionEntry {
   phrase: string;
+  native?: string;
   translation: string;
   explanation?: string;
   example?: string;
+  exampleNative?: string;
   exampleTranslation?: string;
+  variants?: ExpressionVariant[];
 }
 
 export interface LineupExample {
@@ -173,6 +182,7 @@ export interface TopicData {
   objectives?: TopicObjectives;
   sections: TopicSection[];
   relatedSlugs: string[];
+  audioCredit?: TopicLink;
   slides?: Slide[];
   status?: "em-breve" | "em-construcao";
   scene?: "kitchen" | "church" | "chess" | "airport" | "pharmacy";

@@ -4,7 +4,7 @@ import { CSSProperties, FormEvent, useCallback, useEffect, useMemo, useRef, useS
 import { Check, Flame, Image as ImageIcon, Keyboard, Layers, ListChecks, Volume2, VolumeX, X } from "lucide-react";
 import { Flashcard } from "@/lib/flashcards";
 import { TopicData } from "@/lib/types/topic";
-import { speak } from "@/lib/speak";
+import { speak, stopSpeaking } from "@/lib/speak";
 import { AnswerVerdict, checkAnswer } from "@/lib/answer-match";
 import { normalize } from "@/lib/text-match";
 import { SCENES, SceneConfig, sceneObjectFor } from "@/components/features/scenes/scenes";
@@ -234,8 +234,10 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     setAutoAudio(next);
     writeStorage(AUDIO_KEY, next);
     if (next && started && !finished && current && hard === revealed) speak(current.card.front);
-    if (!next && typeof window !== "undefined") window.speechSynthesis?.cancel();
+    if (!next) stopSpeaking();
   }
+
+  const language = cards.some((card) => card.native) ? "japonês" : "inglês";
 
   function expectedOf(card: Flashcard): string {
     return hard ? card.front : card.translation;
@@ -361,7 +363,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
   }
 
   function handleExit() {
-    window.speechSynthesis?.cancel();
+    stopSpeaking();
     if (Object.keys(firstTry).length > 0) {
       saveSession(firstTry);
       setFinished(true);
@@ -427,14 +429,14 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
       {
         id: "easy",
         label: "Fácil",
-        hint: sceneConfig ? "Palavra em inglês com a imagem; opções em português" : "Palavra em inglês, opções em português",
+        hint: sceneConfig ? "Palavra em inglês com a imagem; opções em português" : `Palavra em ${language}, opções em português`,
       },
       {
         id: "hard",
         label: "Difícil",
         hint: sceneConfig
           ? "Só a imagem da cena; opções em inglês parecidas entre si"
-          : "Só a tradução; opções em inglês parecidas entre si",
+          : `Só a tradução; opções em ${language} parecidas entre si`,
       },
     ];
     return (
@@ -728,7 +730,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
               </div>
             ) : hard ? (
               <div className={styles.rise}>
-                <p className="text-xs tracking-widest uppercase text-stone-500 mb-2">Em inglês</p>
+                <p className="text-xs tracking-widest uppercase text-stone-500 mb-2">Em {language}</p>
                 <p className="text-2xl sm:text-3xl text-stone-100 break-words" style={SERIF}>
                   {card.translation}
                 </p>
@@ -759,6 +761,11 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                     {card.translation}
                   </p>
                 )}
+                {card.native && (
+                  <p lang="ja" className="text-lg text-stone-300">
+                    {card.native}
+                  </p>
+                )}
                 {card.note && <p className="text-sm text-stone-500 leading-relaxed">{card.note}</p>}
                 {card.example && (
                   <div className="pl-4 border-l-2 text-left" style={{ borderColor: `${accent}50` }}>
@@ -766,6 +773,11 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                       <span>“{card.example}”</span>
                       <SpeakButton text={card.example} accent={accent} />
                     </p>
+                    {card.exampleNative && (
+                      <p lang="ja" className="text-sm text-stone-400 mt-1">
+                        {card.exampleNative}
+                      </p>
+                    )}
                     {card.exampleTranslation && <p className="text-sm text-stone-500 mt-1">{card.exampleTranslation}</p>}
                   </div>
                 )}
@@ -851,7 +863,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                     value={typed}
                     onChange={(e) => setTyped(e.target.value)}
                     disabled={answer !== null}
-                    placeholder={hard ? "Palavra em inglês" : "Tradução em português"}
+                    placeholder={hard ? `Palavra em ${language}` : "Tradução em português"}
                     autoComplete="off"
                     autoCapitalize="off"
                     spellCheck={false}

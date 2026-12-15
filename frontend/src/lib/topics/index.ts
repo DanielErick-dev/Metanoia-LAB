@@ -49,6 +49,7 @@ import { inglesDicasPodcasts } from "./ingles/dicas/podcasts";
 import { inglesSituacaoCafeteria } from "./ingles/situacoes/cafeteria";
 import { inglesSituacaoAeroportoCheckIn } from "./ingles/situacoes/aeroporto-check-in";
 import { inglesSituacaoCidade } from "./ingles/situacoes/cidade";
+import { japonesPrimeirasPalavras } from "./japones/primeiras-palavras";
 import { designingWebApisCap1 } from "./resenhas/designing-web-apis/o-que-e-uma-api";
 import { designingWebApisCap2 } from "./resenhas/designing-web-apis/paradigmas";
 import { designingWebApisCap3 } from "./resenhas/designing-web-apis/seguranca";
@@ -114,6 +115,7 @@ const allTopics: TopicData[] = [
   inglesSituacaoCidade,
   inglesSituacaoCafeteria,
   inglesSituacaoAeroportoCheckIn,
+  japonesPrimeirasPalavras,
   designingWebApisCap1,
   designingWebApisCap2,
   designingWebApisCap3,

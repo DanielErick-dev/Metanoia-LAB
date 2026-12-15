@@ -1,3 +1,5 @@
+import { japaneseAudios } from "./japanese-audio";
+
 interface SpeakHandlers {
   onStart?: () => void;
   onEnd?: () => void;
@@ -24,14 +26,39 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
   return PREFERRED_VOICES.map((name) => voices.find((voice) => voice.name.includes(name))).find(Boolean) ?? voices[0];
 }
 
+let currentAudio: HTMLAudioElement | null = null;
+
+function stopAudio() {
+  currentAudio?.pause();
+  currentAudio = null;
+}
+
 export function speak(text: string, handlers: SpeakHandlers = {}) {
+  stopSpeaking();
+  const japanese = japaneseAudios.get(text);
+  if (!japanese) {
+    synthesize(text, "en-US", handlers);
+    return;
+  }
+  const audio = new Audio(japanese.url);
+  currentAudio = audio;
+  audio.onplay = () => handlers.onStart?.();
+  audio.onended = () => handlers.onEnd?.();
+  audio.play().catch(() => {
+    if (currentAudio !== audio) return;
+    currentAudio = null;
+    synthesize(japanese.text, "ja-JP", handlers);
+  });
+}
+
+function synthesize(text: string, lang: "en-US" | "ja-JP", handlers: SpeakHandlers) {
   if (typeof window === "undefined" || !window.speechSynthesis) {
     handlers.onEnd?.();
     return;
   }
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-US";
-  const voice = pickVoice();
+  utterance.lang = lang;
+  const voice = lang === "en-US" ? pickVoice() : window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("ja"));
   if (voice) utterance.voice = voice;
   utterance.onstart = () => handlers.onStart?.();
   utterance.onend = () => handlers.onEnd?.();
@@ -41,5 +68,6 @@ export function speak(text: string, handlers: SpeakHandlers = {}) {
 }
 
 export function stopSpeaking() {
+  stopAudio();
   if (typeof window !== "undefined") window.speechSynthesis?.cancel();
 }
