@@ -3,7 +3,7 @@ import { TopicData } from "@/lib/types/topic";
 export const fastapiModelsOrm: TopicData = {
   slug: "models-orm-banco-de-dados",
   title: "Capítulo 7 — Conectando o FastAPI ao banco de dados",
-  subtitle: "Saindo da lista em memória: o que é um ORM, as partes do SQLAlchemy (Core, ORM, engine e session), a diferença entre model e schema, o nosso primeiro model de missões, o primeiro teste gravando e lendo direto do banco e a configuração do Alembic com a primeira migração, revisada e aplicada no banco",
+  subtitle: "Saindo da lista em memória: o que é um ORM, as partes do SQLAlchemy (Core, ORM, engine e session), a diferença entre model e schema, o nosso primeiro model de missões, o primeiro teste gravando e lendo direto do banco e a configuração do Alembic com a primeira migração, revisada e aplicada no banco, e um campo novo numa tabela que já tem dados",
   categorySlug: "fastapi",
   accent: "#009688",
   status: "em-construcao",
@@ -31,6 +31,9 @@ export const fastapiModelsOrm: TopicData = {
       "Gerar a primeira migração com o autogenerate",
       "Entender o que o --autogenerate compara e por que revisar a migração",
       "Aplicar a migração com o alembic upgrade head",
+      "Adicionar um campo obrigatório numa tabela que já tem dados",
+      "Entender a diferença entre o default e o server_default",
+      "Conferir a versão do banco com o alembic current",
     ],
   },
   sections: [
@@ -522,6 +525,108 @@ INFO  [alembic.runtime.migration] Running upgrade  -> c05d5d3d7129, create missi
         { line: 1, text: "O Alembic identificou que o banco é um SQLite." },
         { line: 3, text: "Nada antes da seta: o banco saiu do zero para a migração c05d5d3d7129, que cria a tabela missions. A partir daqui a tabela missions existe no database.db e a alembic_version guarda o ID dessa migração, para o Alembic saber em que ponto o banco está." },
       ],
+    },
+    {
+      heading: "Alterando uma tabela que já tem dados",
+      body: "Imagine que já possuímos um banco de dados em produção, nossas tabelas já têm várias informações e eu quero colocar um campo obrigatório em uma delas. Como faríamos? Vamos lá.",
+    },
+    {
+      heading: "Começando pelo schema",
+      body: "Eu gosto primeiramente de começar ajustando o meu schema. Usando como exemplo as missões, eu adiciono o campo coin para moedas, sendo do tipo inteiro com default 1, obrigatoriamente maior ou igual a 1 e no máximo 2000:",
+      code: `class CreateMission(BaseModel):
+    title: str = Field(min_length=5, max_length=50)
+    reward: float = Field(gt=0)
+    difficulty: int = Field(default=1, ge=1, le=5)
+    coin: int = Field(default=1, ge=1, le=2000)`,
+      language: "python",
+    },
+    {
+      heading: "O campo novo no model",
+      body: "Agora alteramos o nosso app/models.py, que é o que o Alembic realmente vai olhar na hora de gerar as migrações:",
+      code: `@table_registry.mapped_as_dataclass()
+class Mission:
+    __tablename__ = 'missions'
+
+    id: Mapped[int] = mapped_column(init=False, primary_key=True)
+    title: Mapped[str] = mapped_column(unique=True)
+    reward: Mapped[float]
+    difficulty: Mapped[int] = mapped_column(default=1)
+    coin: Mapped[int] = mapped_column(default=1, server_default='1')
+    created_at: Mapped[datetime] = mapped_column(init=False, server_default=func.now())`,
+      language: "python",
+      notes: [
+        { line: 9, text: "O campo novo. O default=1 age no Python e o server_default='1' age no banco de dados." },
+      ],
+    },
+    {
+      heading: "Por que o server_default vai como texto?",
+      body: "Observe um detalhe interessante: coloquei o default como 1, mas preciso colocar também o server_default como '1'. Ele vai como texto porque é escrito dentro do comando SQL (DEFAULT '1'), e quem converte para número é o próprio banco, já que a coluna é INTEGER.",
+    },
+    {
+      heading: "Por que precisamos do server_default?",
+      body: "A necessidade do server_default existe porque em produção já teríamos missões cadastradas: com qual valor o campo coin ficaria nelas? O default do model só age no Python, quando alguém cria um Mission(...) sem passar coin, e as missões antigas não passam mais por ali. Com o server_default, essas missões recebem automaticamente coin como 1, e fica a nosso critério alterar futuramente.\n\nO difficulty, por sua vez, não precisou disso porque nasceu junto com a tabela, quando não havia nenhuma linha antiga. Sem o server_default, numa tabela com dados, o upgrade quebra com:",
+      code: `sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) Cannot add a NOT NULL column with default value NULL
+[SQL: ALTER TABLE missions ADD COLUMN coin INTEGER NOT NULL]`,
+      language: "text",
+    },
+    {
+      heading: "Gerando a migração do campo novo",
+      body: "Agora podemos gerar a migração, que vai aparecer como um arquivo novo dentro da pasta versions:",
+      code: `uv run alembic revision --autogenerate -m "add coin field to missions"`,
+      language: "bash",
+    },
+    {
+      heading: "Revisando a migração",
+      body: "Revise e verifique se na função upgrade consta o server_default='1'. Confira também se o down_revision aponta para a migração anterior:",
+      code: `revision: str = '8827066e5857'
+down_revision: Union[str, Sequence[str], None] = 'c05d5d3d7129'
+
+
+def upgrade() -> None:
+    op.add_column('missions', sa.Column('coin', sa.Integer(), server_default='1', nullable=False))
+
+
+def downgrade() -> None:
+    op.drop_column('missions', 'coin')`,
+      language: "python",
+      notes: [
+        { line: 2, text: "O ID da migração anterior, a que criou a tabela missions. É assim que o Alembic sabe a ordem das migrações." },
+        { line: 6, text: "Adiciona a coluna coin obrigatória (nullable=False), com o valor 1 para as missões que já existem." },
+        { line: 10, text: "O caminho de volta: remove a coluna coin." },
+      ],
+    },
+    {
+      heading: "E se algo estiver errado?",
+      body: "Se algo estiver errado e a migração ainda não foi aplicada, é só apagar o arquivo, corrigir o model e gerar de novo.\n\nObs.: como a própria documentação diz, sempre revise o arquivo de migração gerado pelo Alembic.",
+    },
+    {
+      heading: "Aplicando o campo novo",
+      body: "Se estiver tudo certo, podemos aplicar:",
+      code: `uv run alembic upgrade head`,
+      language: "bash",
+    },
+    {
+      heading: "De uma migração para a outra",
+      body: "Retornará algo como:",
+      code: `INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade c05d5d3d7129 -> 8827066e5857, add coin field to missions`,
+      language: "text",
+      notes: [
+        { line: 3, text: "Agora tem um ID antes da seta: o banco saiu da migração que criou a tabela missions e foi para a que adiciona o coin." },
+      ],
+    },
+    {
+      heading: "Em qual versão o banco está?",
+      body: "Com isso as migrações são aplicadas, e podemos confirmar em qual versão o banco está:",
+      code: `uv run alembic current`,
+      language: "bash",
+    },
+    {
+      heading: "A saída do current",
+      body: "Perceba que o hash bate perfeitamente com o do upgrade. O (head) indica que o banco está na migração mais recente.",
+      code: `8827066e5857 (head)`,
+      language: "text",
     },
   ],
   relatedSlugs: [],
