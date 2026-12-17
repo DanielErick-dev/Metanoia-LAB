@@ -1,7 +1,7 @@
 "use client";
 
 import { CSSProperties, FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Flame, Image as ImageIcon, Keyboard, Layers, ListChecks, Mic, Volume2, VolumeX, X } from "lucide-react";
+import { Check, Flame, Image as ImageIcon, Keyboard, Layers, ListChecks, Mic, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { Flashcard } from "@/lib/flashcards";
 import { TopicData } from "@/lib/types/topic";
 import { speak, stopSpeaking } from "@/lib/speak";
@@ -14,6 +14,7 @@ import { SpeakButton } from "@/components/features/topic/SpeakButton";
 import { CardImage } from "@/components/features/library/CardImage";
 import { Fireworks } from "./Fireworks";
 import { SpeakAnswer } from "./SpeakAnswer";
+import { useOpenMicrophone } from "./useOpenMicrophone";
 import styles from "./Flashcards.module.css";
 import { shuffle } from "@/lib/random";
 import { SANS, SERIF } from "@/lib/fonts";
@@ -68,7 +69,7 @@ const AUDIO_KEY = "metanoia:flashcards:audio";
 const MODE_KEY = "metanoia:flashcards:mode";
 const DIFFICULTY_KEY = "metanoia:flashcards:difficulty";
 const HISTORY_LIMIT = 10;
-const MIC_RELEASE_MS = 1000;
+const PROMPT_LIMIT_MS = 6000;
 const RIGHT = "#4ade80";
 const WRONG = "#f87171";
 
@@ -185,6 +186,9 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
   const [history, setHistory] = useState<SessionRecord[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [canRecognize, setCanRecognize] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [pauseReason, setPauseReason] = useState("");
+  const [promptDone, setPromptDone] = useState(-1);
   const [streak, setStreak] = useState(0);
   const [celebrations, setCelebrations] = useState(0);
   const [noImage, setNoImage] = useState<Record<string, boolean>>({});
@@ -202,6 +206,9 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
   const hard = mode === "speak" || (difficulty === "hard" && mode !== "listen");
   const sessionDifficulty = spoken ? undefined : difficulty;
   const revealed = answer !== null || (mode === "flip" && flipped);
+  const speakingSession = spoken && started && !finished && !caughtUp;
+  const micReady = useOpenMicrophone(speakingSession && !paused);
+  const listening = micReady && !answer && (mode === "speak" || promptDone === index);
 
   const markNoImage = useCallback(() => {
     if (!currentId) return;
@@ -230,16 +237,35 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
 
   useEffect(() => {
     if (!started || finished || caughtUp || !current) return;
-    const isPrompt = mode === "listen" && !revealed;
-    if (!autoAudio && !isPrompt) return;
-    if (mode !== "listen" && hard !== revealed) return;
-    if (isPrompt || !spoken) {
-      speak(current.card.front);
-      return;
+    if (!autoAudio || (spoken ? !revealed : hard !== revealed)) return;
+    speak(current.card.front);
+  }, [autoAudio, started, finished, caughtUp, current, hard, revealed, spoken]);
+
+  useEffect(() => {
+    if (mode !== "listen" || !speakingSession || !current || answer || !micReady || promptDone === index) return;
+    let active = true;
+    const finish = () => {
+      if (active) setPromptDone(index);
+    };
+    const timer = window.setTimeout(finish, PROMPT_LIMIT_MS);
+    speak(current.card.front, { onEnd: finish });
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [mode, speakingSession, current, answer, micReady, promptDone, index]);
+
+  useEffect(() => {
+    if (!speakingSession) return;
+    function handleVisibility() {
+      if (!document.hidden) return;
+      stopSpeaking();
+      setPaused(true);
+      setPauseReason("Pausei porque você saiu desta aba.");
     }
-    const timer = window.setTimeout(() => speak(current.card.front), MIC_RELEASE_MS);
-    return () => window.clearTimeout(timer);
-  }, [autoAudio, started, finished, caughtUp, current, hard, revealed, mode, spoken]);
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
+  }, [speakingSession]);
 
   useEffect(() => {
     if (!started || finished || !current) return;
@@ -257,11 +283,23 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     writeStorage(DIFFICULTY_KEY, next);
   }
 
+  function pausePractice(reason = "") {
+    stopSpeaking();
+    setPaused(true);
+    setPauseReason(reason);
+  }
+
+  function resumePractice() {
+    setPaused(false);
+    setPauseReason("");
+  }
+
   function toggleAudio() {
     const next = !autoAudio;
     setAutoAudio(next);
     writeStorage(AUDIO_KEY, next);
-    if (next && started && !finished && current && hard === revealed) speak(current.card.front);
+    if (spoken && !revealed) return;
+    if (next && started && !finished && current && !spoken && hard === revealed) speak(current.card.front);
     if (!next) stopSpeaking();
   }
 
@@ -293,6 +331,8 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     setAnswer(null);
     setTyped("");
     setFirstTry({});
+    setPromptDone(-1);
+    resumePractice();
     setStreak(0);
     setCaughtUp(false);
   }
@@ -783,7 +823,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                 <p className="text-xs tracking-widest uppercase text-stone-500">O que ela disse?</p>
                 <button
                   type="button"
-                  onClick={() => speak(card.front)}
+                  onClick={() => (paused ? speak(card.front) : setPromptDone(-1))}
                   className={`${pillClass} inline-flex items-center gap-2`}
                   style={pillStyle}
                 >
@@ -872,7 +912,21 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
               </div>
             )}
 
-            <div className="flex justify-end lg:order-last lg:mt-6">{audioButton}</div>
+            <div className="flex flex-wrap items-center justify-end gap-2 lg:order-last lg:mt-6">
+              {spoken && (
+                <button
+                  type="button"
+                  onClick={paused ? resumePractice : () => pausePractice()}
+                  className="cursor-pointer inline-flex items-center gap-2 text-xs tracking-wide px-3 py-1.5 rounded-full border transition-colors hover:brightness-125"
+                  style={paused ? solidStyle : pillStyle}
+                >
+                  {paused ? <Play size={14} /> : <Pause size={14} />}
+                  {paused ? "Ligar microfone e continuar" : "Pausar microfone"}
+                </button>
+              )}
+              {audioButton}
+              {spoken && paused && pauseReason && <p className="w-full text-right text-xs text-stone-400">{pauseReason}</p>}
+            </div>
 
             {mode === "choice" && (
               <div className="mt-4 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
@@ -938,7 +992,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
               <SpeakAnswer
                 key={`${index}-${card.id}`}
                 lang={mode === "listen" ? "pt-BR" : "ja-JP"}
-                label={mode === "listen" ? "Falar em português" : "Falar em japonês"}
+                label={mode === "listen" ? "Responda em português" : "Responda em japonês"}
                 check={(heard) =>
                   mode === "listen"
                     ? checkSpokenAnswer(heard, card.translation, card.accept)
@@ -946,9 +1000,10 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                 }
                 describe={mode === "listen" ? undefined : toRomaji}
                 accent={accent}
-                buttonClass={pillClass}
-                buttonStyle={solidStyle}
+                listening={listening}
+                paused={paused}
                 onAnswer={handleSpoken}
+                onPause={pausePractice}
               />
             )}
 

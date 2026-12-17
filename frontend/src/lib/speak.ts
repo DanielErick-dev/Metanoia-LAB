@@ -27,6 +27,26 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
 }
 
 let currentAudio: HTMLAudioElement | null = null;
+let openOutput: AudioContext | null = null;
+
+const INAUDIBLE_GAIN = 0.0001;
+const INAUDIBLE_HZ = 20;
+
+export function holdAudioOutput(): () => void {
+  const context = new AudioContext();
+  const tone = context.createOscillator();
+  const volume = context.createGain();
+  tone.frequency.value = INAUDIBLE_HZ;
+  volume.gain.value = INAUDIBLE_GAIN;
+  tone.connect(volume).connect(context.destination);
+  tone.start();
+  context.resume().catch(() => undefined);
+  openOutput = context;
+  return () => {
+    if (openOutput === context) openOutput = null;
+    context.close().catch(() => undefined);
+  };
+}
 
 function stopAudio() {
   currentAudio?.pause();
@@ -42,6 +62,7 @@ export function speak(text: string, handlers: SpeakHandlers = {}) {
   }
   const audio = new Audio(japanese.url);
   currentAudio = audio;
+  if (openOutput?.state === "running") openOutput.createMediaElementSource(audio).connect(openOutput.destination);
   audio.onplay = () => handlers.onStart?.();
   audio.onended = () => handlers.onEnd?.();
   audio.play().catch(() => {
