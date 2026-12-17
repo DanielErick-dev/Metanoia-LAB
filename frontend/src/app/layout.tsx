@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Sans, Geist, Geist_Mono, Lora } from "next/font/google";
 import "./globals.css";
 
@@ -28,6 +28,12 @@ export const metadata: Metadata = {
   title: "Metanoia Lab",
   description:
     "Laboratório de conhecimento: teologia, filosofia, história, inglês, programação e outros domínios de estudo.",
+  applicationName: "Metanoia Lab",
+  appleWebApp: { capable: true, title: "Metanoia", statusBarStyle: "black" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0f0e0d",
 };
 
 export default function RootLayout({
