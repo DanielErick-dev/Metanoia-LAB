@@ -7,7 +7,7 @@ export const japonesPrimeirasPalavras: TopicData = {
   categorySlug: "japones",
   accent: "#f87171",
   intro:
-    "As primeiras palavras e frases que aprendi em japonês: cumprimentar, pedir desculpa, se apresentar e comemorar. Cada uma vem com a escrita japonesa, um exemplo e áudio.",
+    "As primeiras palavras e frases que aprendi em japonês: cumprimentar, pedir desculpa, se apresentar, falar com a família e comemorar. Cada uma vem com a escrita japonesa, um exemplo e áudio.",
   sections: [
     {
       heading: "Cumprimentos",
@@ -146,6 +146,64 @@ export const japonesPrimeirasPalavras: TopicData = {
           exampleNative: "22歳です。よろしくお願いします！",
           exampleTranslation: "Tenho 22 anos. Muito prazer!",
           variants: [{ phrase: "yoroshiku", native: "よろしく", translation: "muito prazer, conto com você (informal)" }],
+        },
+      ],
+    },
+    {
+      heading: "Em casa",
+      body: "O ritual de chegar em casa, como chamar a mãe e como dizer que adora alguém ou alguma coisa.",
+      expressions: [
+        {
+          phrase: "tadaima",
+          native: "ただいま",
+          translation: "cheguei! (ao chegar em casa)",
+          explanation:
+            "É o que se diz ao entrar em casa. Quem está lá responde okaeri (おかえり) ou, mais educado, okaeri nasai (おかえりなさい).",
+          example: "Tadaima! — Okaeri!",
+          exampleNative: "ただいま！ — おかえり！",
+          exampleTranslation: "Cheguei! — Bem-vindo de volta!",
+          variants: [
+            { phrase: "okaeri", native: "おかえり", translation: "bem-vindo de volta (informal)" },
+            { phrase: "okaeri nasai", native: "おかえりなさい", translation: "bem-vindo de volta" },
+          ],
+        },
+        {
+          phrase: "okāsan",
+          native: "お母さん",
+          translation: "mãe",
+          explanation:
+            "É o jeito respeitoso de chamar a própria mãe ou de falar da mãe dos outros. Para falar da sua mãe com alguém de fora da família, usa-se haha (母).",
+          example: "Okāsan, tadaima!",
+          exampleNative: "お母さん、ただいま！",
+          exampleTranslation: "Mãe, cheguei!",
+        },
+        {
+          phrase: "daisuki desu",
+          native: "大好きです",
+          translation: "gosto muito, adoro",
+          explanation:
+            "Dai (大) é \"grande\" e suki (好き) é \"gostar\". Para dizer do que você gosta, use [coisa] ga daisuki desu e troque só a palavra do começo. Numa declaração romântica, o mais comum é suki desu (好きです); aishiteru (愛してる) é o \"eu te amo\" mais forte e raro.",
+          example: "Okāsan, daisuki desu!",
+          exampleNative: "お母さん、大好きです！",
+          exampleTranslation: "Mãe, eu te adoro!",
+          variants: [{ phrase: "Pizza ga daisuki desu", native: "ピザが大好きです", translation: "eu adoro pizza" }],
+        },
+      ],
+    },
+    {
+      heading: "No trabalho",
+      body: "Para reconhecer o esforço dos colegas.",
+      expressions: [
+        {
+          phrase: "otsukaresama desu",
+          native: "お疲れ様です",
+          translation: "valeu pelo esforço, bom trabalho",
+          explanation:
+            "Usado no trabalho para cumprimentar os colegas e na hora de ir embora. Quando o trabalho já acabou, vira otsukaresama deshita (お疲れ様でした), no passado. Entre amigos, basta otsukare (お疲れ).",
+          example: "Otsukaresama deshita!",
+          exampleNative: "お疲れ様でした！",
+          exampleTranslation: "Valeu pelo trabalho de hoje!",
+          variants: [{ phrase: "otsukare", native: "お疲れ", translation: "valeu, bom trabalho (informal)" }],
         },
       ],
     },

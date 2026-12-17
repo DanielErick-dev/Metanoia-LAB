@@ -1,16 +1,18 @@
 "use client";
 
 import { CSSProperties, FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Flame, Image as ImageIcon, Keyboard, Layers, ListChecks, Volume2, VolumeX, X } from "lucide-react";
+import { Check, Flame, Image as ImageIcon, Keyboard, Layers, ListChecks, Mic, Volume2, VolumeX, X } from "lucide-react";
 import { Flashcard } from "@/lib/flashcards";
 import { TopicData } from "@/lib/types/topic";
 import { speak, stopSpeaking } from "@/lib/speak";
+import { isRecognitionSupported } from "@/lib/speech-recognition";
 import { AnswerVerdict, checkAnswer } from "@/lib/answer-match";
 import { normalize } from "@/lib/text-match";
 import { SCENES, SceneConfig, sceneObjectFor } from "@/components/features/scenes/scenes";
 import { SpeakButton } from "@/components/features/topic/SpeakButton";
 import { CardImage } from "@/components/features/library/CardImage";
 import { Fireworks } from "./Fireworks";
+import { SpeakAnswer } from "./SpeakAnswer";
 import styles from "./Flashcards.module.css";
 import { shuffle } from "@/lib/random";
 import { SANS, SERIF } from "@/lib/fonts";
@@ -30,7 +32,7 @@ interface CardState {
 
 type Progress = Record<string, CardState>;
 
-type Mode = "choice" | "type" | "flip";
+type Mode = "choice" | "type" | "flip" | "speak";
 
 type Difficulty = "easy" | "hard";
 
@@ -72,12 +74,14 @@ const MODES: { id: Mode; label: string; hint: string; Icon: typeof ListChecks }[
   { id: "choice", label: "Múltipla escolha", hint: "Escolha a resposta entre 4 opções", Icon: ListChecks },
   { id: "type", label: "Digitar", hint: "Escreva a resposta de memória", Icon: Keyboard },
   { id: "flip", label: "Virar cartão", hint: "Vire e diga se lembrou", Icon: Layers },
+  { id: "speak", label: "Falar", hint: "Veja em português e fale em japonês", Icon: Mic },
 ];
 
 const MODE_LABEL: Record<Mode, string> = {
   choice: "Múltipla escolha",
   type: "Digitar",
   flip: "Virar cartão",
+  speak: "Falar",
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -175,6 +179,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
   const [progress, setProgress] = useState<Progress>({});
   const [history, setHistory] = useState<SessionRecord[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [canRecognize, setCanRecognize] = useState(false);
   const [streak, setStreak] = useState(0);
   const [celebrations, setCelebrations] = useState(0);
   const [noImage, setNoImage] = useState<Record<string, boolean>>({});
@@ -185,7 +190,10 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
 
   const current = queue[index];
   const currentId = current?.card.id;
-  const hard = difficulty === "hard";
+  const isJapanese = cards.some((card) => card.native);
+  const modes = MODES.filter((m) => m.id !== "speak" || isJapanese);
+  const hard = difficulty === "hard" || mode === "speak";
+  const sessionDifficulty = mode === "speak" ? undefined : difficulty;
   const revealed = answer !== null || (mode === "flip" && flipped);
 
   const markNoImage = useCallback(() => {
@@ -198,14 +206,17 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     const savedDifficulty = readStorage<Difficulty>(DIFFICULTY_KEY, "easy");
     const savedAudio = readStorage<boolean>(AUDIO_KEY, false);
     const savedHistory = readStorage<SessionRecord[]>(historyKey, []);
+    const recognition = isRecognitionSupported();
     queueMicrotask(() => {
-      setMode(MODES.some((m) => m.id === savedMode) ? savedMode : "choice");
+      const available = savedMode === "speak" ? isJapanese && recognition : MODES.some((m) => m.id === savedMode);
+      setMode(available ? savedMode : "choice");
+      setCanRecognize(recognition);
       setDifficulty(savedDifficulty === "hard" ? "hard" : "easy");
       setAutoAudio(savedAudio);
       setHistory(savedHistory);
       setLoaded(true);
     });
-  }, [historyKey]);
+  }, [historyKey, isJapanese]);
 
   useEffect(() => {
     if (!autoAudio || !started || finished || caughtUp || !current) return;
@@ -237,7 +248,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     if (!next) stopSpeaking();
   }
 
-  const language = cards.some((card) => card.native) ? "japonês" : "inglês";
+  const language = isJapanese ? "japonês" : "inglês";
 
   function expectedOf(card: Flashcard): string {
     return hard ? card.front : card.translation;
@@ -273,7 +284,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     const total = Object.keys(results).length;
     if (total === 0) return;
     const correct = Object.values(results).filter(Boolean).length;
-    const record: SessionRecord = { date: new Date().toISOString(), mode, difficulty, correct, total };
+    const record: SessionRecord = { date: new Date().toISOString(), mode, difficulty: sessionDifficulty, correct, total };
     const nextHistory = [record, ...history].slice(0, HISTORY_LIMIT);
     setHistory(nextHistory);
     writeStorage(historyKey, nextHistory);
@@ -350,6 +361,12 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     grade(verdict !== "wrong");
   }
 
+  function handleSpoken(verdict: AnswerVerdict) {
+    if (!current || answer) return;
+    setAnswer({ verdict, previousBox: progress[current.card.id]?.box ?? 0 });
+    grade(verdict !== "wrong");
+  }
+
   function overrideAsCorrect() {
     if (!current || !answer) return;
     const id = current.card.id;
@@ -420,7 +437,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
 
   if (!started) {
     const best = history
-      .filter((h) => h.mode === mode && (h.difficulty ?? "easy") === difficulty)
+      .filter((h) => h.mode === mode && (mode === "speak" || (h.difficulty ?? "easy") === difficulty))
       .reduce<SessionRecord | null>((acc, h) => {
         if (!acc) return h;
         return h.correct / h.total > acc.correct / acc.total ? h : acc;
@@ -464,7 +481,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                 <p className="text-xs text-stone-500 tracking-widest uppercase">Seus resultados</p>
                 {best && (
                   <p className="text-xs text-stone-500">
-                    Melhor em {sessionLabel(mode, difficulty)}:{" "}
+                    Melhor em {sessionLabel(mode, sessionDifficulty)}:{" "}
                     <span style={{ color: accent }}>{Math.round((best.correct / best.total) * 100)}%</span>
                   </p>
                 )}
@@ -495,16 +512,18 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
           <p className="text-xs tracking-widest uppercase mb-3" style={{ color: accent }}>
             Como praticar
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
-            {MODES.map((m) => {
+          <div className={`grid grid-cols-1 gap-3 mb-8 ${modes.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+            {modes.map((m) => {
               const active = loaded && mode === m.id;
+              const unavailable = loaded && m.id === "speak" && !canRecognize;
               return (
                 <button
                   key={m.id}
                   type="button"
+                  disabled={unavailable}
                   onClick={() => chooseMode(m.id)}
                   aria-pressed={active}
-                  className={`${styles.option} cursor-pointer text-left p-4 rounded-2xl border flex sm:flex-col gap-3`}
+                  className={`${styles.option} cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 text-left p-4 rounded-2xl border flex sm:flex-col gap-3`}
                   style={
                     active
                       ? { borderColor: accent, backgroundColor: `${accent}14` }
@@ -521,38 +540,42 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                     <span className="block text-sm font-medium" style={{ color: active ? accent : "#e7e5e4" }}>
                       {m.label}
                     </span>
-                    <span className="block text-xs text-stone-500 mt-1">{m.hint}</span>
+                    <span className="block text-xs text-stone-500 mt-1">{unavailable ? "Este navegador não reconhece voz. Tente no Chrome, Edge ou Safari" : m.hint}</span>
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <p className="text-xs tracking-widest uppercase mb-3" style={{ color: accent }}>
-            Dificuldade
-          </p>
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl border border-[#2e2925] bg-[#120f0d] mb-8" role="radiogroup" aria-label="Dificuldade">
-            {difficulties.map((d) => {
-              const active = loaded && difficulty === d.id;
-              return (
-                <button
-                  key={d.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => chooseDifficulty(d.id)}
-                  className="cursor-pointer text-left px-4 py-3 rounded-xl transition-colors"
-                  style={active ? { backgroundColor: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}70` } : undefined}
-                >
-                  <span className="flex items-center gap-2 text-sm font-medium" style={{ color: active ? accent : "#e7e5e4" }}>
-                    {d.id === "hard" && sceneConfig && <ImageIcon size={14} />}
-                    {d.label}
-                  </span>
-                  <span className="block text-xs text-stone-500 mt-1 leading-relaxed">{d.hint}</span>
-                </button>
-              );
-            })}
-          </div>
+          {mode !== "speak" && (
+            <>
+              <p className="text-xs tracking-widest uppercase mb-3" style={{ color: accent }}>
+                Dificuldade
+              </p>
+              <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl border border-[#2e2925] bg-[#120f0d] mb-8" role="radiogroup" aria-label="Dificuldade">
+                {difficulties.map((d) => {
+                  const active = loaded && difficulty === d.id;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => chooseDifficulty(d.id)}
+                      className="cursor-pointer text-left px-4 py-3 rounded-xl transition-colors"
+                      style={active ? { backgroundColor: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}70` } : undefined}
+                    >
+                      <span className="flex items-center gap-2 text-sm font-medium" style={{ color: active ? accent : "#e7e5e4" }}>
+                        {d.id === "hard" && sceneConfig && <ImageIcon size={14} />}
+                        {d.label}
+                      </span>
+                      <span className="block text-xs text-stone-500 mt-1 leading-relaxed">{d.hint}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
 
           <button onClick={() => handleStart()} className={`${pillClass} w-full sm:w-auto`} style={solidStyle}>
             Começar
@@ -594,7 +617,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
       <div className="rounded-3xl border p-5 sm:p-8" style={{ ...stageStyle, ...SANS }}>
         <div className="text-center">
           <p className="text-xs tracking-widest uppercase mb-6" style={{ color: accent }}>
-            Resultado · {sessionLabel(mode, difficulty)}
+            Resultado · {sessionLabel(mode, sessionDifficulty)}
           </p>
           <div
             className={`${styles.pop} mx-auto mb-5 w-36 h-36 rounded-full grid place-items-center`}
@@ -680,7 +703,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                 <Flame size={12} /> {streak}
               </span>
             )}
-            {hard && <span className="px-2.5 py-1 rounded-full bg-[#221d19] text-stone-400">Difícil</span>}
+            {sessionDifficulty === "hard" && <span className="px-2.5 py-1 rounded-full bg-[#221d19] text-stone-400">Difícil</span>}
           </div>
           <button
             type="button"
@@ -800,12 +823,12 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                     <Check size={16} /> Acertou!
                   </span>
                 )}
-                {answer.verdict === "close" && <span>Quase perfeito, conta como acerto. Confira a grafia acima.</span>}
+                {answer.verdict === "close" && <span>Quase perfeito, conta como acerto. {mode === "speak" ? "Ouça e compare a pronúncia." : "Confira a grafia acima."}</span>}
                 {answer.verdict === "wrong" && answer.skipped && (
                   <span className="text-stone-300">Sem problema: era «{expected}». Esse volta daqui a pouco.</span>
                 )}
                 {answer.verdict === "wrong" && !answer.skipped && <span>Não foi dessa vez: era «{expected}».</span>}
-                {answer.verdict === "wrong" && !answer.skipped && mode === "type" && (
+                {answer.verdict === "wrong" && !answer.skipped && (mode === "type" || mode === "speak") && (
                   <button
                     type="button"
                     onClick={overrideAsCorrect}
@@ -877,6 +900,17 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                   )}
                 </div>
               </form>
+            )}
+
+            {mode === "speak" && !answer && (
+              <SpeakAnswer
+                key={`${index}-${card.id}`}
+                native={card.native ?? card.front}
+                accent={accent}
+                buttonClass={pillClass}
+                buttonStyle={solidStyle}
+                onAnswer={handleSpoken}
+              />
             )}
 
             {mode !== "flip" && !answer && (

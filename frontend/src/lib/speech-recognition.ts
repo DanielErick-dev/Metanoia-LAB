@@ -9,7 +9,7 @@ export interface Recognition {
   start: () => void;
   abort: () => void;
   onresult: ((event: RecognitionResultEvent) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((event: { error?: string }) => void) | null;
   onend: (() => void) | null;
 }
 
@@ -25,11 +25,11 @@ export function isRecognitionSupported(): boolean {
   return recognitionConstructor() !== undefined;
 }
 
-export function createRecognition(): Recognition | null {
+export function createRecognition(lang = "en-US"): Recognition | null {
   const Constructor = recognitionConstructor();
   if (!Constructor) return null;
   const recognition = new Constructor();
-  recognition.lang = "en-US";
+  recognition.lang = lang;
   recognition.interimResults = false;
   recognition.maxAlternatives = 3;
   return recognition;
