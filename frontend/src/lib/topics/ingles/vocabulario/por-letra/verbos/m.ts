@@ -9,9 +9,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "make", past: "made", participle: "made", irregular: true },
     more: [
       { label: "Uso", text: "Quando make vem acompanhado de outro verbo, não se usa to antes desse verbo: you make me laugh = você me faz rir; this song makes me happy = essa música me deixa feliz." },
-      { label: "Expressão", text: "make sense = fazer sentido.", example: "I see, that makes sense now.", exampleTranslation: "Entendi, agora faz sentido." },
-      { label: "Expressão", text: "make sure = garantir, certificar-se.", example: "Make sure developers can do the task.", exampleTranslation: "Garanta que os desenvolvedores consigam fazer a tarefa." },
-      { label: "Diferença", text: "make sure é garantir; be sure é ter certeza." },
+      { label: "Exemplo", example: "I see, that makes sense now.", exampleTranslation: "Entendi, agora faz sentido." },
       { label: "Phrasal verb", text: "make up = fazer as pazes; inventar.", example: "They had a fight, but they made up.", exampleTranslation: "Eles brigaram, mas fizeram as pazes." },
       { label: "Diferença", text: "make é criar ou produzir algo (make a cake); do é realizar uma tarefa (do homework)." },
       { label: "Phrasal verb", text: "make out = se beijar, se pegar.", example: "They were making out in the car.", exampleTranslation: "Eles tavam se pegando no carro." },
@@ -31,11 +29,12 @@ export const entries: VocabEntry[] = [
   {
     term: "may",
     translation: "poder (permissão formal, possibilidade)",
-    example: "May I have a beer, please?",
-    exampleTranslation: "Posso tomar uma cerveja, por favor?",
+    example: "May I sit here?",
+    exampleTranslation: "Posso me sentar aqui?",
     more: [
       { label: "Outro sentido", text: "possibilidade.", example: "The server may crash.", exampleTranslation: "O servidor pode cair." },
       { label: "Diferença", text: "may é mais formal que can; might indica possibilidade mais fraca." },
+      { label: "Expressão", text: "may I have...? = me dá..., por favor? É como se pede em restaurante.", example: "May I have a beer, please?", exampleTranslation: "Me dê uma cerveja, por favor." },
     ],
   },
   {
@@ -173,6 +172,17 @@ export const entries: VocabEntry[] = [
       { label: "No xadrez", text: "move = lance, jogada / mover uma peça.", example: "That was a strong move.", exampleTranslation: "Foi um lance forte." },
       { label: "Expressão", text: "Nice move! = Belo lance!", example: "Nice move! I didn't see that.", exampleTranslation: "Belo lance! Eu não vi essa." },
       { label: "Expressão", text: "your move = sua vez de jogar.", example: "OK, your move.", exampleTranslation: "Beleza, sua vez de jogar." },
+    ],
+  },
+  {
+    term: "murder",
+    translation: "assassinar / assassinato",
+    example: "He was murdered in his own house.",
+    exampleTranslation: "Ele foi assassinado na própria casa.",
+    conjugation: { base: "murder", past: "murdered", participle: "murdered", irregular: false },
+    more: [
+      { label: "Substantivo", text: "murder = assassinato.", example: "The police are investigating the murder.", exampleTranslation: "A polícia está investigando o assassinato." },
+      { label: "Substantivo", text: "murderer = assassino.", example: "The murderer was never found.", exampleTranslation: "O assassino nunca foi encontrado." },
     ],
   },
   {

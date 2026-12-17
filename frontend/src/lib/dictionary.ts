@@ -101,6 +101,7 @@ function buildDictionary(): DictionaryEntry[] {
         });
       }
       for (const entry of section.expressions ?? []) {
+        if (entry.sentence) continue;
         add(entry.phrase, {
           meaning: entry.translation,
           items: [...notes(entry.explanation ? [entry.explanation] : []), ...example(entry.example, entry.exampleTranslation)],

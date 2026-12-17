@@ -16,6 +16,7 @@ export const inglesPrecosPedidosDirecoes: TopicData = {
       expressions: [
         {
           phrase: "how do I get to Sobradinho?",
+          sentence: true,
           translation: "como eu faço para chegar em Sobradinho?",
           explanation: "Pergunta para saber como chegar a um lugar.",
           example: "Excuse me, how do I get to Sobradinho from here?",
@@ -23,24 +24,28 @@ export const inglesPrecosPedidosDirecoes: TopicData = {
         },
         {
           phrase: "how much are these",
+          sentence: true,
           translation: "quanto custam essas coisas?",
           example: "How much are these shoes?",
           exampleTranslation: "Quanto custam esses sapatos?",
         },
         {
           phrase: "how much is this?",
+          sentence: true,
           translation: "quanto custa isso?",
           example: "How much is this jacket?",
           exampleTranslation: "Quanto custa essa jaqueta?",
         },
         {
           phrase: "it looks like it's gonna rain",
+          sentence: true,
           translation: "parece que vai chover",
           example: "Take an umbrella, it looks like it's gonna rain.",
           exampleTranslation: "Leva um guarda-chuva, parece que vai chover.",
         },
         {
           phrase: "may I have a ... please",
+          sentence: true,
           translation: "me dê um/uma ... por favor",
           explanation: "Pergunta para fazer em restaurantes.",
           example: "May I have a beer, please?",
@@ -48,6 +53,7 @@ export const inglesPrecosPedidosDirecoes: TopicData = {
         },
         {
           phrase: "what is this",
+          sentence: true,
           translation: "o que é isso?",
           example: "What is this? I've never seen it before.",
           exampleTranslation: "O que é isso? Nunca vi isso antes.",

@@ -212,12 +212,14 @@ export const inglesExpressoesGirias: TopicData = {
         },
         {
           phrase: "I know what it's like",
+          sentence: true,
           translation: "eu sei como é",
           example: "I know what it's like to be nervous.",
           exampleTranslation: "Eu sei como é ficar nervoso.",
         },
         {
           phrase: "I'm about to leave",
+          sentence: true,
           translation: "estou prestes a sair, estou de saída",
           example: "Can we talk later? I'm about to leave.",
           exampleTranslation: "Dá pra gente conversar depois? Tô de saída.",
@@ -299,10 +301,10 @@ export const inglesExpressoesGirias: TopicData = {
           exampleTranslation: "“Dá pra fazer hoje?” “Sem problema.”",
         },
         {
-          phrase: "oh come",
-          translation: "ah qual é",
-          example: "Oh come, it's not that bad.",
-          exampleTranslation: "Ah qual é, não é tão ruim assim.",
+          phrase: "oh, come on",
+          translation: "ah, qual é",
+          example: "Oh, come on, it's not that bad.",
+          exampleTranslation: "Ah, qual é, não é tão ruim assim.",
         },
         {
           phrase: "on point",
@@ -443,6 +445,7 @@ export const inglesExpressoesGirias: TopicData = {
         },
         {
           phrase: "we haven't heard",
+          sentence: true,
           translation: "não tivemos notícias",
           explanation: "Comum com from: haven't heard from someone.",
           example: "We haven't heard from him yet.",
@@ -456,6 +459,7 @@ export const inglesExpressoesGirias: TopicData = {
         },
         {
           phrase: "what's the matter with her?",
+          sentence: true,
           translation: "o que ela tem? qual é o problema com ela?",
           explanation: "the matter = o problema.",
           example: "What's the matter? You look tired.",
@@ -517,6 +521,7 @@ export const inglesExpressoesGirias: TopicData = {
       expressions: [
         {
           phrase: "I ran out of time",
+          sentence: true,
           translation: "o tempo acabou",
           explanation: "Expressão comum pra indicar que algo acabou — tempo, café, paciência, ou uma tarefa específica que não deu tempo.",
           example: "I ran out of time to finish the report.",
@@ -524,6 +529,7 @@ export const inglesExpressoesGirias: TopicData = {
         },
         {
           phrase: "I'm looking forward to it",
+          sentence: true,
           translation: "eu estou ansioso esperando algo",
           explanation: "Usado como ânimo, ou ansiedade positiva, pra algum evento futuro.",
           example: "I'm looking forward to my English class tomorrow.",
@@ -531,6 +537,7 @@ export const inglesExpressoesGirias: TopicData = {
         },
         {
           phrase: "let me think about it",
+          sentence: true,
           translation: "deixa eu pensar sobre isso",
           example: "Can I think about it and give you an answer tomorrow?",
           exampleTranslation: "Posso pensar sobre isso e te dar uma resposta amanhã?",
@@ -543,6 +550,7 @@ export const inglesExpressoesGirias: TopicData = {
       expressions: [
         {
           phrase: "I'm drinking water from this glass",
+          sentence: true,
           translation: "eu estou bebendo água desse copo",
           explanation: "Glass é copo de vidro; se for copo de plástico, usamos cup.",
           example: "Don't worry, I'm drinking water from this glass.",
@@ -550,12 +558,14 @@ export const inglesExpressoesGirias: TopicData = {
         },
         {
           phrase: "I'm holding a pen",
+          sentence: true,
           translation: "eu estou segurando uma caneta",
           example: "Wait a second, I'm holding a pen and a cup.",
           exampleTranslation: "Espera um segundo, tô segurando uma caneta e um copo.",
         },
         {
           phrase: "I'm writing in my notebook",
+          sentence: true,
           translation: "eu estou escrevendo no meu caderno",
           example: "I'm writing in my notebook so I don't forget.",
           exampleTranslation: "Tô escrevendo no meu caderno pra não esquecer.",

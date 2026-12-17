@@ -32,6 +32,7 @@ export const entries: VocabEntry[] = [
       { label: "Exemplo", example: "The class ended at five.", exampleTranslation: "A aula acabou às cinco." },
       { label: "Outro sentido", text: "encerrar (alguém encerra algo).", example: "She ended the call.", exampleTranslation: "Ela encerrou a ligação." },
       { label: "Substantivo", text: "end = fim, final.", example: "I didn't like the end of the movie.", exampleTranslation: "Não gostei do final do filme." },
+      { label: "Expressão", text: "at the end of the day = no fim das contas.", example: "At the end of the day, it's your decision.", exampleTranslation: "No fim das contas, a decisão é sua." },
     ],
   },
   {
@@ -44,7 +45,7 @@ export const entries: VocabEntry[] = [
       { label: "Observação", text: "Não é só “aplicar”: é obrigar a regra a valer." },
       { label: "Expressão", text: "enforce access control = impor controle de acesso.", example: "We enforce HTTPS on every endpoint.", exampleTranslation: "Nós exigimos HTTPS em todos os endpoints." },
       { label: "Substantivo", text: "enforcement.", example: "Enforcement of the new rules starts next month.", exampleTranslation: "A aplicação das regras novas começa mês que vem." },
-      { label: "Expressão", text: "law enforcement = autoridades policiais.", example: "Law enforcement arrived quickly.", exampleTranslation: "A polícia chegou rápido." },
+      { label: "Exemplo", example: "Law enforcement arrived quickly.", exampleTranslation: "A polícia chegou rápido." },
     ],
   },
   {
@@ -65,7 +66,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "ensure", past: "ensured", participle: "ensured", irregular: false },
     more: [
       { label: "Exemplo", example: "Tests ensure the code works.", exampleTranslation: "Os testes garantem que o código funciona." },
-      { label: "Parecido", text: "make sure = garantir, certificar-se." },
+      { label: "Parecido", text: "make sure." },
     ],
   },
   {

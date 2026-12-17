@@ -20,7 +20,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "damn", past: "damned", participle: "damned", irregular: false },
     more: [
       { label: "Adjetivo", text: "damned = maldito, condenado.", example: "This damned door won’t open!", exampleTranslation: "Essa maldita porta não abre!" },
-      { label: "Expressão", text: "Damn it! = Droga!", example: "Damn it! The build failed again.", exampleTranslation: "Droga! A build falhou de novo." },
+      { label: "Expressão", text: "Damn it! / Dammit! = Droga!", example: "Damn it! The build failed again.", exampleTranslation: "Droga! A build falhou de novo." },
       { label: "Expressão", text: "damn right = pode apostar, com certeza.", example: "Damn right, I'm not doing that again.", exampleTranslation: "Pode apostar que eu não vou fazer isso de novo." },
       { label: "Expressão", text: "I don't give a damn = não tô nem aí.", example: "He can say what he wants, I don't give a damn.", exampleTranslation: "Ele pode falar o que quiser, não tô nem aí." },
       { label: "Substantivo", text: "the damned = os condenados.", example: "The story is about the souls of the damned.", exampleTranslation: "A história é sobre as almas dos condenados." },
@@ -52,7 +52,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "O servidor pode cair, ou pior, perder dados.",
     more: [
       { label: "Uso", text: "Tecnicamente é plural de datum, mas no dia a dia é tratado como incontável: the data is." },
-      { label: "Expressão", text: "data breach = vazamento de dados.", example: "The data breach exposed thousands of emails.", exampleTranslation: "O vazamento de dados expôs milhares de e-mails." },
+      { label: "Exemplo", example: "The data breach exposed thousands of emails.", exampleTranslation: "O vazamento de dados expôs milhares de e-mails." },
     ],
   },
   {
@@ -68,7 +68,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Eu levanto às 6 da manhã todo dia.",
     more: [
       { label: "Expressão", text: "have a nice day = tenha um bom dia.", example: "Thanks for coming, have a nice day!", exampleTranslation: "Obrigado por vir, tenha um bom dia!" },
-      { label: "Expressão", text: "How's your day going? = Como tá sendo seu dia?", example: "Hi! How's your day going?", exampleTranslation: "Oi! Como tá sendo seu dia?" },
+      { label: "Expressão", text: "how's your day going? = como tá indo seu dia?", example: "Hi! How's your day going?", exampleTranslation: "Oi! Como tá sendo seu dia?" },
     ],
   },
   {
@@ -150,6 +150,16 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "departures = embarque, a área e o painel dos voos que saem.", example: "Departures are on the second floor.", exampleTranslation: "O embarque fica no segundo andar." },
       { label: "Verbo", text: "depart = partir, sair.", example: "The train departs at nine.", exampleTranslation: "O trem sai às nove." },
+    ],
+  },
+  {
+    term: "despite",
+    translation: "apesar de",
+    example: "Despite the rain, we went out.",
+    exampleTranslation: "Apesar da chuva, a gente saiu.",
+    more: [
+      { label: "Uso", text: "Vai sem of, seguido de substantivo ou de verbo com -ing.", example: "Despite being tired, she finished the work.", exampleTranslation: "Apesar de estar cansada, ela terminou o trabalho." },
+      { label: "Parecido", text: "in spite of." },
     ],
   },
   {
@@ -275,7 +285,7 @@ export const entries: VocabEntry[] = [
     example: "Can you look after my dog this weekend?",
     exampleTranslation: "Você pode cuidar do meu cachorro nesse fim de semana?",
     more: [
-      { label: "Expressão", text: "dog tired = morto de cansado.", example: "I'm dog tired after moving all that furniture.", exampleTranslation: "Tô morto de cansado depois de mover todos aqueles móveis." },
+      { label: "Exemplo", example: "I'm dog tired after moving all that furniture.", exampleTranslation: "Tô morto de cansado depois de mover todos aqueles móveis." },
     ],
   },
   {

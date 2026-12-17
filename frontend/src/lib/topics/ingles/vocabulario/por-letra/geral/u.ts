@@ -79,8 +79,9 @@ export const entries: VocabEntry[] = [
     example: "Everyone, please stand up.",
     exampleTranslation: "Todos, por favor, levantem-se.",
     more: [
-      { label: "Expressão", text: "What's up? = E aí?", example: "Hey, what's up?", exampleTranslation: "E aí, beleza?" },
-      { label: "Expressão", text: "be up to = estar fazendo, aprontando.", example: "What are you up to right now?", exampleTranslation: "O que você tá fazendo agora?" },
+      { label: "Expressão", text: "hey, what's up = e aí, que que tá pegando? A resposta costuma ser not much ou nothing much (nada demais).", example: "Hey, what's up?", exampleTranslation: "E aí, beleza?" },
+      { label: "Expressão", text: "be up to = estar fazendo, estar aprontando.", example: "What are you up to right now?", exampleTranslation: "O que você tá fazendo agora?" },
+      { label: "Exemplo", example: "Hey! What have you been up to lately?", exampleTranslation: "Ei! O que você andou fazendo ultimamente?" },
       { label: "Uso", text: "Aparece em muitos phrasal verbs: get up, wake up, grow up, give up, set up, hurry up." },
     ],
   },

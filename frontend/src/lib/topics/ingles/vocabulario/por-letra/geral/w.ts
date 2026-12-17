@@ -17,7 +17,7 @@ export const entries: VocabEntry[] = [
     example: "He cheated, but all's fair in love and war.",
     exampleTranslation: "Ele trapaceou, mas no amor e na guerra vale tudo.",
     more: [
-      { label: "Expressão", text: "prisoner of war = prisioneiro de guerra.", example: "His grandfather was a prisoner of war.", exampleTranslation: "O avô dele foi prisioneiro de guerra." },
+      { label: "Exemplo", example: "His grandfather was a prisoner of war.", exampleTranslation: "O avô dele foi prisioneiro de guerra." },
     ],
   },
   {
@@ -137,12 +137,22 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "what",
+    translation: "o que; qual",
+    example: "What do you want?",
+    exampleTranslation: "O que você quer?",
+    more: [
+      { label: "Exemplo", example: "What is this? I've never seen it before.", exampleTranslation: "O que é isso? Nunca vi isso antes." },
+    ],
+  },
+  {
     term: "whatever",
     translation: "o que quer que seja; tanto faz",
-    example: "Whatever it is, I'll fix it.",
-    exampleTranslation: "Seja o que for, eu resolvo.",
+    example: "Eat whatever you want.",
+    exampleTranslation: "Come o que você quiser.",
     more: [
       { label: "Expressão", text: "Whatever. = Tanto faz. (pode soar grosseiro)", example: "\"You're wrong.\" \"Whatever.\"", exampleTranslation: "\"Você tá errado.\" \"Tanto faz.\"" },
+      { label: "Expressão", text: "whatever it is = seja lá o que for.", example: "Whatever it is, I'll fix it.", exampleTranslation: "Seja o que for, eu resolvo." },
     ],
   },
   {
@@ -198,10 +208,13 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
-    term: "which is why",
-    translation: "por isso que, razão pela qual",
-    example: "I was sick, which is why I missed class.",
-    exampleTranslation: "Eu estava doente, por isso que perdi a aula.",
+    term: "which",
+    translation: "qual; que",
+    example: "Which one do you prefer?",
+    exampleTranslation: "Qual você prefere?",
+    more: [
+      { label: "Expressão", text: "which is why = por isso que, razão pela qual.", example: "I was sick, which is why I missed class.", exampleTranslation: "Eu estava doente, por isso que perdi a aula." },
+    ],
   },
   {
     term: "while",
@@ -308,10 +321,13 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "A bruxa lançou um feitiço.",
   },
   {
-    term: "with no",
-    translation: "sem",
-    example: "She left with no explanation.",
-    exampleTranslation: "Ela saiu sem explicação.",
+    term: "with",
+    translation: "com",
+    example: "I live with my parents.",
+    exampleTranslation: "Eu moro com os meus pais.",
+    more: [
+      { label: "Expressão", text: "with no = sem.", example: "She left with no explanation.", exampleTranslation: "Ela saiu sem explicação." },
+    ],
   },
   {
     term: "within",
@@ -368,12 +384,32 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "worth",
+    translation: "que vale / valor",
+    example: "This watch is worth a lot of money.",
+    exampleTranslation: "Esse relógio vale muito dinheiro.",
+    more: [
+      { label: "Expressão", text: "worth it = que vale a pena.", example: "The trip was long, but it was worth it.", exampleTranslation: "A viagem foi longa, mas valeu a pena." },
+      { label: "Uso", text: "worth + verbo com -ing = vale a pena fazer algo.", example: "This book is worth reading.", exampleTranslation: "Vale a pena ler esse livro." },
+      { label: "Substantivo", text: "worth = valor.", example: "He knows his own worth.", exampleTranslation: "Ele sabe o próprio valor." },
+    ],
+  },
+  {
     term: "worthwhile",
     translation: "que vale a pena",
     example: "Learning Docker was worthwhile.",
     exampleTranslation: "Aprender Docker valeu a pena.",
     more: [
-      { label: "Parecido", text: "worth it e worth + -ing (it's worth reading = vale a pena ler)." },
+      { label: "Parecido", text: "worth it." },
+    ],
+  },
+  {
+    term: "worthy",
+    translation: "digno, merecedor",
+    example: "He's a worthy opponent.",
+    exampleTranslation: "Ele é um oponente à altura.",
+    more: [
+      { label: "Expressão", text: "worthy of = digno de.", example: "Her work is worthy of respect.", exampleTranslation: "O trabalho dela é digno de respeito." },
     ],
   },
   {

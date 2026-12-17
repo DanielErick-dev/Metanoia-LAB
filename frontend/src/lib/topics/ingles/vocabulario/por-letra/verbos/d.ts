@@ -31,7 +31,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Substantivo", text: "debate = debate, discussão.", example: "The debate lasted two hours.", exampleTranslation: "O debate durou duas horas." },
       { label: "Adjetivo", text: "debatable = discutível.", example: "That's debatable.", exampleTranslation: "Isso é discutível." },
-      { label: "Expressão", text: "It's debatable whether... = É discutível se...", example: "It's debatable whether he was right.", exampleTranslation: "É discutível se ele estava certo." },
+      { label: "Exemplo", example: "It's debatable whether he was right.", exampleTranslation: "É discutível se ele estava certo." },
     ],
   },
   {
@@ -156,7 +156,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Adjetivo", text: "direct = direto.", example: "Is there a direct flight?", exampleTranslation: "Tem voo direto?" },
       { label: "Substantivo", text: "direction = direção.", example: "We're going in the wrong direction.", exampleTranslation: "A gente tá indo na direção errada." },
-      { label: "Expressão", text: "directions = instruções de como chegar.", example: "Can you give me directions to the hospital?", exampleTranslation: "Você pode me explicar como chegar no hospital?" },
+      { label: "Exemplo", example: "Can you give me directions to the hospital?", exampleTranslation: "Você pode me explicar como chegar no hospital?" },
     ],
   },
   {
@@ -232,16 +232,16 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "draw", past: "drew", participle: "drawn", irregular: true },
     more: [
       { label: "Substantivo", text: "draw = empate.", example: "The game ended in a draw.", exampleTranslation: "A partida terminou em empate." },
-      { label: "Expressão", text: "offer a draw = oferecer empate.", example: "He offered a draw after two hours.", exampleTranslation: "Ele ofereceu empate depois de duas horas." },
-      { label: "Expressão", text: "I'll offer a draw. = Vou oferecer empate.", example: "I'll offer a draw. The position is equal.", exampleTranslation: "Vou oferecer empate. A posição está igual." },
+      { label: "Exemplo", example: "He offered a draw after two hours.", exampleTranslation: "Ele ofereceu empate depois de duas horas." },
+      { label: "Expressão", text: "I'll offer a draw. = Vou oferecer empate. Offer a draw é oferecer empate.", example: "I'll offer a draw. The position is equal.", exampleTranslation: "Vou oferecer empate. A posição está igual." },
       { label: "Outro sentido", text: "sacar (arma, dinheiro).", example: "He drew his sword.", exampleTranslation: "Ele sacou a espada." },
     ],
   },
   {
     term: "drink",
     translation: "beber / bebida",
-    example: "I'm drinking water from this glass.",
-    exampleTranslation: "Tô bebendo água nesse copo.",
+    example: "I drink coffee every morning.",
+    exampleTranslation: "Eu bebo café toda manhã.",
     conjugation: { base: "drink", past: "drank", participle: "drunk", irregular: true },
     more: [
       { label: "Substantivo", text: "drink = bebida.", example: "Do ya want a drink?", exampleTranslation: "Você quer uma bebida?" },

@@ -20,6 +20,10 @@ export const inglesVocabularioGeral: TopicData = {
           translation: "aeroporto",
           example: "I'll drop you off at the airport.",
           exampleTranslation: "Eu te deixo no aeroporto.",
+          more: [
+            { label: "Exemplo", example: "We need to be at the airport two hours early.", exampleTranslation: "A gente precisa estar no aeroporto duas horas antes." },
+            { label: "Exemplo", example: "Can you pick me up at the airport?", exampleTranslation: "Você pode me buscar no aeroporto?" },
+          ],
         },
         {
           term: "backyard",

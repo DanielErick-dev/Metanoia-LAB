@@ -37,6 +37,16 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "A campanha mira usuários jovens.",
   },
   {
+    term: "capisce",
+    translation: "entendeu? (gíria)",
+    example: "Do it now, capisce?",
+    exampleTranslation: "Faça agora, entendeu?",
+    more: [
+      { label: "Uso", text: "capisce / capito = entendeu? / entendido. Capisce é a pergunta e capito é a resposta.", example: "“Capisce?” “Capito.”", exampleTranslation: "“Entendeu?” “Entendido.”" },
+      { label: "Origem", text: "Gíria de origem italiana, comum no inglês americano (tipo filmes de máfia)." },
+    ],
+  },
+  {
     term: "capsule",
     translation: "cápsula",
     example: "Swallow the capsule whole, don't open it.",
@@ -314,6 +324,18 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "clear",
+    translation: "claro; limpo, livre / limpar, liberar",
+    example: "The instructions are clear.",
+    exampleTranslation: "As instruções são claras.",
+    conjugation: { base: "clear", past: "cleared", participle: "cleared", irregular: false },
+    more: [
+      { label: "Verbo", text: "clear = limpar, liberar, esvaziar.", example: "Can you clear the table?", exampleTranslation: "Você pode tirar a mesa?" },
+      { label: "Phrasal verb", british: true, text: "clear off = ir embora, cair fora (informal e meio rude). Geralmente é uma ordem.", example: "Clear off!", exampleTranslation: "Cai fora!" },
+      { label: "Advérbio", text: "clearly = claramente.", example: "She explained everything clearly.", exampleTranslation: "Ela explicou tudo claramente." },
+    ],
+  },
+  {
     term: "cleaver",
     translation: "cutelo",
     example: "The butcher used a cleaver to cut the bone.",
@@ -409,7 +431,7 @@ export const entries: VocabEntry[] = [
     example: "This is a common design pattern in software.",
     exampleTranslation: "Esse é um padrão de projeto comum em software.",
     more: [
-      { label: "Expressão", text: "common sense = bom senso.", example: "Use some common sense.", exampleTranslation: "Usa um pouco de bom senso." },
+      { label: "Exemplo", example: "Use some common sense.", exampleTranslation: "Usa um pouco de bom senso." },
     ],
   },
   {
@@ -418,7 +440,7 @@ export const entries: VocabEntry[] = [
     example: "She works at a tech company.",
     exampleTranslation: "Ela trabalha em uma empresa de tecnologia.",
     more: [
-      { label: "Outro sentido", text: "companhia: keep someone company = fazer companhia a alguém.", example: "Thanks for keeping me company.", exampleTranslation: "Obrigado por me fazer companhia." },
+      { label: "Outro sentido", text: "companhia.", example: "Thanks for keeping me company.", exampleTranslation: "Obrigado por me fazer companhia." },
     ],
   },
   {
@@ -436,7 +458,7 @@ export const entries: VocabEntry[] = [
     example: "I understood the concept.",
     exampleTranslation: "Eu entendi o conceito.",
     more: [
-      { label: "Expressão", text: "proof of concept = prova de conceito.", example: "We built a proof of concept in two days.", exampleTranslation: "A gente fez uma prova de conceito em dois dias." },
+      { label: "Exemplo", example: "We built a proof of concept in two days.", exampleTranslation: "A gente fez uma prova de conceito em dois dias." },
     ],
   },
   {
@@ -491,7 +513,7 @@ export const entries: VocabEntry[] = [
     example: "Sign the contract here.",
     exampleTranslation: "Assine o contrato aqui.",
     more: [
-      { label: "Expressão", text: "breach of contract = quebra de contrato.", example: "They sued him for breach of contract.", exampleTranslation: "Eles processaram ele por quebra de contrato." },
+      { label: "Exemplo", example: "They sued him for breach of contract.", exampleTranslation: "Eles processaram ele por quebra de contrato." },
     ],
   },
   {
@@ -551,6 +573,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "coward",
+    translation: "covarde",
+    example: "Don't be a coward.",
+    exampleTranslation: "Não seja covarde.",
+    more: [
+      { label: "Adjetivo", text: "cowardly = covarde.", example: "That was a cowardly attack.", exampleTranslation: "Foi um ataque covarde." },
+      { label: "Substantivo", text: "cowardice = covardia.", example: "They accused him of cowardice.", exampleTranslation: "Eles o acusaram de covardia." },
+    ],
+  },
+  {
     term: "crap",
     translation: "porcaria",
     example: "I’m tired of this crap job.",
@@ -582,7 +614,7 @@ export const entries: VocabEntry[] = [
     example: "Developers should be able to charge credit cards.",
     exampleTranslation: "Os desenvolvedores devem conseguir cobrar cartões de crédito.",
     more: [
-      { label: "Expressão", text: "credit card = cartão de crédito.", example: "Can I pay by credit card?", exampleTranslation: "Posso pagar com cartão de crédito?" },
+      { label: "Exemplo", example: "Can I pay by credit card?", exampleTranslation: "Posso pagar com cartão de crédito?" },
     ],
   },
   {

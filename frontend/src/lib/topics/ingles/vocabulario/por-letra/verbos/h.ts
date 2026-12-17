@@ -9,7 +9,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "hand", past: "handed", participle: "handed", irregular: false },
     more: [
       { label: "Phrasal verb", text: "hand over = entregar.", example: "Hand over the keys.", exampleTranslation: "Entrega as chaves." },
-      { label: "Expressão", text: "hand it over = entrega isso.", example: "That's my phone, hand it over.", exampleTranslation: "Esse celular é meu, entrega isso." },
+      { label: "Exemplo", example: "That's my phone, hand it over.", exampleTranslation: "Esse celular é meu, entrega isso." },
       { label: "Substantivo", text: "hand = mão.", example: "Wash your hands before eating.", exampleTranslation: "Lava as mãos antes de comer." },
     ],
   },
@@ -56,7 +56,6 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Outro sentido", text: "comer, beber, tomar.", example: "May I have a beer, please?", exampleTranslation: "Posso tomar uma cerveja, por favor?" },
       { label: "Expressão", text: "have a fight = brigar.", example: "They had a fight, but they made up.", exampleTranslation: "Eles brigaram, mas fizeram as pazes." },
-      { label: "Expressão", text: "have a nice day = tenha um bom dia.", example: "Thanks for coming, have a nice day!", exampleTranslation: "Obrigado por vir, tenha um bom dia!" },
       { label: "Expressão", text: "have to = ter que.", example: "I have to go now.", exampleTranslation: "Tenho que ir agora." },
       { label: "Variação", text: "t'have = to have (fala dialetal).", example: "It's nice t'have friends.", exampleTranslation: "É bom ter amigos." },
       { label: "Forma", text: "3ª pessoa: has. Também é auxiliar dos tempos perfeitos (I have seen)." },
@@ -79,7 +78,8 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Não te ouvi chegar.",
     conjugation: { base: "hear", past: "heard", participle: "heard", irregular: true },
     more: [
-      { label: "Expressão", text: "hear from = ter notícias de.", example: "We haven't heard from him yet.", exampleTranslation: "Ainda não tivemos notícias dele." },
+      { label: "Expressão", text: "hear from = ter notícias de.", example: "Have you heard from your brother?", exampleTranslation: "Você teve notícias do seu irmão?" },
+      { label: "Exemplo", example: "We haven't heard from him yet.", exampleTranslation: "Ainda não tivemos notícias dele." },
       { label: "Diferença", text: "hear = ouvir (sem esforço); listen = escutar com atenção." },
     ],
   },
@@ -112,14 +112,26 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Eles contrataram um novo desenvolvedor.",
     conjugation: { base: "hire", past: "hired", participle: "hired", irregular: false },
     more: [
-      { label: "Particípio", text: "hired = contratado." },
+      { label: "Particípio", text: "hired = contratado.", example: "Congratulations, you're hired!", exampleTranslation: "Parabéns, você está contratado!" },
+    ],
+  },
+  {
+    term: "hit",
+    translation: "bater, acertar, atingir",
+    example: "The ball hit the window.",
+    exampleTranslation: "A bola acertou a janela.",
+    conjugation: { base: "hit", past: "hit", participle: "hit", irregular: true },
+    more: [
+      { label: "Expressão", text: "hit the nail on the head = acertar em cheio, acertar na mosca.", example: "You hit the nail on the head with that comment.", exampleTranslation: "Você acertou na mosca com esse comentário." },
+      { label: "Origem", text: "literalmente “acertar o prego na cabeça”, ou seja, bem no ponto." },
+      { label: "Substantivo", text: "hit = sucesso.", example: "The song was a big hit.", exampleTranslation: "A música foi um grande sucesso." },
     ],
   },
   {
     term: "hold",
     translation: "segurar; manter",
-    example: "I'm holding a pen.",
-    exampleTranslation: "Tô segurando uma caneta.",
+    example: "Hold my bag, please.",
+    exampleTranslation: "Segura minha bolsa, por favor.",
     conjugation: { base: "hold", past: "held", participle: "held", irregular: true },
     more: [
       { label: "Expressão", text: "hold still = fica parado.", example: "Hold still, I'm taking the photo.", exampleTranslation: "Fica parado, tô tirando a foto." },

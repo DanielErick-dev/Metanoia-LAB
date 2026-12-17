@@ -42,6 +42,7 @@ export const inglesReacoesInterjeicoes: TopicData = {
         },
         {
           phrase: "that's amazing",
+          sentence: true,
           translation: "que incrível",
           example: "You finished the marathon? That's amazing!",
           exampleTranslation: "Você terminou a maratona? Que incrível!",

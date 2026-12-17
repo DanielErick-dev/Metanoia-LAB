@@ -149,7 +149,7 @@ export const entries: VocabEntry[] = [
     example: "Is this seat taken?",
     exampleTranslation: "Esse lugar tá ocupado?",
     more: [
-      { label: "Expressão", text: "window seat = assento na janela; aisle seat = assento no corredor.", example: "Can I have a window seat?", exampleTranslation: "Pode ser um assento na janela?" },
+      { label: "Expressão", text: "window seat = assento na janela.", example: "Can I have a window seat?", exampleTranslation: "Pode ser um assento na janela?" },
       { label: "Expressão", text: "seat belt = cinto de segurança.", example: "Fasten your seat belt.", exampleTranslation: "Aperta o cinto." },
       { label: "Expressão", text: "take a seat = sentar-se.", example: "Please, take a seat.", exampleTranslation: "Por favor, sente-se." },
     ],
@@ -250,7 +250,7 @@ export const entries: VocabEntry[] = [
     example: "It's a shame you can't come.",
     exampleTranslation: "É uma pena que você não possa vir.",
     more: [
-      { label: "Expressão", text: "That's a real shame = que pena mesmo.", example: "You're leaving already? That's a real shame.", exampleTranslation: "Já vai embora? Que pena." },
+      { label: "Expressão", text: "a real shame = uma pena e tanto, que desperdício.", example: "You're leaving already? That's a real shame.", exampleTranslation: "Já vai embora? Que pena." },
       { label: "Outro sentido", text: "vergonha.", example: "Shame on you!", exampleTranslation: "Que vergonha!" },
     ],
   },
@@ -307,10 +307,10 @@ export const entries: VocabEntry[] = [
   {
     term: "shocker",
     translation: "surpresa chocante",
-    example: "He was late again? Giant shocker.",
-    exampleTranslation: "Ele se atrasou de novo? Que surpresa (só que não).",
+    example: "The ending of the movie was a shocker.",
+    exampleTranslation: "O final do filme foi uma surpresa chocante.",
     more: [
-      { label: "Uso", text: "Muito usado com ironia, pra algo que não surpreende ninguém." },
+      { label: "Expressão", text: "giant shocker = grande surpresa. Quase sempre com ironia, pra algo que não surpreende ninguém.", example: "He was late again? Giant shocker.", exampleTranslation: "Ele se atrasou de novo? Que surpresa (só que não)." },
       { label: "Verbo", text: "shock = chocar.", example: "The news shocked everyone.", exampleTranslation: "A notícia chocou todo mundo." },
     ],
   },
@@ -328,7 +328,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Outro sentido", text: "baixo (de altura).", example: "He's short, but he plays basketball.", exampleTranslation: "Ele é baixo, mas joga basquete." },
       { label: "Expressão", text: "short-lived = de vida curta, de curta duração.", example: "Short-lived access tokens are more secure.", exampleTranslation: "Access tokens de vida curta são mais seguros." },
-      { label: "Expressão", text: "a short-lived cache = um cache de curta duração.", example: "We keep the results in a short-lived cache.", exampleTranslation: "A gente guarda os resultados num cache de curta duração." },
+      { label: "Exemplo", example: "We keep the results in a short-lived cache.", exampleTranslation: "A gente guarda os resultados num cache de curta duração." },
       { label: "Formação", text: "short + lived, que aqui vem de life (vida), e não do verbo live." },
       { label: "Oposto", text: "long-lived = de vida longa, que dura bastante.", example: "WebSockets keep a long-lived connection open.", exampleTranslation: "WebSockets mantêm uma conexão de longa duração aberta." },
     ],
@@ -429,7 +429,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Eu adoro andar de skate no parque nos fins de semana.",
     conjugation: { base: "skateboard", past: "skateboarded", participle: "skateboarded", irregular: false },
     more: [
-      { label: "Expressão", text: "go skateboarding = andar de skate.", example: "Let's go skateboarding after school.", exampleTranslation: "Vamos andar de skate depois da aula." },
+      { label: "Expressão", text: "to go skateboarding = andar de skate.", example: "Let's go skateboarding after school.", exampleTranslation: "Vamos andar de skate depois da aula." },
     ],
   },
   {
@@ -516,7 +516,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Ela anda tão rápido que eu não consigo acompanhar.",
     more: [
       { label: "Outro sentido", text: "então, por isso.", example: "It was raining, so we stayed home.", exampleTranslation: "Tava chovendo, então ficamos em casa." },
-      { label: "Expressão", text: "so far = até agora.", example: "So far, so good.", exampleTranslation: "Até agora, tudo bem." },
+      { label: "Exemplo", example: "So far, so good.", exampleTranslation: "Até agora, tudo bem." },
     ],
   },
   {
@@ -572,7 +572,7 @@ export const entries: VocabEntry[] = [
     example: "Clickjacking tricks you into clicking something hidden.",
     exampleTranslation: "O clickjacking te engana pra clicar em algo escondido.",
     more: [
-      { label: "Expressão", text: "something else = outra coisa, algo mais.", example: "Let's try something else.", exampleTranslation: "Vamos tentar outra coisa." },
+      { label: "Exemplo", example: "Let's try something else.", exampleTranslation: "Vamos tentar outra coisa." },
       { label: "Outro sentido", text: "something else também é elogio: algo fora de série.", example: "This food is something else!", exampleTranslation: "Essa comida é demais!" },
     ],
   },
@@ -658,7 +658,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "A rainha fez um longo discurso.",
     more: [
       { label: "Verbo", text: "speak.", example: "Can you speak more slowly, please?", exampleTranslation: "Você pode falar mais devagar, por favor?" },
-      { label: "Expressão", text: "freedom of speech = liberdade de expressão.", example: "Freedom of speech is a basic right.", exampleTranslation: "Liberdade de expressão é um direito básico." },
+      { label: "Exemplo", example: "Freedom of speech is a basic right.", exampleTranslation: "Liberdade de expressão é um direito básico." },
     ],
   },
   {
@@ -813,7 +813,7 @@ export const entries: VocabEntry[] = [
     example: "Are you still here?",
     exampleTranslation: "Você ainda tá aqui?",
     more: [
-      { label: "Expressão", text: "hold still = fica parado.", example: "Hold still, I'm taking the photo.", exampleTranslation: "Fica parado, tô tirando a foto." },
+      { label: "Exemplo", example: "Hold still, I'm taking the photo.", exampleTranslation: "Fica parado, tô tirando a foto." },
     ],
   },
   {
@@ -948,7 +948,9 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "be sure = ter certeza.", example: "I want to be sure before I deploy.", exampleTranslation: "Quero ter certeza antes de fazer o deploy." },
       { label: "Expressão", text: "make sure = garantir, certificar-se.", example: "Make sure developers can do the task.", exampleTranslation: "Garanta que os desenvolvedores consigam fazer a tarefa." },
+      { label: "Diferença", text: "make sure é garantir; be sure é ter certeza." },
       { label: "Outro sentido", text: "sure = claro, pode (como resposta).", example: "\"Can I sit here?\" \"Sure.\"", exampleTranslation: "\"Posso sentar aqui?\" \"Claro.\"" },
+      { label: "Expressão", text: "sure thing = claro, pode deixar, combinado.", example: "“Can you send me the file?” “Sure thing!”", exampleTranslation: "“Pode me mandar o arquivo?” “Claro!”" },
     ],
   },
   {

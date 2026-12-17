@@ -35,11 +35,12 @@ export const entries: VocabEntry[] = [
   {
     term: "quick",
     translation: "rápido",
-    example: "She finished the race quick as a bullet.",
-    exampleTranslation: "Ela terminou a corrida rápida como uma bala.",
+    example: "That was quick!",
+    exampleTranslation: "Que rápido!",
     more: [
       { label: "Advérbio", text: "quickly = rapidamente.", example: "Come here quickly!", exampleTranslation: "Vem aqui rápido!" },
       { label: "Expressão", text: "a quick question = uma perguntinha rápida.", example: "Can I ask you a quick question?", exampleTranslation: "Posso te fazer uma perguntinha rápida?" },
+      { label: "Expressão", text: "quick as a bullet = rápido como uma bala.", example: "She finished the race quick as a bullet.", exampleTranslation: "Ela terminou a corrida rápida como uma bala." },
     ],
   },
   {

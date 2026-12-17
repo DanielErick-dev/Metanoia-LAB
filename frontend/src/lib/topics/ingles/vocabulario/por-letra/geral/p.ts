@@ -77,6 +77,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "party",
+    translation: "festa; parte (num acordo)",
+    example: "Are you coming to the party?",
+    exampleTranslation: "Você vem pra festa?",
+    more: [
+      { label: "Outro sentido", text: "parte (num acordo).", example: "Both parties signed the contract.", exampleTranslation: "As duas partes assinaram o contrato." },
+      { label: "Adjetivo", text: "third-party = de terceiros. First party é a própria plataforma; third party é outra empresa.", example: "Third-party apps access your data.", exampleTranslation: "Apps de terceiros acessam seus dados." },
+    ],
+  },
+  {
     term: "passenger",
     translation: "passageiro",
     example: "All passengers must show their boarding pass.",
@@ -219,7 +229,6 @@ export const entries: VocabEntry[] = [
     example: "Can I have a piece of pizza?",
     exampleTranslation: "Posso pegar um pedaço de pizza?",
     more: [
-      { label: "Expressão", text: "piece of cake = moleza.", example: "The test was a piece of cake.", exampleTranslation: "A prova foi moleza." },
       { label: "No xadrez", text: "piece = peça. Na conversa, inclui o peão; no sentido técnico, pieces são só as outras, por isso se diz pieces and pawns.", example: "Which piece do you want to move?", exampleTranslation: "Qual peça você quer mover?" },
     ],
   },
@@ -309,7 +318,8 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "please", past: "pleased", participle: "pleased", irregular: false },
     more: [
       { label: "Verbo", text: "please = agradar.", example: "You can't please everyone.", exampleTranslation: "Não dá pra agradar todo mundo." },
-      { label: "Adjetivo", text: "pleased = satisfeito, contente.", example: "He is pleased with himself.", exampleTranslation: "Ele está satisfeito consigo mesmo." },
+      { label: "Adjetivo", text: "pleased = satisfeito, contente.", example: "I'm pleased with the result.", exampleTranslation: "Estou satisfeito com o resultado." },
+      { label: "Expressão", text: "pleased with himself/herself/itself = satisfeito consigo mesmo (meio convencido).", example: "He is pleased with himself.", exampleTranslation: "Ele está satisfeito consigo mesmo." },
     ],
   },
   {
@@ -541,7 +551,7 @@ export const entries: VocabEntry[] = [
     example: "He's prone to colds.",
     exampleTranslation: "Ele vive pegando resfriado.",
     more: [
-      { label: "Expressão", text: "error-prone = propenso a erros.", example: "Manual deployments are error-prone.", exampleTranslation: "Deploys manuais são propensos a erros." },
+      { label: "Exemplo", example: "Manual deployments are error-prone.", exampleTranslation: "Deploys manuais são propensos a erros." },
     ],
   },
   {

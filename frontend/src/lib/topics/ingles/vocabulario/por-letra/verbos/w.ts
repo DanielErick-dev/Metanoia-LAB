@@ -50,6 +50,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Phrasal verb", text: "watch out = cuidado!", example: "Watch out! There's a car coming.", exampleTranslation: "Cuidado! Tem um carro vindo." },
       { label: "Substantivo", text: "watch = relógio de pulso.", example: "My watch stopped working.", exampleTranslation: "Meu relógio parou de funcionar." },
+      { label: "Outro sentido", text: "tomar cuidado com.", example: "Watch your step!", exampleTranslation: "Cuidado onde pisa!" },
     ],
   },
   {
@@ -106,6 +107,18 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "wind",
+    translation: "enrolar; dar corda / vento",
+    example: "He wound the rope around the tree.",
+    exampleTranslation: "Ele enrolou a corda na árvore.",
+    conjugation: { base: "wind", past: "wound", participle: "wound", irregular: true },
+    more: [
+      { label: "Substantivo", text: "wind = vento.", example: "The wind is strong today.", exampleTranslation: "O vento está forte hoje." },
+      { label: "Phrasal verb", text: "wind up = acabar (em algum lugar ou situação).", example: "I wound up in the wrong city.", exampleTranslation: "Eu acabei na cidade errada." },
+      { label: "Phrasal verb", british: true, text: "wind someone up = provocar, zoar alguém.", example: "Are you winding me up?", exampleTranslation: "Tá me zoando?" },
+    ],
+  },
+  {
     term: "wish",
     translation: "desejar",
     example: "I wish I could fly.",
@@ -149,7 +162,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Se eu fosse você, eu pediria desculpas.",
     more: [
       { label: "Exemplo", example: "If only I had studied, I would have passed the exam.", exampleTranslation: "Se ao menos eu tivesse estudado, teria passado na prova." },
-      { label: "Expressão", text: "would like = gostaria; would rather = preferiria.", example: "I would like a coffee, but I would rather have tea.", exampleTranslation: "Eu gostaria de um café, mas preferiria um chá." },
+      { label: "Expressão", text: "would like = gostaria (educado); would rather = preferiria.", example: "I would like a coffee, but I would rather have tea.", exampleTranslation: "Eu gostaria de um café, mas preferiria um chá." },
       { label: "Forma", text: "Contração: I'd, you'd; negativa: wouldn't." },
     ],
   },
@@ -167,8 +180,8 @@ export const entries: VocabEntry[] = [
   {
     term: "write",
     translation: "escrever",
-    example: "I'm writing in my notebook.",
-    exampleTranslation: "Tô escrevendo no meu caderno.",
+    example: "She writes every day.",
+    exampleTranslation: "Ela escreve todo dia.",
     conjugation: { base: "write", past: "wrote", participle: "written", irregular: true },
     more: [
       { label: "Phrasal verb", text: "write down = anotar.", example: "Write down my number.", exampleTranslation: "Anota meu número." },

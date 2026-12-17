@@ -8,8 +8,8 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Leva um guarda-chuva, parece que vai chover.",
     conjugation: { base: "take", past: "took", participle: "taken", irregular: true },
     more: [
-      { label: "Expressão", text: "take care = se cuida.", example: "It was great talking to you, take care!", exampleTranslation: "Foi ótimo falar com você, se cuida!" },
-      { label: "Expressão", text: "take a photo = tirar uma foto.", example: "Hold still, I'm taking the photo.", exampleTranslation: "Fica parado, tô tirando a foto." },
+      { label: "Exemplo", example: "It was great talking to you, take care!", exampleTranslation: "Foi ótimo falar com você, se cuida!" },
+      { label: "Exemplo", example: "Hold still, I'm taking the photo.", exampleTranslation: "Fica parado, tô tirando a foto." },
       { label: "Outro sentido", text: "demorar, levar (tempo).", example: "It takes a lot of effort.", exampleTranslation: "Dá muito trabalho." },
       { label: "Phrasal verb", text: "take off = sair correndo, de repente e rápido, tipo “vazar”.", example: "He took off when he saw the guards.", exampleTranslation: "Ele saiu correndo quando viu os guardas." },
       { label: "Phrasal verb", text: "take off = decolar.", example: "The plane will take off in ten minutes.", exampleTranslation: "O avião vai decolar em dez minutos." },
@@ -79,6 +79,18 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "terrify",
+    translation: "apavorar, aterrorizar",
+    example: "The storm terrified the children.",
+    exampleTranslation: "A tempestade apavorou as crianças.",
+    conjugation: { base: "terrify", past: "terrified", participle: "terrified", irregular: false },
+    more: [
+      { label: "Adjetivo", text: "terrified = apavorado, aterrorizado.", example: "I was too terrified to move.", exampleTranslation: "Eu estava apavorado demais pra me mexer." },
+      { label: "Expressão", text: "terrified of = com pavor de.", example: "She was terrified of spiders.", exampleTranslation: "Ela tinha pavor de aranhas." },
+      { label: "Substantivo", text: "terror = terror, pavor.", example: "He screamed in terror.", exampleTranslation: "Ele gritou de pavor." },
+    ],
+  },
+  {
     term: "thank",
     translation: "agradecer",
     example: "Thank goodness you're okay.",
@@ -100,6 +112,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Outro sentido", text: "achar, ter uma opinião.", example: "I think it's a good idea.", exampleTranslation: "Acho que é uma boa ideia." },
       { label: "Substantivo", text: "thought = pensamento.", example: "That's a nice thought.", exampleTranslation: "Que pensamento legal." },
+      { label: "Expressão", text: "think about = pensar sobre, pensar em.", example: "Let me think about it and I'll call you tomorrow.", exampleTranslation: "Deixa eu pensar sobre isso e te ligo amanhã." },
     ],
   },
   {
@@ -122,7 +135,18 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Phrasal verb", text: "throw up = vomitar.", example: "I feel like I'm going to throw up.", exampleTranslation: "Sinto que vou vomitar." },
       { label: "Phrasal verb", text: "throw away = jogar fora.", example: "Don't throw away those boxes.", exampleTranslation: "Não joga fora essas caixas." },
-      { label: "Expressão", text: "throw caution to the wind = jogar a cautela pro alto.", example: "For once, she threw caution to the wind and quit.", exampleTranslation: "Pela primeira vez, ela jogou a cautela pro alto e pediu demissão." },
+      { label: "Exemplo", example: "For once, she threw caution to the wind and quit.", exampleTranslation: "Pela primeira vez, ela jogou a cautela pro alto e pediu demissão." },
+    ],
+  },
+  {
+    term: "toss",
+    translation: "jogar, arremessar (de leve, sem cuidado)",
+    example: "Toss me the keys.",
+    exampleTranslation: "Joga as chaves pra mim.",
+    conjugation: { base: "toss", past: "tossed", participle: "tossed", irregular: false },
+    more: [
+      { label: "Expressão", text: "toss a coin = tirar cara ou coroa.", example: "Let's toss a coin to decide.", exampleTranslation: "Vamos tirar cara ou coroa pra decidir." },
+      { label: "Expressão", text: "toss and turn = rolar na cama sem conseguir dormir.", example: "I tossed and turned all night.", exampleTranslation: "Rolei na cama a noite toda." },
     ],
   },
   {
@@ -222,12 +246,11 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Vire à esquerda na esquina.",
     conjugation: { base: "turn", past: "turned", participle: "turned", irregular: false },
     more: [
-      { label: "Phrasal verb", text: "turn on / turn off = ligar / desligar.", example: "Turn on the lights, please.", exampleTranslation: "Acende as luzes, por favor." },
-      { label: "Exemplo", example: "Turn off the TV before you sleep.", exampleTranslation: "Desliga a TV antes de dormir." },
+      { label: "Phrasal verb", text: "turn on = ligar, acender.", example: "Turn on the lights, please.", exampleTranslation: "Acende as luzes, por favor." },
+      { label: "Phrasal verb", text: "turn off = desligar.", example: "Turn off the TV before you sleep.", exampleTranslation: "Desliga a TV antes de dormir." },
       { label: "Expressão", text: "turn your back on = virar as costas pra.", example: "Don't turn your back on your friends.", exampleTranslation: "Não vire as costas pros seus amigos." },
-      { label: "Substantivo", text: "turn = vez.", example: "It's your turn.", exampleTranslation: "É a sua vez." },
-      { label: "Expressão", text: "Your turn. = Sua vez.", example: "Your turn, I already moved.", exampleTranslation: "Sua vez, eu já joguei." },
-      { label: "Expressão", text: "my turn = minha vez.", example: "It's my turn.", exampleTranslation: "É a minha vez." },
+      { label: "Substantivo", text: "my turn = minha vez.", example: "It's my turn.", exampleTranslation: "É a minha vez." },
+      { label: "Expressão", text: "Your turn. = Sua vez. Também se diz it's your turn.", example: "Your turn, I already moved.", exampleTranslation: "Sua vez, eu já joguei." },
       { label: "Phrasal verb", text: "turn out (to be) = acabar se revelando, no fim ser.", example: "The plan turned out to be a mistake.", exampleTranslation: "O plano acabou se revelando um erro." },
       { label: "Exemplo", example: "It turned out that he was right.", exampleTranslation: "No fim das contas, ele tinha razão." },
     ],

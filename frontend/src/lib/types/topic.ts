@@ -49,6 +49,7 @@ export interface ExpressionVariant {
 
 export interface ExpressionEntry {
   phrase: string;
+  sentence?: boolean;
   native?: string;
   translation: string;
   explanation?: string;

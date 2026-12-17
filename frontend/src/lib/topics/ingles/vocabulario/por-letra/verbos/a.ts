@@ -142,7 +142,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "apply to = valer para / ser válido para.", example: "This rule applies to all users.", exampleTranslation: "Essa regra vale para todos os usuários." },
       { label: "Expressão", text: "apply for = se candidatar a.", example: "I applied for a developer job.", exampleTranslation: "Eu me candidatei a uma vaga de desenvolvedor." },
-      { label: "Expressão", text: "apply a patch = aplicar uma correção.", example: "We need to apply a patch to the server.", exampleTranslation: "A gente precisa aplicar uma correção no servidor." },
+      { label: "Exemplo", example: "We need to apply a patch to the server.", exampleTranslation: "A gente precisa aplicar uma correção no servidor." },
       { label: "Substantivo", text: "application (aplicação, candidatura).", example: "I sent my application yesterday.", exampleTranslation: "Mandei minha candidatura ontem." },
       { label: "Outro sentido", text: "passar (creme, pomada).", example: "Apply a thin layer to the skin.", exampleTranslation: "Passe uma camada fina na pele." },
     ],

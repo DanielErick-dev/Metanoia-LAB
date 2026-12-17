@@ -100,7 +100,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "charge", past: "charged", participle: "charged", irregular: false },
     more: [
       { label: "Outro sentido", text: "carregar (bateria).", example: "I need to charge the battery.", exampleTranslation: "Preciso carregar a bateria." },
-      { label: "Expressão", text: "free of charge = grátis.", example: "The update is free of charge.", exampleTranslation: "A atualização é grátis." },
+      { label: "Exemplo", example: "The update is free of charge.", exampleTranslation: "A atualização é grátis." },
       { label: "Diferença", text: "carregar no sentido de levar é carry; carregar dados ou uma página é load." },
     ],
   },
@@ -111,8 +111,8 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "O cachorro perseguiu o gato.",
     conjugation: { base: "chase", past: "chased", participle: "chased", irregular: false },
     more: [
-      { label: "Expressão", text: "chase your dreams = correr atrás dos seus sonhos.", example: "Don't be afraid to chase your dreams.", exampleTranslation: "Não tenha medo de correr atrás dos seus sonhos." },
-      { label: "Substantivo", text: "a car chase = perseguição de carro.", example: "The movie has a great car chase.", exampleTranslation: "O filme tem uma perseguição de carro incrível." },
+      { label: "Exemplo", example: "Don't be afraid to chase your dreams.", exampleTranslation: "Não tenha medo de correr atrás dos seus sonhos." },
+      { label: "Substantivo", text: "chase = perseguição.", example: "The movie has a great car chase.", exampleTranslation: "O filme tem uma perseguição de carro incrível." },
       { label: "Expressão", text: "cut to the chase = ir direto ao ponto.", example: "Let's cut to the chase: what do you need?", exampleTranslation: "Vamos direto ao ponto: do que você precisa?" },
     ],
   },
@@ -217,9 +217,11 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Entra, a porta tá aberta.",
     conjugation: { base: "come", past: "came", participle: "come", irregular: true },
     more: [
-      { label: "Expressão", text: "come on = vamos!, anda!; ah, qual é.", example: "Come on, we're going to be late!", exampleTranslation: "Vamos, a gente vai se atrasar!" },
+      { label: "Expressão", text: "come on = vamos!, anda!", example: "Come on, we're going to be late!", exampleTranslation: "Vamos, a gente vai se atrasar!" },
+      { label: "Expressão", text: "oh, come on = ah, qual é.", example: "Oh, come on, it's not that bad.", exampleTranslation: "Ah, qual é, não é tão ruim assim." },
       { label: "Expressão", text: "here it comes = lá vem.", example: "Here it comes, the bug report.", exampleTranslation: "Lá vem, o relatório de bug." },
       { label: "Phrasal verb", text: "come back = voltar.", example: "After the surgery, she came back stronger than ever.", exampleTranslation: "Depois da cirurgia, ela voltou mais forte do que nunca." },
+      { label: "Phrasal verb", text: "come in = entrar.", example: "Can I come in?", exampleTranslation: "Posso entrar?" },
       { label: "Expressão", text: "Thanks for coming in = obrigado por vir.", example: "Thanks for coming in today, have a seat.", exampleTranslation: "Obrigado por vir hoje, senta aí." },
       { label: "Expressão", text: "come again = como é? pode repetir?", example: "Come again? I didn't catch that.", exampleTranslation: "Como é? Não entendi." },
     ],
@@ -368,8 +370,8 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Scope creep é um problema comum em projetos de software.",
     conjugation: { base: "creep", past: "crept", participle: "crept", irregular: true },
     more: [
-      { label: "Expressão", text: "scope creep = o escopo do projeto crescendo sem controle.", example: "Watch out for scope creep in this project.", exampleTranslation: "Cuidado com o escopo crescendo sem controle nesse projeto." },
-      { label: "Expressão", text: "payload creep = o payload que vai inchando.", example: "Payload creep made our responses huge.", exampleTranslation: "O payload foi inchando e deixou nossas respostas enormes." },
+      { label: "Exemplo", example: "Watch out for scope creep in this project.", exampleTranslation: "Cuidado com o escopo crescendo sem controle nesse projeto." },
+      { label: "Exemplo", example: "Payload creep made our responses huge.", exampleTranslation: "O payload foi inchando e deixou nossas respostas enormes." },
     ],
   },
   {

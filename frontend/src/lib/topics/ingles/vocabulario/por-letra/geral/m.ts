@@ -93,10 +93,10 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "O que foi? Você parece cansado.",
     conjugation: { base: "matter", past: "mattered", participle: "mattered", irregular: false },
     more: [
-      { label: "Expressão", text: "what's the matter with…? = qual o problema com…?", example: "What's the matter with her?", exampleTranslation: "Qual é o problema dela?" },
+      { label: "Expressão", text: "what's the matter? = o que foi?, qual é o problema? Com with, fala de alguém ou de algo.", example: "What's the matter with her?", exampleTranslation: "Qual é o problema dela?" },
       { label: "Verbo", text: "matter = importar.", example: "It doesn't matter.", exampleTranslation: "Não importa." },
-      { label: "Expressão", text: "in a matter of days = em questão de dias.", example: "We'll be done in a matter of days.", exampleTranslation: "Vamos terminar em questão de dias." },
-      { label: "Expressão", text: "in a matter of minutes = em questão de minutos.", example: "The tickets sold out in a matter of minutes.", exampleTranslation: "Os ingressos esgotaram em questão de minutos." },
+      { label: "Expressão", text: "in a matter of days / minutes = em questão de dias / minutos.", example: "We'll be done in a matter of days.", exampleTranslation: "Vamos terminar em questão de dias." },
+      { label: "Exemplo", example: "The tickets sold out in a matter of minutes.", exampleTranslation: "Os ingressos esgotaram em questão de minutos." },
       { label: "Expressão", text: "for that matter = aliás, pra falar a verdade.", example: "I don't use Windows, or Mac for that matter.", exampleTranslation: "Eu não uso Windows, nem Mac, aliás." },
       { label: "Diferença", text: "for that matter é diferente de speaking of (por falar nisso)." },
     ],
@@ -137,6 +137,15 @@ export const entries: VocabEntry[] = [
       { label: "Verbo", text: "means também é o verbo mean (significa).", example: "What does this mean?", exampleTranslation: "O que isso significa?" },
       { label: "Expressão", text: "by means of = por meio de, através de.", example: "You can log in by means of a token.", exampleTranslation: "Você pode entrar por meio de um token." },
       { label: "Uso", text: "by means of é formal. Aparece bastante em livro técnico; no dia a dia, usa-se by + -ing ou through.", example: "He escaped by means of a rope.", exampleTranslation: "Ele escapou por meio de uma corda." },
+    ],
+  },
+  {
+    term: "meantime",
+    translation: "meio-tempo, ínterim",
+    example: "In the meantime, set the table.",
+    exampleTranslation: "Enquanto isso, arruma a mesa.",
+    more: [
+      { label: "Expressão", text: "in the meantime = enquanto isso, nesse meio-tempo.", example: "The new laptop arrives on Monday. In the meantime, use mine.", exampleTranslation: "O notebook novo chega na segunda. Enquanto isso, usa o meu." },
     ],
   },
   {
@@ -279,7 +288,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Menos confusão, mais confiança.",
     more: [
       { label: "Uso", text: "more + adjetivo forma o comparativo de adjetivos longos.", example: "Securing APIs is even more difficult.", exampleTranslation: "Proteger APIs é ainda mais difícil." },
-      { label: "Expressão", text: "far more = muito mais; even more = ainda mais.", example: "The new server is far more stable and even more secure.", exampleTranslation: "O servidor novo é muito mais estável e ainda mais seguro." },
+      { label: "Exemplo", example: "The new server is far more stable and even more secure.", exampleTranslation: "O servidor novo é muito mais estável e ainda mais seguro." },
     ],
   },
   {
@@ -307,7 +316,6 @@ export const entries: VocabEntry[] = [
     example: "Most developers use it.",
     exampleTranslation: "A maioria dos desenvolvedores usa.",
     more: [
-      { label: "Expressão", text: "get the most out of = tirar o máximo de.", example: "Help developers get the most out of your API.", exampleTranslation: "Ajude os devs a tirarem o máximo da sua API." },
       { label: "Exemplo", example: "Get the most out of your time.", exampleTranslation: "Aproveite ao máximo o seu tempo." },
     ],
   },
@@ -338,6 +346,8 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Quanto custam esses sapatos?",
     more: [
       { label: "Expressão", text: "how much = quanto (preço, quantidade incontável).", example: "How much water do you drink a day?", exampleTranslation: "Quanta água você bebe por dia?" },
+      { label: "Exemplo", example: "How much is this jacket?", exampleTranslation: "Quanto custa essa jaqueta?" },
+      { label: "Exemplo", example: "How much are these? I want two.", exampleTranslation: "Quanto custam esses? Quero dois." },
       { label: "Expressão", text: "how much more = quanto mais (incontáveis).", example: "How much more time do you need?", exampleTranslation: "De quanto tempo a mais você precisa?" },
       { label: "Diferença", text: "much com incontáveis (much water); many com contáveis (many shoes)." },
     ],
@@ -360,6 +370,12 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "murderous",
+    translation: "assassino, mortal",
+    example: "He gave me a murderous look.",
+    exampleTranslation: "Ele me lançou um olhar assassino.",
+  },
+  {
     term: "mutual",
     translation: "mútuo",
     example: "Mutual TLS checks both sides.",
@@ -372,12 +388,11 @@ export const entries: VocabEntry[] = [
   {
     term: "myself",
     translation: "eu mesmo",
-    example: "I did it myself.",
-    exampleTranslation: "Eu mesmo fiz isso.",
+    example: "Nobody helped me, I did it myself.",
+    exampleTranslation: "Ninguém me ajudou, eu mesmo fiz isso.",
     more: [
       { label: "Uso", text: "Usado pra indicar você mesmo dentro de uma frase." },
       { label: "Expressão", text: "students like myself and Gabriel = estudantes como eu e Gabriel.", example: "This course is great for beginners like myself.", exampleTranslation: "Esse curso é ótimo pra iniciantes como eu." },
-      { label: "Expressão", text: "I did it myself = eu mesmo fiz isso.", example: "Nobody helped me, I did it myself.", exampleTranslation: "Ninguém me ajudou, eu mesmo fiz isso." },
     ],
   },
 ];

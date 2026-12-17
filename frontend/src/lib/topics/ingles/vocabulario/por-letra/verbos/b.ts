@@ -31,7 +31,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "be", past: "was/were", participle: "been", irregular: true },
     more: [
       { label: "Forma", text: "Presente: I am, you/we/they are, he/she/it is." },
-      { label: "Expressão", text: "there is / there are = há, existe(m).", example: "There's a car coming.", exampleTranslation: "Tem um carro vindo." },
+      { label: "Exemplo", example: "There's a car coming.", exampleTranslation: "Tem um carro vindo." },
       { label: "Expressão", text: "be back = estar de volta.", example: "I'll be right back.", exampleTranslation: "Já volto." },
       { label: "Uso", text: "No if only e no if I were, usa-se were pra todas as pessoas.", example: "If only I were there to help you.", exampleTranslation: "Se ao menos eu estivesse lá pra te ajudar." },
     ],
@@ -141,7 +141,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "blind", past: "blinded", participle: "blinded", irregular: false },
     more: [
       { label: "Adjetivo", text: "blind = cego.", example: "He has been blind since birth.", exampleTranslation: "Ele é cego de nascença." },
-      { label: "Outro sentido", text: "figurado: blinded by love = cego de amor.", example: "She was blinded by love.", exampleTranslation: "Ela estava cega de amor." },
+      { label: "Outro sentido", text: "figurado: blinded by love = cego de amor; blinded by anger = cego de raiva.", example: "She was blinded by love.", exampleTranslation: "Ela estava cega de amor." },
     ],
   },
   {
@@ -190,6 +190,13 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "brag",
+    translation: "se gabar, contar vantagem",
+    example: "He's always bragging about his car.",
+    exampleTranslation: "Ele vive se gabando do carro dele.",
+    conjugation: { base: "brag", past: "bragged", participle: "bragged", irregular: false },
+  },
+  {
     term: "brainstorm",
     translation: "fazer um brainstorming, jogar ideias soltas",
     example: "Let's brainstorm some ideas.",
@@ -209,8 +216,7 @@ export const entries: VocabEntry[] = [
       { label: "Phrasal verb", text: "break down = quebrar, enguiçar (máquina, carro).", example: "My car broke down on the highway.", exampleTranslation: "Meu carro quebrou na rodovia." },
       { label: "Phrasal verb", text: "break up = terminar (namoro).", example: "They broke up last month.", exampleTranslation: "Eles terminaram mês passado." },
       { label: "Substantivo", text: "break = pausa, intervalo.", example: "You deserve a break.", exampleTranslation: "Você merece um descanso." },
-      { label: "Expressão", text: "break a record = bater um recorde; break curfew = desrespeitar o toque de recolher.", example: "He broke the world record.", exampleTranslation: "Ele bateu o recorde mundial." },
-      { label: "Palavra relacionada", text: "heartbreaking = de partir o coração." },
+      { label: "Outro sentido", text: "bater (um recorde); desrespeitar (uma regra, um toque de recolher).", example: "He broke the world record.", exampleTranslation: "Ele bateu o recorde mundial." },
       { label: "Adjetivo", text: "I'm broke = tô sem grana (broke = sem grana, duro).", example: "I can't go out, I'm broke.", exampleTranslation: "Não posso sair, tô sem grana." },
     ],
   },

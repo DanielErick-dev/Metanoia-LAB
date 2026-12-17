@@ -16,6 +16,7 @@ export const inglesConversasInformais: TopicData = {
       expressions: [
         {
           phrase: "did you get it",
+          sentence: true,
           translation: "você entendeu?",
           example: "I explained it twice, did you get it?",
           exampleTranslation: "Eu expliquei duas vezes, você entendeu?",
@@ -35,6 +36,7 @@ export const inglesConversasInformais: TopicData = {
         },
         {
           phrase: "see you guys in a bit",
+          sentence: true,
           translation: "a gente se vê daqui a pouco",
           explanation: "in a bit = daqui a pouco. Também dá pra dizer só See you in a bit! (Até daqui a pouco!).",
           example: "I’m grabbing a coffee, see you guys in a bit.",
@@ -54,6 +56,7 @@ export const inglesConversasInformais: TopicData = {
         },
         {
           phrase: "what have you been up to",
+          sentence: true,
           translation: "como você está (de forma mais aprofundada)",
           explanation: "Pede uma resposta menos genérica. Pode responder, por exemplo, 'I'm really busy' (estou muito ocupado), e devolver a pergunta com 'and how about you' ou 'and what about you'.",
           example: "Hey! What have you been up to lately?",
@@ -67,12 +70,14 @@ export const inglesConversasInformais: TopicData = {
       expressions: [
         {
           phrase: "how's your day going",
+          sentence: true,
           translation: "como está indo seu dia?",
           example: "Hi! How's your day going?",
           exampleTranslation: "Oi! Como está indo seu dia?",
         },
         {
           phrase: "how's your day going so far",
+          sentence: true,
           translation: "como está indo seu dia até agora (por enquanto)",
           explanation: "Uma resposta possível seria: pretty good, thanks (tudo bem, obrigado); ou not so good (não tá muito bem); ou not bad (nada mal).",
           example: "Hey, how's your day going so far?",
@@ -80,6 +85,7 @@ export const inglesConversasInformais: TopicData = {
         },
         {
           phrase: "what are you up to?",
+          sentence: true,
           translation: "o que você está fazendo?",
           explanation: "É parecido com what are you doing. Uma resposta possível seria: nothing much, just paying some bills (nada demais, só pagando umas contas).",
           example: "What are you up to right now?",
@@ -87,6 +93,7 @@ export const inglesConversasInformais: TopicData = {
         },
         {
           phrase: "when did you get in",
+          sentence: true,
           translation: "quando você chegou?",
           example: "When did you get in? I didn't hear you arrive.",
           exampleTranslation: "Quando você chegou? Não te ouvi chegar.",

@@ -112,7 +112,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "relinquish", past: "relinquished", participle: "relinquished", irregular: false },
     more: [
       { label: "Uso", text: "Palavra formal, mais de livro. No dia a dia se diz give up.", example: "He refused to relinquish control of the company.", exampleTranslation: "Ele se recusou a abrir mão do controle da empresa." },
-      { label: "Substantivo", text: "relinquishment = renúncia (raro)." },
+      { label: "Substantivo", text: "relinquishment = renúncia (raro).", example: "The relinquishment of power took months.", exampleTranslation: "A renúncia ao poder levou meses." },
     ],
   },
   {
@@ -167,7 +167,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Os desenvolvedores conseguem resetar o secret.",
     conjugation: { base: "reset", past: "reset", participle: "reset", irregular: true },
     more: [
-      { label: "Expressão", text: "password reset = redefinição de senha.", example: "I requested a password reset by email.", exampleTranslation: "Pedi uma redefinição de senha por e-mail." },
+      { label: "Exemplo", example: "I requested a password reset by email.", exampleTranslation: "Pedi uma redefinição de senha por e-mail." },
     ],
   },
   {
@@ -210,8 +210,8 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Ele revelou o segredo.",
     conjugation: { base: "reveal", past: "revealed", participle: "revealed", irregular: false },
     more: [
-      { label: "Adjetivo", text: "revealing = que mostra muito.", example: "A revealing dress.", exampleTranslation: "Um vestido que mostra bastante." },
-      { label: "Adjetivo", text: "revealing = revelador.", example: "A revealing study.", exampleTranslation: "Um estudo revelador." },
+      { label: "Adjetivo", text: "revealing = revelador; que mostra muito (roupa).", example: "A revealing study.", exampleTranslation: "Um estudo revelador." },
+      { label: "Exemplo", example: "A revealing dress.", exampleTranslation: "Um vestido que mostra bastante." },
     ],
   },
   {
@@ -224,6 +224,17 @@ export const entries: VocabEntry[] = [
       { label: "Exemplo", example: "The token was revoked.", exampleTranslation: "O token foi revogado." },
       { label: "Substantivo", text: "revocation = revogação.", example: "Token revocation should take effect immediately.", exampleTranslation: "A revogação do token deve ter efeito na hora." },
       { label: "Oposto", text: "grant (conceder)." },
+    ],
+  },
+  {
+    term: "ring",
+    translation: "tocar (sino, telefone, campainha)",
+    example: "The phone is ringing.",
+    exampleTranslation: "O telefone está tocando.",
+    conjugation: { base: "ring", past: "rang", participle: "rung", irregular: true },
+    more: [
+      { label: "Expressão", text: "ring a bell = soar familiar, lembrar alguma coisa (uma lembrança vaga).", example: "That name rings a bell, but I can't remember where from.", exampleTranslation: "Esse nome me soa familiar, mas não lembro de onde." },
+      { label: "Substantivo", text: "ring = anel; toque (de telefone).", example: "She lost her wedding ring.", exampleTranslation: "Ela perdeu a aliança de casamento." },
     ],
   },
   {

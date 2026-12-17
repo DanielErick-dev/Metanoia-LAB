@@ -24,7 +24,7 @@ export const entries: VocabEntry[] = [
     example: "It's not as easy as it sounds.",
     exampleTranslation: "Não é tão fácil quanto parece.",
     more: [
-      { label: "Expressão", text: "as easy as it sounds = tão fácil quanto parece.", example: "Learning to cook isn't as easy as it sounds.", exampleTranslation: "Aprender a cozinhar não é tão fácil quanto parece." },
+      { label: "Exemplo", example: "Learning to cook isn't as easy as it sounds.", exampleTranslation: "Aprender a cozinhar não é tão fácil quanto parece." },
       { label: "Oposto", text: "hard = difícil." },
       { label: "Expressão", text: "take it easy = vai com calma; se cuida (também como despedida).", example: "Take it easy, you don't have to rush.", exampleTranslation: "Vai com calma, não precisa correr." },
     ],
@@ -140,7 +140,7 @@ export const entries: VocabEntry[] = [
     example: "Rules mean nothing without enforcement.",
     exampleTranslation: "Regras não valem nada sem fiscalização.",
     more: [
-      { label: "Expressão", text: "law enforcement = autoridades policiais.", example: "Law enforcement arrived in minutes.", exampleTranslation: "As autoridades policiais chegaram em minutos." },
+      { label: "Exemplo", example: "Law enforcement arrived in minutes.", exampleTranslation: "As autoridades policiais chegaram em minutos." },
     ],
   },
   {
@@ -212,6 +212,7 @@ export const entries: VocabEntry[] = [
       { label: "Expressão", text: "even worse = ainda pior.", example: "Losing data is even worse.", exampleTranslation: "Perder dados é ainda pior." },
       { label: "Expressão", text: "even if = mesmo se.", example: "I'll go even if it rains.", exampleTranslation: "Eu vou mesmo se chover." },
       { label: "Expressão", text: "not even = nem sequer.", example: "He didn't even say goodbye.", exampleTranslation: "Ele nem sequer se despediu." },
+      { label: "Expressão", text: "can't even = nem consigo, nem posso.", example: "I can't even describe how tired I am.", exampleTranslation: "Eu nem consigo descrever o quanto eu tô cansado." },
       { label: "Outro sentido", text: "par (número), plano, igual.", example: "Four is an even number.", exampleTranslation: "Quatro é um número par." },
     ],
   },
@@ -221,7 +222,7 @@ export const entries: VocabEntry[] = [
     example: "Have you ever been to London?",
     exampleTranslation: "Você já foi a Londres?",
     more: [
-      { label: "Expressão", text: "than ever = do que nunca.", example: "After the surgery, she came back stronger than ever.", exampleTranslation: "Depois da cirurgia, ela voltou mais forte do que nunca." },
+      { label: "Expressão", text: "stronger than ever = mais forte do que nunca (than ever = do que nunca).", example: "After the surgery, she came back stronger than ever.", exampleTranslation: "Depois da cirurgia, ela voltou mais forte do que nunca." },
       { label: "Expressão", text: "forever = pra sempre.", example: "I'll love you forever.", exampleTranslation: "Vou te amar pra sempre." },
     ],
   },
@@ -272,11 +273,12 @@ export const entries: VocabEntry[] = [
   {
     term: "exhausted",
     translation: "exausto",
-    example: "I'm exhausted, I barely slept last night.",
-    exampleTranslation: "Tô exausto, mal dormi ontem à noite.",
+    example: "She looked exhausted after the trip.",
+    exampleTranslation: "Ela parecia exausta depois da viagem.",
     more: [
       { label: "Verbo", text: "exhaust = esgotar.", example: "The long walk exhausted me.", exampleTranslation: "A caminhada longa me esgotou." },
       { label: "Substantivo", text: "exhaustion = exaustão.", example: "She fainted from exhaustion.", exampleTranslation: "Ela desmaiou de exaustão." },
+      { label: "Exemplo", example: "I'm exhausted, I barely slept last night.", exampleTranslation: "Tô exausto, mal dormi ontem à noite." },
     ],
   },
   {

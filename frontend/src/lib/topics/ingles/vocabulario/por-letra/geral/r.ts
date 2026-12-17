@@ -13,13 +13,20 @@ export const entries: VocabEntry[] = [
   {
     term: "rain",
     translation: "chuva / chover",
-    example: "Take an umbrella, it looks like it's gonna rain.",
-    exampleTranslation: "Leva um guarda-chuva, parece que vai chover.",
+    example: "The rain stopped an hour ago.",
+    exampleTranslation: "A chuva parou faz uma hora.",
     conjugation: { base: "rain", past: "rained", participle: "rained", irregular: false },
     more: [
       { label: "Substantivo", text: "rain = chuva.", example: "We went out in spite of the rain.", exampleTranslation: "A gente saiu apesar da chuva." },
       { label: "Adjetivo", text: "rainy = chuvoso.", example: "I love staying home on rainy days.", exampleTranslation: "Adoro ficar em casa em dias chuvosos." },
+      { label: "Exemplo", example: "Take an umbrella, it looks like it's gonna rain.", exampleTranslation: "Leva um guarda-chuva, parece que vai chover." },
     ],
+  },
+  {
+    term: "rambunctious",
+    translation: "agitado, bagunceiro, cheio de energia",
+    example: "The rambunctious kids ran around the yard.",
+    exampleTranslation: "As crianças agitadas corriam pelo quintal.",
   },
   {
     term: "rank",
@@ -273,12 +280,13 @@ export const entries: VocabEntry[] = [
   {
     term: "right",
     translation: "certo, correto; direita; logo",
-    example: "You traveled last week, is that right?",
-    exampleTranslation: "Você viajou semana passada, né?",
+    example: "That's the right answer.",
+    exampleTranslation: "Essa é a resposta certa.",
     more: [
       { label: "Expressão", text: "right back = já de volta.", example: "Hang on, I'll be right back.", exampleTranslation: "Espera aí, eu já volto." },
-      { label: "Expressão", text: "right now = agora mesmo.", example: "I'm busy right now, can I call you back?", exampleTranslation: "Tô ocupado agora mesmo, posso te ligar depois?" },
+      { label: "Exemplo", example: "I'm busy right now, can I call you back?", exampleTranslation: "Tô ocupado agora mesmo, posso te ligar depois?" },
       { label: "Outro sentido", text: "direita (turn right = vire à direita); direito (human rights = direitos humanos).", example: "Turn right at the next corner.", exampleTranslation: "Vira à direita na próxima esquina." },
+      { label: "Expressão", text: "is that right? = é isso mesmo?", example: "You traveled last week, is that right?", exampleTranslation: "Você viajou semana passada, é isso mesmo?" },
     ],
   },
   {
@@ -330,14 +338,13 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
-    term: "rubbish fire",
-    translation: "desastre total (literalmente “fogueira de lixo”)",
-    example: "The launch was a rubbish fire.",
-    exampleTranslation: "O lançamento foi um desastre total.",
+    term: "rubbish",
+    translation: "lixo; besteira",
+    british: true,
+    example: "Take the rubbish out, please.",
+    exampleTranslation: "Leva o lixo pra fora, por favor.",
     more: [
-      { label: "Uso", text: "É uma forma mais incomum. As mais usadas são dumpster fire (EUA) e bin fire (Reino Unido)." },
-      { label: "Variação", text: "dumpster fire = desastre total (americano, a mais comum).", example: "That meeting was a complete dumpster fire.", exampleTranslation: "Aquela reunião foi um desastre completo." },
-      { label: "Variação", british: true, text: "bin fire = desastre total.", example: "Honestly, this whole project is a bin fire.", exampleTranslation: "Sinceramente, esse projeto todo é um desastre total." },
+      { label: "Outro sentido", text: "besteira, bobagem.", example: "Don't talk rubbish.", exampleTranslation: "Não fala besteira." },
     ],
   },
   {

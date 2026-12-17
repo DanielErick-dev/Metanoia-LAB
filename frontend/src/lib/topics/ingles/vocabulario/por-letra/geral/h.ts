@@ -128,10 +128,11 @@ export const entries: VocabEntry[] = [
   {
     term: "hell",
     translation: "inferno",
-    example: "Oh great, what fresh hell is this?",
-    exampleTranslation: "Ah, ótimo, que novo inferno é esse?",
+    example: "The room was hot as hell.",
+    exampleTranslation: "A sala tava quente como o inferno.",
     more: [
       { label: "Expressão", text: "what the hell? = que diabos?", example: "What the hell is going on here?", exampleTranslation: "Que diabos tá acontecendo aqui?" },
+      { label: "Expressão", text: "fresh hell = mais uma desgraça, que inferno é esse agora.", example: "Oh great, what fresh hell is this?", exampleTranslation: "Ah, ótimo, que novo inferno é esse?" },
     ],
   },
   {
@@ -169,7 +170,7 @@ export const entries: VocabEntry[] = [
     example: "Here it comes, the bug report.",
     exampleTranslation: "Lá vem, o relatório de bug.",
     more: [
-      { label: "Expressão", text: "around here = por aqui.", example: "Is there a good coffee shop around here?", exampleTranslation: "Tem alguma cafeteria boa por aqui?" },
+      { label: "Exemplo", example: "Is there a good coffee shop around here?", exampleTranslation: "Tem alguma cafeteria boa por aqui?" },
     ],
   },
   {

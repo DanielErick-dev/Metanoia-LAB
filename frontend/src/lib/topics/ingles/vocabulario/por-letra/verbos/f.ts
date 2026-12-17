@@ -36,7 +36,7 @@ export const entries: VocabEntry[] = [
       { label: "Passado simples", example: "Users felt more comfortable.", exampleTranslation: "Os usuários se sentiram mais confortáveis." },
       { label: "Passado simples", example: "It felt great.", exampleTranslation: "A sensação foi ótima." },
       { label: "Outro sentido", text: "parecer, dar a sensação de.", example: "This feels weird.", exampleTranslation: "Isso parece estranho." },
-      { label: "Expressão", text: "feel like = ter a sensação de que; estar com vontade de.", example: "I feel like I'm going to throw up.", exampleTranslation: "Sinto que vou vomitar." },
+      { label: "Expressão", text: "feel like = ter a sensação de que.", example: "I feel like I'm going to throw up.", exampleTranslation: "Sinto que vou vomitar." },
       { label: "Expressão", text: "feel like + -ing = estar com vontade de.", example: "I feel like eating pizza.", exampleTranslation: "Tô com vontade de comer pizza." },
       { label: "Substantivo", text: "feeling = sentimento, sensação.", example: "I have a feeling we're lost.", exampleTranslation: "Tenho a sensação de que a gente tá perdido." },
       { label: "Gíria", text: "the feels = emoção forte, sentimento à flor da pele.", example: "That movie gave me all the feels.", exampleTranslation: "Aquele filme mexeu demais comigo." },
@@ -60,7 +60,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "fight", past: "fought", participle: "fought", irregular: true },
     more: [
       { label: "Substantivo", text: "fight = briga, luta.", example: "They had a fight, but they made up.", exampleTranslation: "Eles brigaram, mas fizeram as pazes." },
-      { label: "Expressão", text: "banged up after the fight = todo machucado depois da briga.", example: "His face was all banged up after the fight.", exampleTranslation: "O rosto dele tava todo machucado depois da briga." },
+      { label: "Exemplo", example: "His face was all banged up after the fight.", exampleTranslation: "O rosto dele tava todo machucado depois da briga." },
     ],
   },
   {
@@ -160,7 +160,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "forget", past: "forgot", participle: "forgotten", irregular: true },
     more: [
       { label: "Expressão", text: "forget about it = esquece isso, deixa pra lá.", example: "It's time to move on and forget about it.", exampleTranslation: "É hora de seguir em frente e esquecer isso." },
-      { label: "Expressão", text: "forgetful = esquecido.", example: "My grandpa is getting forgetful.", exampleTranslation: "Meu avô tá ficando esquecido." },
+      { label: "Adjetivo", text: "forgetful = esquecido.", example: "My grandpa is getting forgetful.", exampleTranslation: "Meu avô tá ficando esquecido." },
     ],
   },
   {
@@ -182,6 +182,17 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "deep fry = fritar por imersão.", example: "Deep fry the chicken in hot oil.", exampleTranslation: "Frite o frango por imersão em óleo quente." },
       { label: "Expressão", text: "pan-fry = fritar na frigideira.", example: "Pan-fry the fish for five minutes.", exampleTranslation: "Frite o peixe na frigideira por cinco minutos." },
+    ],
+  },
+  {
+    term: "fulfill",
+    translation: "cumprir, realizar, satisfazer",
+    example: "She fulfilled her promise.",
+    exampleTranslation: "Ela cumpriu a promessa.",
+    conjugation: { base: "fulfill", past: "fulfilled", participle: "fulfilled", irregular: false },
+    more: [
+      { label: "Adjetivo", text: "fulfilling = gratificante.", example: "Teaching is a fulfilling job.", exampleTranslation: "Ensinar é um trabalho gratificante." },
+      { label: "Variação", british: true, text: "Com um L só no final: fulfil." },
     ],
   },
 ];

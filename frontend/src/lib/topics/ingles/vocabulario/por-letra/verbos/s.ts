@@ -35,6 +35,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "say", past: "said", participle: "said", irregular: true },
     more: [
       { label: "Diferença", text: "say foca no que é dito; tell pede quem ouve (tell me); speak e talk focam no ato de falar." },
+      { label: "Expressão", text: "that being said = dito isso.", example: "That being said, I still like it.", exampleTranslation: "Dito isso, eu ainda gosto." },
     ],
   },
   {
@@ -89,8 +90,9 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "see", past: "saw", participle: "seen", irregular: true },
     more: [
       { label: "Exemplo", example: "I have seen it.", exampleTranslation: "Eu já vi isso." },
-      { label: "Outro sentido", text: "entender.", example: "I see, that makes sense now.", exampleTranslation: "Entendi, agora faz sentido." },
+      { label: "Expressão", text: "I see = tá, entendi. Aqui, see é entender.", example: "I see, that makes sense now.", exampleTranslation: "Entendi, agora faz sentido." },
       { label: "Expressão", text: "see you later = até mais.", example: "I'm heading out now, see you later!", exampleTranslation: "Tô saindo agora, até mais!" },
+      { label: "Exemplo", example: "I’m grabbing a coffee, see you guys in a bit.", exampleTranslation: "Vou pegar um café, até daqui a pouco, pessoal." },
       { label: "Expressão", text: "Long time no see! = Quanto tempo!", example: "Hey! Long time no see!", exampleTranslation: "Ei! Quanto tempo!" },
     ],
   },
@@ -150,6 +152,18 @@ export const entries: VocabEntry[] = [
       { label: "Phrasal verb", text: "set up = montar, configurar.", example: "We need to set up the tent before it gets dark.", exampleTranslation: "Precisamos montar a barraca antes de escurecer." },
       { label: "Substantivo", text: "set = conjunto.", example: "I bought a new set of knives.", exampleTranslation: "Comprei um conjunto novo de facas." },
       { label: "Em tecnologia", text: "setup = configuração; set() no Python é um conjunto sem repetição.", example: "The setup takes less than five minutes.", exampleTranslation: "A configuração leva menos de cinco minutos." },
+    ],
+  },
+  {
+    term: "settle",
+    translation: "resolver; acomodar-se, instalar-se",
+    example: "Let's settle this argument.",
+    exampleTranslation: "Vamos resolver essa discussão.",
+    conjugation: { base: "settle", past: "settled", participle: "settled", irregular: false },
+    more: [
+      { label: "Phrasal verb", text: "settle down = acalmar-se; criar raízes, sossegar.", example: "Settle down, kids!", exampleTranslation: "Sosseguem, crianças!" },
+      { label: "Expressão", text: "settle a bill = pagar a conta.", example: "We settled the bill and left the hotel.", exampleTranslation: "A gente pagou a conta e saiu do hotel." },
+      { label: "Outro sentido", text: "se estabelecer (num lugar).", example: "They settled in a small city.", exampleTranslation: "Eles se estabeleceram numa cidade pequena." },
     ],
   },
   {
@@ -359,6 +373,7 @@ export const entries: VocabEntry[] = [
       { label: "Particípio", example: "We haven’t spoken since Monday.", exampleTranslation: "Não nos falamos desde segunda." },
       { label: "Expressão", text: "speaking of = por falar em.", example: "Speaking of Python, did you see the new version?", exampleTranslation: "Por falar em Python, você viu a nova versão?" },
       { label: "Substantivo", text: "speech = discurso, fala.", example: "She gave a great speech at the wedding.", exampleTranslation: "Ela fez um discurso ótimo no casamento." },
+      { label: "Expressão", text: "speaking of which = falando nisso.", example: "Speaking of which, did you call your mom?", exampleTranslation: "Falando nisso, você ligou pra sua mãe?" },
     ],
   },
   {
@@ -370,6 +385,18 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Adjetivo", text: "spent = esgotado, sem energia.", example: "It's only 9pm but I'm spent.", exampleTranslation: "São só 9 da noite, mas eu tô sem energia." },
       { label: "Exemplo", example: "She spends too much money on clothes.", exampleTranslation: "Ela gasta dinheiro demais com roupa." },
+    ],
+  },
+  {
+    term: "spill",
+    translation: "derramar, entornar",
+    example: "I spilled coffee on my shirt.",
+    exampleTranslation: "Derramei café na camisa.",
+    conjugation: { base: "spill", past: "spilled", participle: "spilled", irregular: false },
+    more: [
+      { label: "Expressão", text: "spill the beans = revelar um segredo, dar com a língua nos dentes.", example: "Don't spill the beans about the party!", exampleTranslation: "Não conta nada da festa!" },
+      { label: "Origem", text: "literalmente “derrubar os feijões”." },
+      { label: "Variação", british: true, text: "Passado e particípio também podem ser spilt." },
     ],
   },
   {
@@ -407,6 +434,9 @@ export const entries: VocabEntry[] = [
       { label: "Expressão", text: "stand for = significar (sigla).", example: "RPC stands for Remote Procedure Call.", exampleTranslation: "RPC significa Remote Procedure Call." },
       { label: "Phrasal verb", text: "stand back = afastar-se, recuar.", example: "Stand back!", exampleTranslation: "Afastem-se!" },
       { label: "Expressão", text: "stand back and watch = ficar de fora, só observar.", example: "I can't just stand back and watch.", exampleTranslation: "Não dá pra eu só ficar de fora olhando." },
+      { label: "Phrasal verb", text: "stand down = recuar, baixar a guarda, sair de prontidão.", example: "The captain told us to stand down.", exampleTranslation: "O capitão mandou a gente recuar." },
+      { label: "Phrasal verb", text: "stand someone down = mandar alguém recuar.", example: "Stand your men down!", exampleTranslation: "Mande seus homens recuarem!" },
+      { label: "Phrasal verb", british: true, text: "stand down = renunciar a um cargo.", example: "The minister stood down after the scandal.", exampleTranslation: "O ministro renunciou depois do escândalo." },
     ],
   },
   {
@@ -460,7 +490,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "stop", past: "stopped", participle: "stopped", irregular: false },
     more: [
       { label: "Uso", text: "stop + -ing = parar de fazer; stop to + verbo = parar para fazer." },
-      { label: "Substantivo", text: "stop = parada (bus stop = ponto de ônibus).", example: "I'll wait for you at the bus stop.", exampleTranslation: "Te espero no ponto de ônibus." },
+      { label: "Substantivo", text: "stop = parada.", example: "I'll wait for you at the bus stop.", exampleTranslation: "Te espero no ponto de ônibus." },
     ],
   },
   {

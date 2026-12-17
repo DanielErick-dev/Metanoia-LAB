@@ -12,6 +12,15 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "fact",
+    translation: "fato",
+    example: "Check the facts before you share the news.",
+    exampleTranslation: "Confira os fatos antes de compartilhar a notícia.",
+    more: [
+      { label: "Expressão", text: "in fact = de fato.", example: "In fact, I already finished the report.", exampleTranslation: "De fato, eu já terminei o relatório." },
+    ],
+  },
+  {
     term: "factory",
     translation: "fábrica",
     example: "The factory shut down last year.",
@@ -168,6 +177,15 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "feral",
+    translation: "selvagem",
+    example: "Feral cats live in the old factory.",
+    exampleTranslation: "Gatos selvagens vivem na fábrica velha.",
+    more: [
+      { label: "Uso", text: "Descreve o animal de espécie doméstica que vive solto, sem dono. O animal que sempre foi da natureza é wild." },
+    ],
+  },
+  {
     term: "fever",
     translation: "febre",
     example: "He has a fever, so he's staying home.",
@@ -193,6 +211,19 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Ops, culpa minha, mandei o arquivo errado.",
     more: [
       { label: "No xadrez", text: "file = coluna do tabuleiro (de a até h).", example: "The rook controls the open file.", exampleTranslation: "A torre controla a coluna aberta." },
+    ],
+  },
+  {
+    term: "fire",
+    translation: "fogo, incêndio / demitir",
+    example: "The fire destroyed the old house.",
+    exampleTranslation: "O incêndio destruiu a casa velha.",
+    conjugation: { base: "fire", past: "fired", participle: "fired", irregular: false },
+    more: [
+      { label: "Verbo", text: "fire = demitir.", example: "They fired him last week.", exampleTranslation: "Demitiram ele semana passada." },
+      { label: "Expressão", text: "rubbish fire = desastre total (literalmente “fogueira de lixo”). É uma forma mais incomum: as mais usadas são dumpster fire (EUA) e bin fire (Reino Unido).", example: "The launch was a rubbish fire.", exampleTranslation: "O lançamento foi um desastre total." },
+      { label: "Variação", text: "dumpster fire = desastre total (americano, a mais comum).", example: "That meeting was a complete dumpster fire.", exampleTranslation: "Aquela reunião foi um desastre completo." },
+      { label: "Variação", british: true, text: "bin fire = desastre total.", example: "Honestly, this whole project is a bin fire.", exampleTranslation: "Sinceramente, esse projeto todo é um desastre total." },
     ],
   },
   {
@@ -264,14 +295,10 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
-    term: "for instance",
-    translation: "por exemplo",
-    example: "For instance, Twitter offers three scope levels.",
-    exampleTranslation: "Por exemplo, o Twitter oferece três níveis de scope.",
-    more: [
-      { label: "Parecido", text: "for example." },
-      { label: "Uso", text: "Costuma abrir a frase, seguido de vírgula." },
-    ],
+    term: "foolish",
+    translation: "tolo, insensato",
+    example: "That was a foolish mistake.",
+    exampleTranslation: "Foi um erro tolo.",
   },
   {
     term: "fork",
@@ -298,7 +325,7 @@ export const entries: VocabEntry[] = [
     example: "Move forward.",
     exampleTranslation: "Vá em frente.",
     more: [
-      { label: "Expressão", text: "look forward to = estar ansioso por (no bom sentido).", example: "I'm looking forward to my English class tomorrow.", exampleTranslation: "Tô ansioso pela minha aula de inglês amanhã." },
+      { label: "Exemplo", example: "I'm looking forward to my English class tomorrow.", exampleTranslation: "Tô ansioso pela minha aula de inglês amanhã." },
       { label: "Verbo", text: "forward = encaminhar (e-mail, mensagem).", example: "Can you forward me that email?", exampleTranslation: "Você pode me encaminhar aquele e-mail?" },
     ],
   },
@@ -340,13 +367,14 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
-    term: "freshers",
-    translation: "calouros (alunos do primeiro ano)",
+    term: "fresher",
+    translation: "calouro (aluno do primeiro ano)",
     british: true,
     example: "Freshers' week starts on Monday.",
     exampleTranslation: "A semana dos calouros começa na segunda-feira.",
     more: [
       { label: "Exemplo", example: "The freshers are moving into their rooms today.", exampleTranslation: "Os calouros tão se mudando pros quartos hoje." },
+      { label: "Plural", text: "freshers." },
     ],
   },
   {

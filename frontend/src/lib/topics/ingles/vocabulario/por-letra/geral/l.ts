@@ -68,7 +68,6 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Eles terminaram mês passado.",
     conjugation: { base: "last", past: "lasted", participle: "lasted", irregular: false },
     more: [
-      { label: "Expressão", text: "last night = ontem à noite.", example: "What did you do last night?", exampleTranslation: "O que você fez ontem à noite?" },
       { label: "Expressão", text: "at last = finalmente.", example: "At last, the build passed!", exampleTranslation: "Finalmente o build passou!" },
       { label: "Verbo", text: "last = durar.", example: "The movie lasted 2 hours.", exampleTranslation: "O filme durou 2 horas." },
       { label: "Exemplo", example: "When was the last time you saw him?", exampleTranslation: "Quando foi a última vez que você o viu?" },
@@ -97,7 +96,7 @@ export const entries: VocabEntry[] = [
     example: "Carry on with your work, I'll be back later.",
     exampleTranslation: "Continua o seu trabalho, eu volto depois.",
     more: [
-      { label: "Expressão", text: "see you later = até mais.", example: "See you later, guys!", exampleTranslation: "Até mais, galera!" },
+      { label: "Exemplo", example: "See you later, guys!", exampleTranslation: "Até mais, galera!" },
       { label: "Expressão", text: "later on = mais tarde.", example: "I'll fix that bug later on.", exampleTranslation: "Vou corrigir esse bug mais tarde." },
     ],
   },
@@ -137,6 +136,15 @@ export const entries: VocabEntry[] = [
     translation: "que vaza, com vazamento",
     example: "We need to fix this leaky faucet.",
     exampleTranslation: "A gente precisa consertar essa torneira que tá vazando.",
+  },
+  {
+    term: "least",
+    translation: "o menos; o mínimo",
+    example: "This is the least expensive option.",
+    exampleTranslation: "Essa é a opção menos cara.",
+    more: [
+      { label: "Expressão", text: "at least = pelo menos.", example: "At least I did something.", exampleTranslation: "Pelo menos eu fiz alguma coisa." },
+    ],
   },
   {
     term: "lecture",
@@ -225,13 +233,22 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "likewise",
+    translation: "igualmente",
+    example: "“Nice to meet you.” “Likewise.”",
+    exampleTranslation: "“Prazer em te conhecer.” “Igualmente.”",
+    more: [
+      { label: "Outro sentido", text: "da mesma forma, do mesmo jeito.", example: "He stayed calm and told us to do likewise.", exampleTranslation: "Ele manteve a calma e disse pra gente fazer o mesmo." },
+    ],
+  },
+  {
     term: "limit",
     translation: "limite / limitar",
     example: "As of this writing, the API has no limits.",
     exampleTranslation: "Até o momento em que escrevo, a API não tem limites.",
     conjugation: { base: "limit", past: "limited", participle: "limited", irregular: false },
     more: [
-      { label: "Expressão", text: "rate limit = limite de requisições.", example: "We hit the rate limit, so wait a minute.", exampleTranslation: "A gente bateu no limite de requisições, então espera um minuto." },
+      { label: "Exemplo", example: "We hit the rate limit, so wait a minute.", exampleTranslation: "A gente bateu no limite de requisições, então espera um minuto." },
     ],
   },
   {
@@ -252,7 +269,7 @@ export const entries: VocabEntry[] = [
     example: "I speak a little English.",
     exampleTranslation: "Eu falo um pouco de inglês.",
     more: [
-      { label: "Expressão", text: "a little = um pouco.", example: "I'm a little spent.", exampleTranslation: "Tô um pouco sem energia." },
+      { label: "Expressão", text: "a little / a bit = um pouco. Usado quando a gente tem, sabe ou quer um pouco de algo.", example: "I'm a little spent.", exampleTranslation: "Tô um pouco sem energia." },
       { label: "Expressão", text: "in a little while = daqui a pouquinho.", example: "I'll be ready in a little while.", exampleTranslation: "Vou estar pronto daqui a pouquinho." },
     ],
   },
@@ -271,7 +288,6 @@ export const entries: VocabEntry[] = [
     example: "It was a long day.",
     exampleTranslation: "Foi um dia longo.",
     more: [
-      { label: "Expressão", text: "Long time no see! = Quanto tempo!", example: "Hey, long time no see!", exampleTranslation: "E aí, quanto tempo!" },
       { label: "Expressão", text: "long-lived = de vida longa.", example: "Use long-lived tokens only when you really need them.", exampleTranslation: "Usa tokens de vida longa só quando precisar mesmo." },
     ],
   },

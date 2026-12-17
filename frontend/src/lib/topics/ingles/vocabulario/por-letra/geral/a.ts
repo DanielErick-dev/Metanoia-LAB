@@ -31,7 +31,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Outro sentido", text: "cerca de, mais ou menos.", example: "I sleep about 7 hours.", exampleTranslation: "Eu durmo cerca de 7 horas." },
       { label: "Expressão", text: "be about to = estar prestes a.", example: "I'm about to leave.", exampleTranslation: "Tô prestes a sair." },
-      { label: "Expressão", text: "what's all this about…? = que história é essa de…?", example: "What's all this about a new feature?", exampleTranslation: "Que história é essa de uma feature nova?" },
+      { label: "Expressão", text: "what's all this about? = do que se trata tudo isso?, que história é essa?", example: "What's all this about a new feature?", exampleTranslation: "Que história é essa de uma feature nova?" },
       { label: "Expressão", text: "what it's about = sobre o que é, do que se trata.", example: "I don't know what it's about.", exampleTranslation: "Eu não sei do que se trata." },
     ],
   },
@@ -180,9 +180,8 @@ export const entries: VocabEntry[] = [
     example: "I'm dog tired after moving all that furniture.",
     exampleTranslation: "Tô morto de cansado depois de mover todos aqueles móveis.",
     more: [
-      { label: "Expressão", text: "after that = depois disso.", example: "We had dinner and, after that, we went to the movies.", exampleTranslation: "A gente jantou e, depois disso, foi ao cinema." },
+      { label: "Exemplo", example: "We had dinner and, after that, we went to the movies.", exampleTranslation: "A gente jantou e, depois disso, foi ao cinema." },
       { label: "Expressão", text: "after all = afinal, no final das contas.", example: "We decided to stay after all.", exampleTranslation: "Decidimos ficar afinal." },
-      { label: "Phrasal verb", text: "look after = cuidar de.", example: "Can you look after my dog this weekend?", exampleTranslation: "Você pode cuidar do meu cachorro nesse fim de semana?" },
     ],
   },
   {
@@ -201,19 +200,10 @@ export const entries: VocabEntry[] = [
     example: "It’s against the rules.",
     exampleTranslation: "Isso é contra as regras.",
     more: [
-      { label: "Expressão", text: "protect against attacks = proteger contra ataques.", example: "A firewall helps protect against attacks.", exampleTranslation: "Um firewall ajuda a proteger contra ataques." },
-      { label: "Expressão", text: "checked against = conferido com, comparado com.", example: "Validate the input against a schema.", exampleTranslation: "Valide a entrada com base em um schema." },
+      { label: "Exemplo", example: "A firewall helps protect against attacks.", exampleTranslation: "Um firewall ajuda a proteger contra ataques." },
+      { label: "Exemplo", example: "Validate the input against a schema.", exampleTranslation: "Valide a entrada com base em um schema." },
       { label: "Expressão", text: "be up against = estar enfrentando, estar diante de (algo difícil).", example: "He doesn't know what he's up against.", exampleTranslation: "Ele não sabe o que está enfrentando." },
       { label: "Exemplo", example: "We're up against a deadline.", exampleTranslation: "Estamos correndo contra o prazo." },
-    ],
-  },
-  {
-    term: "airport",
-    translation: "aeroporto",
-    example: "We need to be at the airport two hours early.",
-    exampleTranslation: "A gente precisa estar no aeroporto duas horas antes.",
-    more: [
-      { label: "Expressão", text: "pick someone up at the airport = buscar alguém no aeroporto.", example: "Can you pick me up at the airport?", exampleTranslation: "Você pode me buscar no aeroporto?" },
     ],
   },
   {
@@ -232,8 +222,8 @@ export const entries: VocabEntry[] = [
     example: "All the tests passed.",
     exampleTranslation: "Todos os testes passaram.",
     more: [
-      { label: "Expressão", text: "all at once = tudo de uma vez.", example: "Don't try to do it all at once.", exampleTranslation: "Não tenta fazer tudo de uma vez." },
-      { label: "Expressão", text: "after all = afinal, no final das contas.", example: "I was right after all.", exampleTranslation: "No final das contas, eu tava certo." },
+      { label: "Exemplo", example: "Don't try to do it all at once.", exampleTranslation: "Não tenta fazer tudo de uma vez." },
+      { label: "Exemplo", example: "I was right after all.", exampleTranslation: "No final das contas, eu tava certo." },
     ],
   },
   {
@@ -284,10 +274,11 @@ export const entries: VocabEntry[] = [
   {
     term: "amazing",
     translation: "incrível",
-    example: "You finished the marathon? That's amazing!",
-    exampleTranslation: "Você terminou a maratona? Que incrível!",
+    example: "You did an amazing job.",
+    exampleTranslation: "Você fez um trabalho incrível.",
     more: [
       { label: "Verbo", text: "amaze = impressionar, deixar maravilhado.", example: "Her talent never fails to amaze me.", exampleTranslation: "O talento dela sempre me impressiona." },
+      { label: "Exemplo", example: "You finished the marathon? That's amazing!", exampleTranslation: "Você terminou a maratona? Que incrível!" },
     ],
   },
   {
@@ -384,8 +375,7 @@ export const entries: VocabEntry[] = [
       { label: "Outro sentido", text: "apart from no sentido de exceto.", example: "Apart from the last chapter, the book is great.", exampleTranslation: "Tirando o último capítulo, o livro é ótimo." },
       { label: "Parecido", text: "besides, que é quase sinônimo de apart from no sentido de além de." },
       { label: "Expressão", text: "take apart = desmontar.", example: "He took the old laptop apart.", exampleTranslation: "Ele desmontou o notebook velho." },
-      { label: "Expressão", text: "fall apart = desmoronar, se despedaçar.", example: "The plan fell apart.", exampleTranslation: "O plano desmoronou." },
-      { label: "Expressão", text: "tell apart = diferenciar, distinguir.", example: "I can’t tell the twins apart.", exampleTranslation: "Eu não consigo diferenciar os gêmeos." },
+      { label: "Exemplo", example: "The plan fell apart.", exampleTranslation: "O plano desmoronou." },
     ],
   },
   {
@@ -442,7 +432,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Eles sentaram ao redor da mesa.",
     more: [
       { label: "Exemplo", example: "I’ll be there around 8.", exampleTranslation: "Chego por volta das 8." },
-      { label: "Expressão", text: "hang around = ficar por aí.", example: "We hung around the mall all afternoon.", exampleTranslation: "A gente ficou de bobeira no shopping a tarde toda." },
+      { label: "Exemplo", example: "We hung around the mall all afternoon.", exampleTranslation: "A gente ficou de bobeira no shopping a tarde toda." },
       { label: "Expressão", text: "around here = por aqui.", example: "Is there a pharmacy around here?", exampleTranslation: "Tem uma farmácia por aqui?" },
     ],
   },
@@ -480,17 +470,15 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
-    term: "as for",
-    translation: "com relação a / quanto a",
-    example: "As for the meeting, it's been postponed.",
-    exampleTranslation: "Quanto à reunião, ela foi adiada.",
-  },
-  {
-    term: "as of",
-    translation: "a partir de; até (uma data)",
-    example: "As of today, the API is free.",
-    exampleTranslation: "A partir de hoje, a API é gratuita.",
+    term: "as",
+    translation: "como; enquanto; tão... quanto",
+    example: "She works as a nurse.",
+    exampleTranslation: "Ela trabalha como enfermeira.",
     more: [
+      { label: "Uso", text: "as + adjetivo + as = tão... quanto.", example: "I can't be as mad as you are.", exampleTranslation: "Eu não consigo ficar tão bravo quanto você." },
+      { label: "Outro sentido", text: "enquanto, no momento em que.", example: "He waved as the train left.", exampleTranslation: "Ele acenou enquanto o trem partia." },
+      { label: "Expressão", text: "as for = com relação a, quanto a.", example: "As for the meeting, it's been postponed.", exampleTranslation: "Quanto à reunião, ela foi adiada." },
+      { label: "Expressão", text: "as of = a partir de; até (uma data).", example: "As of today, the API is free.", exampleTranslation: "A partir de hoje, a API é gratuita." },
       { label: "Expressão", text: "as of this writing = até o momento em que escrevo.", example: "As of this writing, the API has no limits.", exampleTranslation: "Até o momento em que escrevo, a API não tem limites." },
     ],
   },
@@ -510,15 +498,9 @@ export const entries: VocabEntry[] = [
     example: "It can lead a design astray.",
     exampleTranslation: "Isso pode desviar um design.",
     more: [
-      { label: "Expressão", text: "lead astray = desviar, levar pro caminho errado.", example: "Bad friends can lead you astray.", exampleTranslation: "Más companhias podem te levar pro caminho errado." },
+      { label: "Exemplo", example: "Bad friends can lead you astray.", exampleTranslation: "Más companhias podem te levar pro caminho errado." },
       { label: "Expressão", text: "go astray = se perder, se extraviar.", example: "The message went astray.", exampleTranslation: "A mensagem se extraviou." },
     ],
-  },
-  {
-    term: "at least",
-    translation: "pelo menos",
-    example: "At least I did something.",
-    exampleTranslation: "Pelo menos eu fiz alguma coisa.",
   },
   {
     term: "attack",

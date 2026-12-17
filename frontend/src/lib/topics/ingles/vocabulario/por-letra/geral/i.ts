@@ -32,12 +32,6 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "A versão nova é uma baita melhoria.",
   },
   {
-    term: "in fact",
-    translation: "de fato",
-    example: "In fact, I already finished the report.",
-    exampleTranslation: "De fato, eu já terminei o relatório.",
-  },
-  {
     term: "inbound",
     translation: "de entrada",
     example: "The firewall blocks inbound traffic.",
@@ -128,12 +122,23 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
-    term: "instead of",
-    translation: "em vez de",
-    example: "Instead of complaining, help me.",
-    exampleTranslation: "Em vez de reclamar, me ajude.",
+    term: "instance",
+    translation: "exemplo, caso; instância",
+    example: "This is another instance of the same problem.",
+    exampleTranslation: "Esse é mais um caso do mesmo problema.",
     more: [
-      { label: "Uso", text: "Seguido de verbo-ing." },
+      { label: "Expressão", text: "for instance = por exemplo. Costuma abrir a frase, seguido de vírgula.", example: "For instance, Twitter offers three scope levels.", exampleTranslation: "Por exemplo, o Twitter oferece três níveis de scope." },
+      { label: "Parecido", text: "for example." },
+      { label: "Em tecnologia", text: "instance = instância: um objeto criado a partir de uma classe, ou um servidor na nuvem.", example: "We run three instances of the server.", exampleTranslation: "A gente roda três instâncias do servidor." },
+    ],
+  },
+  {
+    term: "instead",
+    translation: "em vez disso",
+    example: "I was going to drive, but I walked instead.",
+    exampleTranslation: "Eu ia de carro, mas em vez disso fui andando.",
+    more: [
+      { label: "Expressão", text: "instead of = em vez de. Seguido de substantivo ou de verbo com -ing.", example: "Instead of complaining, help me.", exampleTranslation: "Em vez de reclamar, me ajude." },
     ],
   },
   {

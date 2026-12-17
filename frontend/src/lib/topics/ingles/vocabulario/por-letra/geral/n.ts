@@ -87,7 +87,7 @@ export const entries: VocabEntry[] = [
     example: "Thanks for coming in, have a nice day!",
     exampleTranslation: "Obrigado por vir, tenha um bom dia!",
     more: [
-      { label: "Expressão", text: "that's nice of you = que gentileza.", example: "You brought coffee for everyone? That's nice of you.", exampleTranslation: "Você trouxe café pra todo mundo? Que gentileza." },
+      { label: "Expressão", text: "nice of you = que gentil da sua parte, que legal da sua parte.", example: "You brought coffee for everyone? That's nice of you.", exampleTranslation: "Você trouxe café pra todo mundo? Que gentileza." },
       { label: "Advérbio", text: "nicely = bem, de forma agradável.", example: "The new design works nicely on mobile.", exampleTranslation: "O design novo funciona bem no celular." },
       { label: "Advérbio", example: "It doesn't fit into REST nicely.", exampleTranslation: "Isso não se encaixa bem no REST." },
     ],
@@ -98,7 +98,8 @@ export const entries: VocabEntry[] = [
     example: "I'm exhausted, I barely slept last night.",
     exampleTranslation: "Tô exausto, mal dormi ontem à noite.",
     more: [
-      { label: "Expressão", text: "last night = ontem à noite; good night = boa noite (despedida).", example: "Good night, see you tomorrow.", exampleTranslation: "Boa noite, até amanhã." },
+      { label: "Expressão", text: "last night = ontem à noite.", example: "What did you do last night?", exampleTranslation: "O que você fez ontem à noite?" },
+      { label: "Expressão", text: "good night = boa noite (despedida).", example: "Good night, see you tomorrow.", exampleTranslation: "Boa noite, até amanhã." },
     ],
   },
   {
@@ -125,7 +126,7 @@ export const entries: VocabEntry[] = [
     example: "Back off! This is none of your business.",
     exampleTranslation: "Se afasta! Isso não é da sua conta.",
     more: [
-      { label: "Expressão", text: "none of your business = não é da sua conta.", example: "How much do you earn? None of your business.", exampleTranslation: "Quanto você ganha? Não é da sua conta." },
+      { label: "Exemplo", example: "How much do you earn? None of your business.", exampleTranslation: "Quanto você ganha? Não é da sua conta." },
     ],
   },
   {
@@ -154,10 +155,13 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
-    term: "nothing but",
-    translation: "nada além de / somente",
-    example: "He wants nothing but the truth.",
-    exampleTranslation: "Ele quer nada além da verdade.",
+    term: "nothing",
+    translation: "nada",
+    example: "There is nothing in the box.",
+    exampleTranslation: "Não tem nada na caixa.",
+    more: [
+      { label: "Expressão", text: "nothing but = nada além de, somente.", example: "He wants nothing but the truth.", exampleTranslation: "Ele quer nada além da verdade." },
+    ],
   },
   {
     term: "notion",
@@ -176,7 +180,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Diferença", text: "Não é novela. Novela de TV é soap opera.", example: "My grandma watches a soap opera every night.", exampleTranslation: "Minha avó assiste novela toda noite." },
       { label: "Adjetivo", text: "novel = novo, inovador, original.", example: "They came up with a novel solution.", exampleTranslation: "Eles chegaram numa solução inovadora." },
-      { label: "Substantivo", text: "novelist = romancista, escritor de romances." },
+      { label: "Substantivo", text: "novelist = romancista, escritor de romances.", example: "Jane Austen is a famous novelist.", exampleTranslation: "Jane Austen é uma romancista famosa." },
     ],
   },
   {

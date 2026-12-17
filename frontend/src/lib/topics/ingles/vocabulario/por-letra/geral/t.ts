@@ -176,27 +176,12 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
-    term: "that one",
-    translation: "essa, esse",
-    example: "I don't want this one, I want that one.",
-    exampleTranslation: "Eu não quero esse, eu quero aquele.",
-    more: [
-      { label: "Uso", text: "Sentido de 'isso aí' — retorna algo específico já mencionado." },
-    ],
-  },
-  {
-    term: "the one who",
-    translation: "aquele que",
-    example: "The one who rules is the queen.",
-    exampleTranslation: "Aquele que governa é a rainha.",
-  },
-  {
     term: "then",
     translation: "então; depois",
     example: "First we eat, then we talk.",
     exampleTranslation: "Primeiro a gente come, depois conversa.",
     more: [
-      { label: "Parecido", text: "after that = depois disso." },
+      { label: "Expressão", text: "then / after that = em seguida, depois.", example: "We had dinner and, after that, we went to the movies.", exampleTranslation: "A gente jantou e, depois disso, foi ao cinema." },
     ],
   },
   {
@@ -206,6 +191,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Chego por volta das 8.",
     more: [
       { label: "Expressão", text: "there is / there are = há, tem.", example: "Look out! There's a hole in the ground.", exampleTranslation: "Cuidado! Tem um buraco no chão." },
+      { label: "Expressão", text: "there you are = aí está você.", example: "There you are! I've been looking for you.", exampleTranslation: "Aí está você! Eu estava te procurando." },
     ],
   },
   {
@@ -246,16 +232,6 @@ export const entries: VocabEntry[] = [
     translation: "coisa",
     example: "Cheer up! Things will get better.",
     exampleTranslation: "Anime-se! As coisas vão melhorar.",
-  },
-  {
-    term: "third-party",
-    translation: "de terceiros",
-    example: "Third-party apps access your data.",
-    exampleTranslation: "Apps de terceiros acessam seus dados.",
-    more: [
-      { label: "Uso", text: "first party é a própria plataforma; third party é outra empresa." },
-      { label: "Substantivo", text: "party = parte (num acordo); festa.", example: "Both parties signed the contract.", exampleTranslation: "As duas partes assinaram o contrato." },
-    ],
   },
   {
     term: "thorough",
@@ -311,8 +287,8 @@ export const entries: VocabEntry[] = [
     example: "You access everything through a single endpoint.",
     exampleTranslation: "Você acessa tudo através de um único endpoint.",
     more: [
-      { label: "Expressão", text: "go through = passar por (algo difícil).", example: "I went through a really difficult time last year.", exampleTranslation: "Passei por um momento muito difícil no ano passado." },
-      { label: "Expressão", text: "get through = conseguir passar; terminar.", example: "I don't know how I'll get through this week.", exampleTranslation: "Não sei como vou conseguir passar por essa semana." },
+      { label: "Exemplo", example: "I went through a really difficult time last year.", exampleTranslation: "Passei por um momento muito difícil no ano passado." },
+      { label: "Exemplo", example: "I don't know how I'll get through this week.", exampleTranslation: "Não sei como vou conseguir passar por essa semana." },
       { label: "Variação", text: "thru = forma abreviada e informal, comum em placas e mensagens (drive-thru).", example: "Let's grab lunch at the drive-thru.", exampleTranslation: "Vamos pegar um almoço no drive-thru." },
     ],
   },
@@ -362,7 +338,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "É hora de seguir em frente e esquecer isso.",
     more: [
       { label: "Outro sentido", text: "vez.", example: "Don't mess up this time.", exampleTranslation: "Não estraga dessa vez." },
-      { label: "Expressão", text: "Long time no see! = Quanto tempo!", example: "Long time no see! How have you been?", exampleTranslation: "Quanto tempo! Como você tá?" },
+      { label: "Exemplo", example: "Long time no see! How have you been?", exampleTranslation: "Quanto tempo! Como você tá?" },
       { label: "Expressão", text: "from time to time = de tempos em tempos, de vez em quando.", example: "I check the logs from time to time.", exampleTranslation: "Eu confiro os logs de vez em quando." },
       { label: "Expressão", text: "What time is it? = Que horas são?", example: "Excuse me, what time is it?", exampleTranslation: "Com licença, que horas são?" },
       { label: "Expressão", text: "on time = no horário.", example: "The flight is on time.", exampleTranslation: "O voo tá no horário." },
@@ -402,7 +378,7 @@ export const entries: VocabEntry[] = [
     example: "After that ending, I'm tits deep in the feels.",
     exampleTranslation: "Depois daquele final, tô até o pescoço de emoção.",
     more: [
-      { label: "Expressão", text: "tits deep in the feels = mergulhado nas emoções, até o pescoço de sentimento. Tits entra como intensificador vulgar." },
+      { label: "Expressão", text: "tits deep in the feels = mergulhado nas emoções, até o pescoço de sentimento. Tits entra como intensificador vulgar.", example: "I'm tits deep in the feels after that movie.", exampleTranslation: "Tô mergulhado nas emoções depois daquele filme." },
       { label: "Uso", text: "Vulgar. Não use em contexto educado." },
       { label: "Outro sentido", text: "tit = chapim (pássaro), sem nada de vulgar.", example: "A blue tit landed on the window.", exampleTranslation: "Um chapim-azul pousou na janela." },
     ],
@@ -505,6 +481,17 @@ export const entries: VocabEntry[] = [
     translation: "pasta de dente",
     example: "We're out of toothpaste.",
     exampleTranslation: "Acabou a pasta de dente.",
+  },
+  {
+    term: "top",
+    translation: "topo, alto / de cima; melhor",
+    example: "We reached the top of the mountain.",
+    exampleTranslation: "A gente chegou ao topo da montanha.",
+    more: [
+      { label: "Expressão", text: "on top of = em cima de.", example: "The keys are on top of the fridge.", exampleTranslation: "As chaves estão em cima da geladeira." },
+      { label: "Expressão", text: "on top of that = além disso, pra completar; em situação ruim, pra piorar.", example: "It was cold, and on top of that, it started to rain.", exampleTranslation: "Estava frio e, pra piorar, começou a chover." },
+      { label: "Adjetivo", text: "top = de cima; melhor, principal.", example: "The book is on the top shelf.", exampleTranslation: "O livro está na prateleira de cima." },
+    ],
   },
   {
     term: "toplofty",
@@ -642,7 +629,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Fizemos algumas viagens curtas no ano passado.",
     more: [
       { label: "Expressão", text: "round trip = ida e volta.", example: "Each request is a round trip to the server.", exampleTranslation: "Cada requisição é uma ida e volta até o servidor." },
-      { label: "Expressão", text: "round-trip ticket = passagem de ida e volta.", example: "I bought a round-trip ticket.", exampleTranslation: "Comprei uma passagem de ida e volta." },
+      { label: "Exemplo", example: "I bought a round-trip ticket.", exampleTranslation: "Comprei uma passagem de ida e volta." },
     ],
   },
   {

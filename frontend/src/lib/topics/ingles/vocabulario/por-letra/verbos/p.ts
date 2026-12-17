@@ -76,6 +76,7 @@ export const entries: VocabEntry[] = [
     conjugation: { base: "pick", past: "picked", participle: "picked", irregular: false },
     more: [
       { label: "Uso", text: "by picking = ao escolher. by + verbo-ing = ao fazer algo, através de algo.", example: "By picking one use case, you can focus.", exampleTranslation: "Ao escolher um caso de uso, você consegue focar." },
+      { label: "Phrasal verb", text: "pick up = pegar, buscar.", example: "Can you pick up some bread on your way home?", exampleTranslation: "Você pode pegar um pão no caminho pra casa?" },
     ],
   },
   {

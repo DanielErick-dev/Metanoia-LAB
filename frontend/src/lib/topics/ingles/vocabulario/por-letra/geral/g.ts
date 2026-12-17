@@ -63,9 +63,6 @@ export const entries: VocabEntry[] = [
     translation: "gigante",
     example: "He was late again? Giant shocker.",
     exampleTranslation: "Ele se atrasou de novo? Que surpresa (só que não).",
-    more: [
-      { label: "Uso", text: "Na ironia, giant shocker é que não é surpresa nenhuma." },
-    ],
   },
   {
     term: "gift",
@@ -123,6 +120,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Uso", text: "Forma falada de going to. Informal." },
       { label: "Parecido", text: "wanna (want to), gotta (got to)." },
+      { label: "Exemplo", example: "I'm gonna be late.", exampleTranslation: "Vou me atrasar." },
     ],
   },
   {
@@ -132,7 +130,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "É uma boa ideia.",
     more: [
       { label: "Forma", text: "Comparativo e superlativo: better (melhor), best (o melhor).", example: "Cheer up! Things will get better.", exampleTranslation: "Anime-se! As coisas vão melhorar." },
-      { label: "Expressão", text: "good-time Charlie = quem só quer saber de festa e diversão.", example: "My cousin is a good-time Charlie who never studies.", exampleTranslation: "Meu primo é do tipo que só quer saber de festa e nunca estuda." },
+      { label: "Expressão", text: "good-time Charlies = festeiros, gente que só quer saber de festa e diversão. No singular, good-time Charlie.", example: "My cousin is a good-time Charlie who never studies.", exampleTranslation: "Meu primo é do tipo que só quer saber de festa e nunca estuda." },
       { label: "Expressão", text: "I'm good = tô bem; não, obrigado (recusando).", example: "“Want some coffee?” “I'm good, thanks.”", exampleTranslation: "“Quer café?” “Não, obrigado.”" },
     ],
   },

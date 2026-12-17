@@ -55,7 +55,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Aprendemos uma lição difícil.",
     conjugation: { base: "learn", past: "learned (EUA) / learnt (Reino Unido)", participle: "learned (EUA) / learnt (Reino Unido)", irregular: false },
     more: [
-      { label: "Expressão", text: "lessons learned = lições aprendidas.", example: "One of the lessons learned was to test more often.", exampleTranslation: "Uma das lições aprendidas foi testar com mais frequência." },
+      { label: "Exemplo", example: "One of the lessons learned was to test more often.", exampleTranslation: "Uma das lições aprendidas foi testar com mais frequência." },
     ],
   },
   {
@@ -67,7 +67,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Expressão", text: "leave for = partir para.", example: "She left for Brazil a week ago.", exampleTranslation: "Ela partiu para o Brasil há uma semana." },
       { label: "Outro sentido", text: "deixar.", example: "Leave me alone.", exampleTranslation: "Me deixa em paz." },
-      { label: "Expressão", text: "be about to leave = estar prestes a sair.", example: "I'm about to leave.", exampleTranslation: "Tô prestes a sair." },
+      { label: "Exemplo", example: "Can we talk later? I'm about to leave.", exampleTranslation: "Dá pra gente conversar depois? Tô de saída." },
       { label: "Expressão", text: "leave something behind = deixar algo pra trás.", example: "Don't leave your phone behind again.", exampleTranslation: "Não deixa o celular pra trás de novo." },
       { label: "Substantivo", text: "leave = licença (do trabalho).", example: "She's on maternity leave.", exampleTranslation: "Ela está de licença-maternidade." },
       { label: "Expressão", text: "be left = sobrar, restar.", example: "There are five minutes left.", exampleTranslation: "Faltam cinco minutos." },
@@ -96,6 +96,18 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "lie",
+    translation: "mentir / mentira",
+    example: "Don't lie to me.",
+    exampleTranslation: "Não minta pra mim.",
+    conjugation: { base: "lie", past: "lied", participle: "lied", irregular: false },
+    more: [
+      { label: "Expressão", text: "not gonna lie = pra ser sincero (literalmente “não vou mentir”).", example: "Not gonna lie, I was nervous.", exampleTranslation: "Pra ser sincero, eu estava nervoso." },
+      { label: "Substantivo", text: "lie = mentira.", example: "That's a lie!", exampleTranslation: "Isso é mentira!" },
+      { label: "Outro sentido", text: "deitar, estar deitado. Nesse sentido é irregular: lie, lay, lain.", example: "The dog likes to lie in the sun.", exampleTranslation: "O cachorro gosta de ficar deitado no sol." },
+    ],
+  },
+  {
     term: "like",
     translation: "gostar de / como, parecido com",
     example: "I like coffee.",
@@ -104,9 +116,10 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Preposição", text: "like = como, parecido com.", example: "It looks like it's gonna rain.", exampleTranslation: "Parece que vai chover." },
       { label: "Expressão", text: "what's it like? = como é?", example: "I know what it's like to be nervous.", exampleTranslation: "Eu sei como é ficar nervoso." },
-      { label: "Expressão", text: "feel like = estar com vontade de; ter a sensação de.", example: "I don't feel like cooking tonight.", exampleTranslation: "Tô sem vontade de cozinhar hoje à noite." },
-      { label: "Expressão", text: "would like = gostaria (educado).", example: "I'd like a coffee, please.", exampleTranslation: "Eu queria um café, por favor." },
+      { label: "Exemplo", example: "I don't feel like cooking tonight.", exampleTranslation: "Tô sem vontade de cozinhar hoje à noite." },
+      { label: "Exemplo", example: "I'd like a coffee, please.", exampleTranslation: "Eu queria um café, por favor." },
       { label: "Expressão", text: "like that = assim, desse jeito.", example: "Don't talk to me like that.", exampleTranslation: "Não fale comigo desse jeito." },
+      { label: "Expressão", text: "like so = assim, desta maneira. Mais formal e didático que like this, usado quando você mostra como fazer.", example: "Hold the knife like so.", exampleTranslation: "Segura a faca assim." },
     ],
   },
   {
@@ -138,6 +151,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Em tecnologia", text: "load balancer = balanceador de carga.", example: "The load balancer sends traffic to three servers.", exampleTranslation: "O balanceador de carga manda o tráfego pra três servidores." },
       { label: "Substantivo", text: "load = carga.", example: "The truck was carrying a heavy load.", exampleTranslation: "O caminhão tava levando uma carga pesada." },
+      { label: "Expressão", british: true, text: "loads of = um monte de (informal).", example: "I've got loads of work.", exampleTranslation: "Tenho um monte de trabalho." },
     ],
   },
   {
@@ -152,7 +166,7 @@ export const entries: VocabEntry[] = [
       { label: "Phrasal verb", text: "look for = procurar.", example: "I'm looking for my keys.", exampleTranslation: "Tô procurando minhas chaves." },
       { label: "Phrasal verb", text: "look up = pesquisar (no dicionário, na internet).", example: "I'll look up the word in the dictionary.", exampleTranslation: "Vou pesquisar a palavra no dicionário." },
       { label: "Phrasal verb", text: "look out = cuidado!", example: "Look out! There's a hole in the ground.", exampleTranslation: "Cuidado! Tem um buraco no chão." },
-      { label: "Expressão", text: "look forward to = estar ansioso por (no bom sentido).", example: "I'm looking forward to my English class tomorrow.", exampleTranslation: "Tô ansioso pela minha aula de inglês amanhã." },
+      { label: "Expressão", text: "look forward to = esperar com animação, estar ansioso por (no bom sentido).", example: "I'm looking forward to my English class tomorrow.", exampleTranslation: "Tô ansioso pela minha aula de inglês amanhã." },
       { label: "Expressão", text: "look like = parecer.", example: "It looks like it's gonna rain.", exampleTranslation: "Parece que vai chover." },
       { label: "Expressão", text: "by the looks of it = pelo visto, pelo que parece.", example: "By the looks of it, it's going to rain.", exampleTranslation: "Pelo visto, vai chover." },
       { label: "Exemplo", example: "She's been making out with him, by the looks of it.", exampleTranslation: "Pelo visto, ela tem se pegado com ele." },

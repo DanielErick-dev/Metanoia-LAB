@@ -18,8 +18,9 @@ export const entries: VocabEntry[] = [
     example: "Oh come on, it's not that bad.",
     exampleTranslation: "Ah, qual é, não é tão ruim assim.",
     more: [
-      { label: "Forma", text: "Comparativo e superlativo: worse (pior), worst (o pior).", example: "The server may crash, or worse, lose data.", exampleTranslation: "O servidor pode cair, ou pior, perder dados." },
+      { label: "Forma", text: "Comparativo e superlativo: worse (pior), worst (o pior).", example: "The traffic is worse today.", exampleTranslation: "O trânsito tá pior hoje." },
       { label: "Expressão", text: "my bad = foi mal, culpa minha.", example: "Oh, my bad, I sent the wrong file.", exampleTranslation: "Ops, culpa minha, mandei o arquivo errado." },
+      { label: "Expressão", text: "or worse = ou pior.", example: "The server may crash, or worse, lose data.", exampleTranslation: "O servidor pode cair, ou pior, perder dados." },
     ],
   },
   {
@@ -115,6 +116,12 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Caminhamos ao longo da praia.",
   },
   {
+    term: "beak",
+    translation: "bico (de ave)",
+    example: "Watch the beak!",
+    exampleTranslation: "Cuidado com o bico!",
+  },
+  {
     term: "bed",
     translation: "cama",
     example: "I sometimes read before bed.",
@@ -164,7 +171,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "O gato está escondido atrás do sofá.",
     more: [
       { label: "Exemplo", example: "We’re behind schedule.", exampleTranslation: "Estamos atrasados." },
-      { label: "Expressão", text: "leave something behind = deixar algo pra trás.", example: "We left the old furniture behind when we moved.", exampleTranslation: "A gente deixou os móveis velhos pra trás quando se mudou." },
+      { label: "Exemplo", example: "We left the old furniture behind when we moved.", exampleTranslation: "A gente deixou os móveis velhos pra trás quando se mudou." },
     ],
   },
   {
@@ -173,7 +180,8 @@ export const entries: VocabEntry[] = [
     example: "It scared the bejesus out of me.",
     exampleTranslation: "Isso me deu um susto dos infernos.",
     more: [
-      { label: "Expressão", text: "scare/beat the bejesus out of = dar um susto/surra enorme.", example: "That movie scared the bejesus out of the kids.", exampleTranslation: "Aquele filme deu um susto enorme nas crianças." },
+      { label: "Expressão", text: "scare the bejesus out of = dar um susto dos infernos, um susto enorme.", example: "That movie scared the bejesus out of the kids.", exampleTranslation: "Aquele filme deu um susto enorme nas crianças." },
+      { label: "Expressão", text: "beat the bejesus out of = dar uma surra enorme.", example: "They beat the bejesus out of him.", exampleTranslation: "Deram uma surra enorme nele." },
       { label: "Uso", text: "Informal. Soa meio religioso (vem de by Jesus), mas é só intensificador." },
     ],
   },
@@ -250,7 +258,7 @@ export const entries: VocabEntry[] = [
     example: "I’m grabbing a coffee, see you guys in a bit.",
     exampleTranslation: "Vou pegar um café, até daqui a pouco, pessoal.",
     more: [
-      { label: "Expressão", text: "a bit = um pouco.", example: "I'm a bit tired.", exampleTranslation: "Tô um pouco cansado." },
+      { label: "Exemplo", example: "I'm a bit tired.", exampleTranslation: "Tô um pouco cansado." },
       { label: "Expressão", text: "in a bit = daqui a pouco.", example: "I'll call you back in a bit.", exampleTranslation: "Te ligo de volta daqui a pouco." },
       { label: "Em tecnologia", text: "bit = a menor unidade de informação (0 ou 1).", example: "A byte is made of eight bits.", exampleTranslation: "Um byte é formado por oito bits." },
     ],
@@ -357,7 +365,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Isso é uma grande bobagem!",
     more: [
       { label: "Interjeição", text: "Bollocks! = Merda! Droga!", example: "Bollocks! I missed the train.", exampleTranslation: "Droga! Perdi o trem." },
-      { label: "Outro sentido", text: "bollocks = testículos (vulgar)." },
+      { label: "Outro sentido", text: "bollocks = testículos (vulgar).", example: "The ball hit him in the bollocks.", exampleTranslation: "A bola acertou ele no saco." },
       { label: "Uso", text: "Mais forte que shoot. O americano diria bullshit ou crap." },
     ],
   },
@@ -416,6 +424,16 @@ export const entries: VocabEntry[] = [
     translation: "tigela, prato fundo",
     example: "I ate a bowl of soup.",
     exampleTranslation: "Tomei uma tigela de sopa.",
+  },
+  {
+    term: "braggadocio",
+    translation: "fanfarronice, arrogância, gabolice",
+    example: "His braggadocio annoyed everyone.",
+    exampleTranslation: "A gabolice dele irritava todo mundo.",
+    more: [
+      { label: "Uso", text: "Palavra rara e literária. Também pode ser a pessoa que se gaba." },
+      { label: "Origem", text: "vem de brag." },
+    ],
   },
   {
     term: "bravado",
@@ -493,6 +511,16 @@ export const entries: VocabEntry[] = [
     ],
   },
   {
+    term: "buddy",
+    translation: "amigo, camarada (informal)",
+    example: "He went out with his buddies.",
+    exampleTranslation: "Ele saiu com os amigos dele.",
+    more: [
+      { label: "Uso", text: "Também serve pra chamar alguém: cara, parceiro.", example: "Hey, buddy!", exampleTranslation: "E aí, cara!" },
+      { label: "Plural", text: "buddies." },
+    ],
+  },
+  {
     term: "bug",
     translation: "inseto / falha no código",
     example: "Here it comes, the bug report.",
@@ -565,7 +593,7 @@ export const entries: VocabEntry[] = [
     example: "Hurry up, the bus is leaving!",
     exampleTranslation: "Corre, o ônibus tá saindo!",
     more: [
-      { label: "Expressão", text: "catch the bus = pegar o ônibus; bus stop = ponto de ônibus.", example: "I catch the bus at the bus stop near my house.", exampleTranslation: "Eu pego o ônibus no ponto perto de casa." },
+      { label: "Expressão", text: "bus stop = ponto de ônibus.", example: "I catch the bus at the bus stop near my house.", exampleTranslation: "Eu pego o ônibus no ponto perto de casa." },
     ],
   },
   {

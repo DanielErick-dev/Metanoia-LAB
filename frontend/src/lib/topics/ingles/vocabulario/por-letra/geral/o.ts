@@ -75,7 +75,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "Graças a Deus você tá bem.",
     more: [
       { label: "Variação", text: "OK, ok.", example: "Is it OK if I sit here?", exampleTranslation: "Tudo bem se eu sentar aqui?" },
-      { label: "Exemplo", example: "Don't worry, that's ok.", exampleTranslation: "Não se preocupa, tá tudo bem." },
+      { label: "Expressão", text: "that's ok = está ok, tranquilo.", example: "Don't worry, that's ok.", exampleTranslation: "Não se preocupa, tá tudo bem." },
     ],
   },
   {
@@ -90,6 +90,17 @@ export const entries: VocabEntry[] = [
       { label: "Exemplo", example: "I went there once.", exampleTranslation: "Eu fui lá uma vez." },
       { label: "Expressão", text: "once in a while = de vez em quando.", example: "We eat out once in a while.", exampleTranslation: "A gente come fora de vez em quando." },
       { label: "Expressão", text: "once again = outra vez, mais uma vez.", example: "Once again, he was late.", exampleTranslation: "Mais uma vez, ele chegou atrasado." },
+    ],
+  },
+  {
+    term: "one",
+    translation: "um, uma",
+    example: "I have one question.",
+    exampleTranslation: "Eu tenho uma pergunta.",
+    more: [
+      { label: "Uso", text: "Substitui algo que já foi mencionado, pra não repetir a palavra.", example: "This phone is old. I need a new one.", exampleTranslation: "Esse celular tá velho. Preciso de um novo." },
+      { label: "Expressão", text: "that one = esse, aquele. Retorna algo específico já mencionado, no sentido de “esse aí”.", example: "I don't want this one, I want that one.", exampleTranslation: "Eu não quero esse, eu quero aquele." },
+      { label: "Expressão", text: "the one who = aquele que.", example: "The one who rules is the queen.", exampleTranslation: "Aquele que governa é a rainha." },
     ],
   },
   {
@@ -134,7 +145,7 @@ export const entries: VocabEntry[] = [
       { label: "Verbo", text: "open = abrir.", example: "Open an issue on GitHub.", exampleTranslation: "Abra uma issue no GitHub." },
       { label: "Em tecnologia", text: "open source = código aberto.", example: "Linux is open source.", exampleTranslation: "O Linux é de código aberto." },
       { label: "Adjetivo", text: "open-ended = aberto, sem resposta fechada.", example: "An open-ended question.", exampleTranslation: "Uma pergunta aberta." },
-      { label: "Oposto", text: "closed = fechado (closed question = pergunta fechada)." },
+      { label: "Oposto", text: "closed = fechado." },
     ],
   },
   {
@@ -160,7 +171,7 @@ export const entries: VocabEntry[] = [
     more: [
       { label: "Uso", text: "Aparece em muitos phrasal verbs: check out, find out, figure out, run out, pass out, watch out." },
       { label: "Expressão", text: "out of = sem (run out of milk); fora de.", example: "We ran out of milk again.", exampleTranslation: "Acabou o leite de novo." },
-      { label: "Expressão", text: "be out of = estar sem.", example: "We're out of juice.", exampleTranslation: "Estamos sem suco." },
+      { label: "Exemplo", example: "We're out of juice.", exampleTranslation: "Estamos sem suco." },
       { label: "Expressão", text: "out with it = desembucha, fala logo.", example: "Something’s wrong. Out with it!", exampleTranslation: "Tem algo errado. Desembucha!" },
     ],
   },
@@ -201,7 +212,7 @@ export const entries: VocabEntry[] = [
     exampleTranslation: "O jogo acabou.",
     more: [
       { label: "Expressão", text: "over and over = sem parar, de novo e de novo.", example: "He kept repeating the same story over and over.", exampleTranslation: "Ele ficava repetindo a mesma história sem parar." },
-      { label: "Expressão", text: "advantage over = vantagem sobre.", example: "Experience gives you an advantage over other candidates.", exampleTranslation: "Experiência te dá uma vantagem sobre os outros candidatos." },
+      { label: "Exemplo", example: "Experience gives you an advantage over other candidates.", exampleTranslation: "Experiência te dá uma vantagem sobre os outros candidatos." },
     ],
   },
   {

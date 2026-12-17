@@ -16,6 +16,7 @@ export const inglesEmocoesSensacoes: TopicData = {
       expressions: [
         {
           phrase: "I feel drained",
+          sentence: true,
           translation: "estou esgotado",
           explanation: "Sensação de estar drenado, esgotado — geralmente além do cansaço físico, também emocional ou psicológico.",
           example: "After that meeting, I feel completely drained.",
@@ -23,6 +24,7 @@ export const inglesEmocoesSensacoes: TopicData = {
         },
         {
           phrase: "I'm a little spent / I'm spent",
+          sentence: true,
           translation: "eu estou um pouco cansado / sem energia",
           explanation: "Muito utilizado no dia a dia.",
           example: "It's only 9pm but I'm spent.",
@@ -30,6 +32,7 @@ export const inglesEmocoesSensacoes: TopicData = {
         },
         {
           phrase: "I'm dog tired",
+          sentence: true,
           translation: "estou cansado pra cachorro",
           explanation: "Expressão informal, geralmente usada depois de fazer algo muito cansativo.",
           example: "I'm dog tired after moving all that furniture.",
@@ -37,6 +40,7 @@ export const inglesEmocoesSensacoes: TopicData = {
         },
         {
           phrase: "I'm exhausted",
+          sentence: true,
           translation: "estou exausto",
           explanation: "Cansaço intenso, exaustão.",
           example: "I'm exhausted, I barely slept last night.",
