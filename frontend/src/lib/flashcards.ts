@@ -4,6 +4,7 @@ export interface Flashcard {
   id: string;
   front: string;
   native?: string;
+  accept?: string[];
   translation: string;
   note?: string;
   example?: string;
@@ -52,6 +53,7 @@ export function getFlashcardsForTopic(topic: TopicData): Flashcard[] {
         id: slugifyId(entry.phrase),
         front: entry.phrase,
         native: entry.native,
+        accept: entry.accept,
         translation: entry.translation,
         note: entry.explanation,
         example: entry.example,

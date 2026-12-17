@@ -28,6 +28,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "konnichiwa",
           native: "こんにちは",
           translation: "boa tarde, olá",
+          accept: ["oi"],
           explanation:
             "É o cumprimento padrão durante o dia (do fim da manhã até o pôr do sol). Também funciona como um \"olá\" neutro fora da manhã e da noite.",
           example: "Konnichiwa, genki desu ka?",
@@ -59,6 +60,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "genki desu ka?",
           native: "元気ですか？ / げんきですか？",
           translation: "tudo bem?, como você está?",
+          accept: ["como vai"],
           explanation:
             "Literalmente pergunta se você \"está com energia/saúde\". A resposta padrão é Hai, genki desu (はい、元気です) = \"Sim, estou bem\". Em conversas informais, basta perguntar Genki? (元気？).",
           example: "Hisashiburi! Genki desu ka?",
@@ -79,6 +81,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "sumimasen",
           native: "すみません",
           translation: "desculpa, com licença, obrigado (formal)",
+          accept: ["desculpe", "licença", "obrigada"],
           explanation:
             "É a palavra mais versátil do japonês: serve para pedir desculpas por um esbarrão leve, chamar a atenção de alguém (como um garçom) ou pedir licença para passar.",
           example: "Sumimasen, eki wa doko desu ka?",
@@ -89,6 +92,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "gomen nasai",
           native: "ごめんなさい",
           translation: "desculpa, me perdoe",
+          accept: ["desculpe", "perdão", "me perdoa"],
           explanation:
             "Pedido de desculpas mais pessoal e direto quando você comete um erro real. Entre amigos e família, usa-se a versão curta gomen (ごめん) ou gomen ne (ごめんね).",
           example: "Okurete gomen nasai!",
@@ -109,6 +113,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "hajimemashite",
           native: "はじめまして",
           translation: "prazer em te conhecer",
+          accept: ["prazer"],
           explanation:
             "Literalmente significa \"é a primeira vez\". É sempre a primeira palavra dita ao se apresentar para alguém que você acabou de conhecer.",
           example: "Hajimemashite! Daniel desu.",
@@ -119,6 +124,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "watashi wa [nome] desu",
           native: "私は[nome]です",
           translation: "eu sou [nome], me chamo [nome]",
+          accept: ["meu nome é [nome]"],
           explanation:
             "O watashi wa (私は) significa \"eu\" (como tópico da frase), mas no japonês falado do dia a dia ele costuma ser omitido porque já fica óbvio que você está falando de si mesmo. Dizer direto Daniel desu (ダニエルです) soa bem mais natural.",
           example: "Watashi wa Daniel desu.",
@@ -157,6 +163,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "tadaima",
           native: "ただいま",
           translation: "cheguei! (ao chegar em casa)",
+          accept: ["estou em casa"],
           explanation:
             "É o que se diz ao entrar em casa. Quem está lá responde okaeri (おかえり) ou, mais educado, okaeri nasai (おかえりなさい).",
           example: "Tadaima! — Okaeri!",
@@ -171,6 +178,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "okāsan",
           native: "お母さん",
           translation: "mãe",
+          accept: ["mamãe"],
           explanation:
             "É o jeito respeitoso de chamar a própria mãe ou de falar da mãe dos outros. Para falar da sua mãe com alguém de fora da família, usa-se haha (母).",
           example: "Okāsan, tadaima!",
@@ -181,6 +189,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "daisuki desu",
           native: "大好きです",
           translation: "gosto muito, adoro",
+          accept: ["eu te adoro"],
           explanation:
             "Dai (大) é \"grande\" e suki (好き) é \"gostar\". Para dizer do que você gosta, use [coisa] ga daisuki desu e troque só a palavra do começo. Numa declaração romântica, o mais comum é suki desu (好きです); aishiteru (愛してる) é o \"eu te amo\" mais forte e raro.",
           example: "Okāsan, daisuki desu!",
@@ -198,6 +207,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "otsukaresama desu",
           native: "お疲れ様です",
           translation: "valeu pelo esforço, bom trabalho",
+          accept: ["obrigado pelo esforço"],
           explanation:
             "Usado no trabalho para cumprimentar os colegas e na hora de ir embora. Quando o trabalho já acabou, vira otsukaresama deshita (お疲れ様でした), no passado. Entre amigos, basta otsukare (お疲れ).",
           example: "Otsukaresama deshita!",
@@ -215,6 +225,7 @@ export const japonesPrimeirasPalavras: TopicData = {
           phrase: "yatta!",
           native: "やった！",
           translation: "conseguimos!, deu certo!, eba!",
+          accept: ["consegui"],
           explanation:
             "Exclamação bem espontânea e informal de comemoração, alegria ou vitória quando algo dá certo.",
           example: "Yatta! Shiken ni gōkaku shita!",

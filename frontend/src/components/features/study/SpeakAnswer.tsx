@@ -3,7 +3,6 @@
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { Mic, Square } from "lucide-react";
 import { AnswerVerdict } from "@/lib/answer-match";
-import { checkSpokenJapanese, toRomaji } from "@/lib/japanese-speech";
 import { stopSpeaking } from "@/lib/speak";
 import { Recognition, createRecognition } from "@/lib/speech-recognition";
 
@@ -14,18 +13,21 @@ const ERRORS: Record<string, string> = {
   "service-not-allowed": "O reconhecimento de voz está bloqueado neste navegador.",
   "audio-capture": "Não encontrei nenhum microfone.",
   network: "O reconhecimento de voz precisa de internet.",
-  "language-not-supported": "Este navegador não reconhece japonês.",
+  "language-not-supported": "Este navegador não reconhece este idioma.",
 };
 
 interface SpeakAnswerProps {
-  native: string;
+  lang: string;
+  label: string;
+  check: (heard: string[]) => AnswerVerdict;
+  describe?: (heard: string) => string;
   accent: string;
   buttonClass: string;
   buttonStyle: CSSProperties;
   onAnswer: (verdict: AnswerVerdict) => void;
 }
 
-export function SpeakAnswer({ native, accent, buttonClass, buttonStyle, onAnswer }: SpeakAnswerProps) {
+export function SpeakAnswer({ lang, label, check, describe, accent, buttonClass, buttonStyle, onAnswer }: SpeakAnswerProps) {
   const [listening, setListening] = useState(false);
   const [attempts, setAttempts] = useState(0);
   const [message, setMessage] = useState("");
@@ -49,7 +51,7 @@ export function SpeakAnswer({ native, accent, buttonClass, buttonStyle, onAnswer
   }
 
   function listen() {
-    const recognition = createRecognition("ja-JP");
+    const recognition = createRecognition(lang);
     if (!recognition) return;
     release();
     stopSpeaking();
@@ -58,14 +60,15 @@ export function SpeakAnswer({ native, accent, buttonClass, buttonStyle, onAnswer
     recognition.onresult = (event) => {
       const heard = Array.from(event.results[0] ?? [], (option) => option.transcript);
       stop();
-      const verdict = checkSpokenJapanese(heard, native);
+      const verdict = check(heard);
       const used = attempts + 1;
       if (verdict !== "wrong" || used >= MAX_ATTEMPTS) {
         onAnswer(verdict);
         return;
       }
       setAttempts(used);
-      setMessage(`Entendi «${toRomaji(heard[0] ?? "")}». Tente de novo (${used} de ${MAX_ATTEMPTS}).`);
+      const first = heard[0] ?? "";
+      setMessage(`Entendi «${describe ? describe(first) : first}». Tente de novo (${used} de ${MAX_ATTEMPTS}).`);
     };
     recognition.onerror = (event) => {
       stop();
@@ -94,7 +97,7 @@ export function SpeakAnswer({ native, accent, buttonClass, buttonStyle, onAnswer
         style={listening ? { color: accent, borderColor: accent, backgroundColor: `${accent}14` } : buttonStyle}
       >
         {listening ? <Square size={16} /> : <Mic size={16} />}
-        {listening ? "Parar" : "Falar em japonês"}
+        {listening ? "Parar" : label}
       </button>
       <p aria-live="polite" className="text-sm text-stone-400 min-h-5">
         {listening ? "Ouvindo..." : message}
