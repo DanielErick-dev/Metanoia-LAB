@@ -43,6 +43,11 @@ export const entries: VocabEntry[] = [
       { label: "Exemplo", example: "Let’s get on with the meeting.", exampleTranslation: "Vamos seguir com a reunião." },
       { label: "Expressão", text: "get on with it = anda logo, continua com isso.", example: "Stop complaining and get on with it!", exampleTranslation: "Para de reclamar e anda logo com isso!" },
       { label: "Expressão", text: "get the most out of = tirar o máximo de.", example: "Help developers get the most out of your API.", exampleTranslation: "Ajude os devs a tirarem o máximo da sua API." },
+      { label: "Expressão", text: "you've got this = você consegue, você dá conta, confia em você.", example: "You've got this! The interview will go great.", exampleTranslation: "Você consegue! A entrevista vai ser ótima." },
+      { label: "Expressão", text: "I've got this = deixa comigo, eu cuido disso.", example: "Don't worry about the dishes, I've got this.", exampleTranslation: "Não se preocupa com a louça, deixa comigo." },
+      { label: "Expressão", text: "I've got you = estou com você, pode contar comigo.", example: "Don't be scared, I've got you.", exampleTranslation: "Não tenha medo, estou com você." },
+      { label: "Expressão", text: "you got it = pode deixar; é isso mesmo.", example: "Can I get a coffee, please? — You got it!", exampleTranslation: "Me vê um café, por favor? — Pode deixar!" },
+      { label: "Forma", text: "have got = ter. Tem a forma do present perfect (you've = you have), mas o sentido é de presente.", example: "I've got two brothers.", exampleTranslation: "Eu tenho dois irmãos." },
     ],
   },
   {
