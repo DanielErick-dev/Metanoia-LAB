@@ -3,11 +3,11 @@ import { TopicData } from "../../types/topic";
 export const japonesPrimeirasPalavras: TopicData = {
   slug: "primeiras-palavras",
   title: "Primeiras palavras",
-  subtitle: "Cumprimentos, desculpas e como se apresentar",
+  subtitle: "Cumprimentos, apresentação, gírias e o dialeto de Kansai",
   categorySlug: "japones",
   accent: "#f87171",
   intro:
-    "As primeiras palavras e frases que aprendi em japonês: cumprimentar, pedir desculpa, se apresentar, falar com a família e comemorar. Cada uma vem com a escrita japonesa, um exemplo e áudio.",
+    "As primeiras palavras e frases que aprendi em japonês: cumprimentar, pedir desculpa, se despedir, se apresentar, falar com a família, comemorar e até umas gírias e o dialeto de Kansai. Cada uma vem com a escrita japonesa, um exemplo e áudio.",
   sections: [
     {
       heading: "Cumprimentos",
@@ -70,6 +70,34 @@ export const japonesPrimeirasPalavras: TopicData = {
             { phrase: "Hai, genki desu", native: "はい、元気です", translation: "sim, estou bem" },
             { phrase: "Genki?", native: "元気？", translation: "tudo bem? (informal)" },
           ],
+        },
+      ],
+    },
+    {
+      heading: "Despedidas",
+      body: "Para se despedir de amigos.",
+      expressions: [
+        {
+          phrase: "mata ne",
+          native: "またね",
+          translation: "até mais, até logo",
+          accept: ["tchau"],
+          explanation:
+            "Mata (また) é \"de novo\", como em \"a gente se vê de novo\". Informal, entre amigos.",
+          example: "Kyō wa tanoshikatta! Mata ne!",
+          exampleNative: "今日は楽しかった！またね！",
+          exampleTranslation: "Hoje foi divertido! Até mais!",
+        },
+        {
+          phrase: "jā, mata",
+          native: "じゃあ、また",
+          translation: "então até mais",
+          accept: ["até mais", "bom, até mais"],
+          explanation:
+            "O jā (じゃあ) abre a despedida e significa \"então\", \"bom\". Também é informal, e dá para juntar com o ne: jā, mata ne (じゃあ、またね).",
+          example: "Jā, mata ne!",
+          exampleNative: "じゃあ、またね！",
+          exampleTranslation: "Bom, até mais!",
         },
       ],
     },
@@ -141,6 +169,28 @@ export const japonesPrimeirasPalavras: TopicData = {
           example: "Watashi wa nijū-ni sai desu.",
           exampleNative: "私は22歳です。",
           exampleTranslation: "Eu tenho 22 anos.",
+        },
+        {
+          phrase: "watashi wa burajiru-jin desu",
+          native: "私はブラジル人です",
+          translation: "eu sou brasileiro",
+          accept: ["eu sou brasileira", "sou brasileiro", "sou brasileira"],
+          explanation:
+            "O -jin (人) depois do nome do país indica a pessoa daquela nacionalidade, igual ao -eiro ou -ense do português.",
+          example: "Hajimemashite! Watashi wa burajiru-jin desu.",
+          exampleNative: "はじめまして！私はブラジル人です。",
+          exampleTranslation: "Prazer em te conhecer! Eu sou brasileiro.",
+        },
+        {
+          phrase: "watashi wa burajiru kara kimashita",
+          native: "私はブラジルから来ました",
+          translation: "eu vim do Brasil",
+          accept: ["vim do Brasil"],
+          explanation:
+            "Kara (から) é \"de\" (origem) e kimashita (来ました) é \"vim/veio\". É a forma mais natural para dizer de onde você vem.",
+          example: "Daniel desu. Burajiru kara kimashita.",
+          exampleNative: "ダニエルです。ブラジルから来ました。",
+          exampleTranslation: "Sou o Daniel. Vim do Brasil.",
         },
         {
           phrase: "yoroshiku onegaishimasu",
@@ -231,6 +281,107 @@ export const japonesPrimeirasPalavras: TopicData = {
           example: "Yatta! Shiken ni gōkaku shita!",
           exampleNative: "やった！試験に合格した！",
           exampleTranslation: "Deu certo! Passei na prova!",
+        },
+      ],
+    },
+    {
+      heading: "Gírias",
+      body: "Informais, usadas principalmente pelos jovens no Japão todo.",
+      expressions: [
+        {
+          phrase: "yabai",
+          native: "やばい / やば",
+          translation: "caramba!, nossa!, que loucura!",
+          accept: ["que incrível"],
+          explanation:
+            "Pode ser negativa (\"estamos encrencados\") ou positiva (\"que incrível!\"), e só o contexto mostra qual é.",
+          example: "Yabai! Chikoku suru!",
+          exampleNative: "やばい！遅刻する！",
+          exampleTranslation: "Caramba! Vou me atrasar!",
+          variants: [{ phrase: "yaba", native: "やば", translation: "caramba! (forma curta)" }],
+        },
+        {
+          phrase: "sorena",
+          native: "それな",
+          translation: "pois é!, exato!, total!",
+          accept: ["exatamente"],
+          explanation:
+            "Usada para concordar com algo que o outro acabou de dizer.",
+          example: "Kyō, atsui ne. — Sorena!",
+          exampleNative: "今日、暑いね。 — それな！",
+          exampleTranslation: "Hoje tá quente, né? — Pois é!",
+        },
+      ],
+    },
+    {
+      heading: "Dialeto de Kansai",
+      body: "O jeito de falar da região de Osaka, Kyoto e Kobe, mais descontraído e engraçado que o japonês padrão de Tóquio. Osaka é a terra da comédia, então muita expressão daqui aparece em programas de humor.",
+      expressions: [
+        {
+          phrase: "kansai-ben",
+          native: "関西弁",
+          translation: "dialeto de Kansai",
+          accept: ["o dialeto de Kansai"],
+          explanation:
+            "Kansai (関西) é a região e -ben (弁) é \"dialeto\", \"jeito de falar\".",
+          example: "Kansai-ben wa omoshiroi desu ne.",
+          exampleNative: "関西弁は面白いですね。",
+          exampleTranslation: "O dialeto de Kansai é divertido, né?",
+        },
+        {
+          phrase: "uso yan",
+          native: "うそやん",
+          translation: "mentira!, tá de brincadeira!, não acredito!",
+          accept: ["está de brincadeira"],
+          explanation:
+            "Uso (うそ) é \"mentira\". O -yan (やん) é um final típico de Kansai, equivalente ao -janai (じゃない) do japonês padrão.",
+          example: "Boku, ashita Nihon ni iku yo. — Uso yan!",
+          exampleNative: "僕、明日日本に行くよ。 — うそやん！",
+          exampleTranslation: "Eu vou pro Japão amanhã. — Mentira!",
+        },
+        {
+          phrase: "honma ni?",
+          native: "ほんまに？",
+          translation: "sério?, de verdade?",
+          accept: ["é sério"],
+          explanation:
+            "No japonês padrão é hontō ni (本当に). Kansai troca hontō por honma.",
+          example: "Honma ni? Sugoi na!",
+          exampleNative: "ほんまに？すごいな！",
+          exampleTranslation: "Sério? Que demais!",
+        },
+        {
+          phrase: "mō ee",
+          native: "もうええ",
+          translation: "já chega, tá bom, já deu",
+          accept: ["chega", "está bom", "deixa pra lá"],
+          explanation:
+            "Ee (ええ) é o ii (いい, \"bom\") de Kansai. Pode soar seco, tipo \"deixa pra lá\" ou \"chega\".",
+          example: "Mō ee, kyō wa kore de owari ya.",
+          exampleNative: "もうええ、今日はこれで終わりや。",
+          exampleTranslation: "Já deu, por hoje é só.",
+        },
+        {
+          phrase: "nande yanen",
+          native: "なんでやねん",
+          translation: "como assim?!, que isso!, nada a ver!",
+          accept: ["que é isso"],
+          explanation:
+            "O clássico da comédia de Osaka: é o que a pessoa diz para \"cortar\" a piada do parceiro. Nande (なんで) é \"por quê\".",
+          example: "Nande yanen! Sore, chigau yaro!",
+          exampleNative: "なんでやねん！それ、違うやろ！",
+          exampleTranslation: "Como assim?! Isso tá errado!",
+        },
+        {
+          phrase: "iketara iku wa",
+          native: "行けたら行くわ",
+          translation: "se der, eu vou",
+          accept: ["se eu conseguir, eu vou", "se der eu vou"],
+          explanation:
+            "Costuma ser uma recusa educada e vaga, parecida com o \"vou ver\" brasileiro: na prática, quase sempre quer dizer que a pessoa não vai. Mas vale ficar atento ao contexto.",
+          example: "Ashita, kuru? — Iketara iku wa.",
+          exampleNative: "明日、来る？ — 行けたら行くわ。",
+          exampleTranslation: "Você vem amanhã? — Se der, eu vou.",
         },
       ],
     },
