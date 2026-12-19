@@ -1,4 +1,5 @@
-import { TopicData } from "./types/topic";
+import { TopicData, VocabMore } from "./types/topic";
+import { VOCAB_THEMES } from "./vocab-themes";
 
 export interface Flashcard {
   id: string;
@@ -12,6 +13,17 @@ export interface Flashcard {
   exampleTranslation?: string;
   group?: string;
   verb?: boolean;
+  irregular?: boolean;
+  british?: boolean;
+  american?: boolean;
+  regionTips?: VocabMore[];
+}
+
+const REGION_MENTION = /\bEUA\b|americano|britânic|Reino Unido/i;
+
+function regionTips(more: VocabMore[] = []): VocabMore[] | undefined {
+  const tips = more.filter((item) => item.text && (item.british || REGION_MENTION.test(item.text)));
+  return tips.length > 0 ? tips : undefined;
 }
 
 function slugifyId(text: string): string {
@@ -34,8 +46,12 @@ export function getFlashcardsForTopic(topic: TopicData): Flashcard[] {
         translation: entry.translation,
         example: entry.example,
         exampleTranslation: entry.exampleTranslation,
-        group: section.heading,
+        group: section.groupByTheme && entry.theme ? VOCAB_THEMES[entry.theme] : section.heading,
         verb: Boolean(entry.conjugation),
+        irregular: entry.conjugation?.irregular,
+        british: entry.british,
+        american: entry.american,
+        regionTips: regionTips(entry.more),
       });
     }
     for (const entry of section.lineup ?? []) {

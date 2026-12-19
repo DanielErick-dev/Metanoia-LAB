@@ -80,7 +80,7 @@ function sharedWords(a: string, b: string): number {
 }
 
 export function checkSpokenAnswer(heard: string[], translation: string, accept: string[] = []): AnswerVerdict {
-  const options = [...translation.split(/[,;/]/), ...accept].map(cleanSpoken).filter(Boolean);
+  const options = [...translation.replace(/\([^)]*\)/g, " ").split(/[,;/]|\s+ou\s+/), ...accept].map(cleanSpoken).filter(Boolean);
   let close = false;
   for (const said of heard.map(cleanSpoken).filter(Boolean)) {
     for (const option of options) {

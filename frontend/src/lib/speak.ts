@@ -3,6 +3,7 @@ import { japaneseAudios } from "./japanese-audio";
 interface SpeakHandlers {
   onStart?: () => void;
   onEnd?: () => void;
+  rate?: number;
 }
 
 const PREFERRED_VOICES = ["Samantha", "Google US English", "Microsoft Aria", "Microsoft Jenny"];
@@ -79,6 +80,7 @@ function synthesize(text: string, lang: "en-US" | "ja-JP", handlers: SpeakHandle
   }
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = lang;
+  if (handlers.rate) utterance.rate = handlers.rate;
   const voice = lang === "en-US" ? pickVoice() : window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("ja"));
   if (voice) utterance.voice = voice;
   utterance.onstart = () => handlers.onStart?.();

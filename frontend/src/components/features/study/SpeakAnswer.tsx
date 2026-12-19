@@ -24,13 +24,14 @@ interface SpeakAnswerProps {
   accent: string;
   listening: boolean;
   paused: boolean;
+  maxAttempts?: number;
   check: (heard: string[]) => AnswerVerdict;
   describe?: (heard: string) => string;
   onAnswer: (verdict: AnswerVerdict) => void;
   onPause: (reason: string) => void;
 }
 
-export function SpeakAnswer({ lang, label, accent, listening, paused, check, describe, onAnswer, onPause }: SpeakAnswerProps) {
+export function SpeakAnswer({ lang, label, accent, listening, paused, maxAttempts = MAX_ATTEMPTS, check, describe, onAnswer, onPause }: SpeakAnswerProps) {
   const [message, setMessage] = useState("");
   const attemptsRef = useRef(0);
   const pause = useEffectEvent(onPause);
@@ -38,12 +39,12 @@ export function SpeakAnswer({ lang, label, accent, listening, paused, check, des
   const judge = useEffectEvent((heard: string[]): boolean => {
     const verdict = check(heard);
     attemptsRef.current += 1;
-    if (verdict !== "wrong" || attemptsRef.current >= MAX_ATTEMPTS) {
+    if (verdict !== "wrong" || attemptsRef.current >= maxAttempts) {
       onAnswer(verdict);
       return true;
     }
     const first = heard[0] ?? "";
-    setMessage(`Entendi «${describe ? describe(first) : first}». Tente de novo (${attemptsRef.current} de ${MAX_ATTEMPTS}).`);
+    setMessage(`Entendi «${describe ? describe(first) : first}». Tente de novo (${attemptsRef.current} de ${maxAttempts}).`);
     return false;
   });
 

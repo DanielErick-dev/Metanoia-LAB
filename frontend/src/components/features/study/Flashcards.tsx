@@ -8,15 +8,21 @@ import { speak, stopSpeaking } from "@/lib/speak";
 import { isRecognitionSupported } from "@/lib/speech-recognition";
 import { AnswerVerdict, checkAnswer, checkSpokenAnswer } from "@/lib/answer-match";
 import { checkSpokenJapanese, toRomaji } from "@/lib/japanese-speech";
+import { checkSpokenEnglish } from "@/lib/english-speech";
+import { ALL_SCOPE, PracticeSummary, Progress, SESSION_SIZES, nextCardState, pickSession, practiceScopes, summarize } from "@/lib/flashcard-session";
 import { normalize } from "@/lib/text-match";
 import { SCENES, SceneConfig, sceneObjectFor } from "@/components/features/scenes/scenes";
 import { SpeakButton } from "@/components/features/topic/SpeakButton";
+import { BritishTag } from "@/components/features/topic/BritishTag";
+import { AmericanTag } from "@/components/features/topic/AmericanTag";
 import { CardImage } from "@/components/features/library/CardImage";
 import { Fireworks } from "./Fireworks";
+import { PracticeSettings, PracticeSummaryList } from "./PracticeSettings";
 import { SpeakAnswer } from "./SpeakAnswer";
 import { useOpenMicrophone } from "./useOpenMicrophone";
 import styles from "./Flashcards.module.css";
 import { shuffle } from "@/lib/random";
+import { readStorage, writeStorage } from "@/lib/storage";
 import { SANS, SERIF } from "@/lib/fonts";
 
 interface FlashcardsProps {
@@ -26,13 +32,6 @@ interface FlashcardsProps {
   scene?: TopicData["scene"];
   images?: Record<string, string>;
 }
-
-interface CardState {
-  box: number;
-  due: string;
-}
-
-type Progress = Record<string, CardState>;
 
 type Mode = "choice" | "type" | "flip" | "speak" | "listen";
 
@@ -64,10 +63,11 @@ interface Answer {
   previousBox: number;
 }
 
-const BOX_INTERVAL_DAYS = [0, 1, 3, 7, 16, 30];
 const AUDIO_KEY = "metanoia:flashcards:audio";
 const MODE_KEY = "metanoia:flashcards:mode";
 const DIFFICULTY_KEY = "metanoia:flashcards:difficulty";
+const SIZE_KEY = "metanoia:flashcards:size";
+const DEFAULT_SIZE = 10;
 const HISTORY_LIMIT = 10;
 const PROMPT_LIMIT_MS = 6000;
 const RIGHT = "#4ade80";
@@ -86,37 +86,9 @@ const MODE_LABEL: Record<Mode, string> = {
   choice: "Múltipla escolha",
   type: "Digitar",
   flip: "Virar cartão",
-  speak: "Falar em japonês",
-  listen: "Falar em português",
+  speak: "Falar",
+  listen: "Ouvir e traduzir",
 };
-
-function readStorage<T>(key: string, fallback: T): T {
-  try {
-    if (typeof window === "undefined") return fallback;
-    const raw = window.localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeStorage(key: string, value: unknown) {
-  try {
-    if (typeof window === "undefined") return;
-    window.localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    return;
-  }
-}
-
-function dueCards(cards: Flashcard[], progress: Progress): Flashcard[] {
-  const now = Date.now();
-  return cards.filter((card) => {
-    const state = progress[card.id];
-    if (!state) return true;
-    return new Date(state.due).getTime() <= now;
-  });
-}
 
 function sameImage(config: SceneConfig | undefined, a: Flashcard, b: Flashcard): boolean {
   if (!config) return false;
@@ -159,6 +131,11 @@ function buildHardOptions(card: Flashcard, all: Flashcard[], config: SceneConfig
   return shuffle([{ value: card.front, hint: card.translation }, ...distractors]);
 }
 
+function spokenAnswers(card: Flashcard, all: Flashcard[]): string[] {
+  const meaning = normalize(card.translation);
+  return [card, ...all.filter((other) => normalize(other.translation) === meaning)].map((other) => other.front);
+}
+
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
 }
@@ -169,6 +146,7 @@ function sessionLabel(mode: Mode, difficulty: Difficulty | undefined): string {
 
 export function Flashcards({ cards, accent, storageKey, scene, images = {} }: FlashcardsProps) {
   const historyKey = `${storageKey}:history`;
+  const scopeKey = `${storageKey}:scope`;
   const sceneConfig = scene ? SCENES[scene] : undefined;
   const [started, setStarted] = useState(false);
   const [caughtUp, setCaughtUp] = useState(false);
@@ -191,6 +169,10 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
   const [promptDone, setPromptDone] = useState(-1);
   const [streak, setStreak] = useState(0);
   const [celebrations, setCelebrations] = useState(0);
+  const [scopeId, setScopeId] = useState(ALL_SCOPE);
+  const [size, setSize] = useState(DEFAULT_SIZE);
+  const [summary, setSummary] = useState<PracticeSummary | null>(null);
+  const [sentence, setSentence] = useState<AnswerVerdict | "listening" | null>(null);
   const [noImage, setNoImage] = useState<Record<string, boolean>>({});
   const inputRef = useRef<HTMLInputElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -200,7 +182,10 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
   const current = queue[index];
   const currentId = current?.card.id;
   const isJapanese = cards.some((card) => card.native);
-  const modes = MODES.filter((m) => (isJapanese ? JAPANESE_MODES.includes(m.id) : m.id !== "speak"));
+  const modes = isJapanese ? MODES.filter((m) => JAPANESE_MODES.includes(m.id)) : MODES;
+  const scopes = useMemo(() => practiceScopes(cards), [cards]);
+  const scope = scopes.find((s) => s.id === scopeId) ?? scopes[0];
+  const scopeCards = scope?.cards ?? cards;
   const spoken = mode === "speak" || mode === "listen";
   const progressKey = mode === "listen" ? `${storageKey}:listen` : storageKey;
   const hard = mode === "speak" || (difficulty === "hard" && mode !== "listen");
@@ -209,6 +194,8 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
   const speakingSession = spoken && started && !finished && !caughtUp;
   const micReady = useOpenMicrophone(speakingSession && !paused);
   const listening = micReady && !answer && (mode === "speak" || promptDone === index);
+  const pending = summary ? summary.review + summary.fresh : scopeCards.length;
+  const nextSize = size > 0 ? Math.min(size, pending) : pending;
 
   const markNoImage = useCallback(() => {
     if (!currentId) return;
@@ -220,20 +207,29 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     const savedDifficulty = readStorage<Difficulty>(DIFFICULTY_KEY, "easy");
     const savedAudio = readStorage<boolean>(AUDIO_KEY, false);
     const savedHistory = readStorage<SessionRecord[]>(historyKey, []);
+    const savedScope = readStorage<string>(scopeKey, ALL_SCOPE);
+    const savedSize = readStorage<number>(SIZE_KEY, DEFAULT_SIZE);
     const recognition = isRecognitionSupported();
     queueMicrotask(() => {
-      const available = 
+      const available =
         savedMode === "speak" || savedMode === "listen"
-          ? isJapanese && recognition
+          ? recognition
           : MODES.some((m) => m.id === savedMode) && (!isJapanese || JAPANESE_MODES.includes(savedMode));
       setMode(available ? savedMode : "choice");
       setCanRecognize(recognition);
       setDifficulty(savedDifficulty === "hard" ? "hard" : "easy");
       setAutoAudio(savedAudio);
       setHistory(savedHistory);
+      setScopeId(savedScope);
+      setSize(SESSION_SIZES.includes(savedSize) ? savedSize : DEFAULT_SIZE);
       setLoaded(true);
     });
-  }, [historyKey, isJapanese]);
+  }, [historyKey, scopeKey, isJapanese]);
+
+  useEffect(() => {
+    if (started && !finished) return;
+    queueMicrotask(() => setSummary(summarize(scopeCards, readStorage<Progress>(progressKey, {}), Date.now())));
+  }, [started, finished, scopeCards, progressKey]);
 
   useEffect(() => {
     if (!started || finished || caughtUp || !current) return;
@@ -283,6 +279,22 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     writeStorage(DIFFICULTY_KEY, next);
   }
 
+  function chooseScope(next: string) {
+    setScopeId(next);
+    writeStorage(scopeKey, next);
+  }
+
+  function chooseSize(next: number) {
+    setSize(next);
+    writeStorage(SIZE_KEY, next);
+  }
+
+  function practiceSentence() {
+    stopSpeaking();
+    resumePractice();
+    setSentence("listening");
+  }
+
   function pausePractice(reason = "") {
     stopSpeaking();
     setPaused(true);
@@ -311,8 +323,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
 
   function handleStart(forceAll = false) {
     const saved = readStorage<Progress>(progressKey, {});
-    const due = dueCards(cards, saved);
-    const pool = due.length > 0 ? due : forceAll ? cards : [];
+    const pool = pickSession(scopeCards, saved, size, Date.now(), forceAll);
     setProgress(saved);
     setFinished(false);
     setStarted(true);
@@ -321,7 +332,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
       return;
     }
     setQueue(
-      shuffle(pool).map((card) => ({
+      pool.map((card) => ({
         card,
         options: hard ? buildHardOptions(card, cards, sceneConfig) : buildEasyOptions(card, cards),
       }))
@@ -330,6 +341,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     setFlipped(false);
     setAnswer(null);
     setTyped("");
+    setSentence(null);
     setFirstTry({});
     setPromptDone(-1);
     resumePractice();
@@ -350,10 +362,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
   function grade(remembered: boolean) {
     if (!current) return;
     const id = current.card.id;
-    const existing = progress[id] ?? { box: 0, due: new Date(0).toISOString() };
-    const newBox = remembered ? Math.min(existing.box + 1, BOX_INTERVAL_DAYS.length - 1) : 0;
-    const due = new Date(Date.now() + (BOX_INTERVAL_DAYS[newBox] ?? 0) * 86400000).toISOString();
-    const nextProgress = { ...progress, [id]: { box: newBox, due } };
+    const nextProgress = { ...progress, [id]: nextCardState(progress[id], remembered, Date.now()) };
     setProgress(nextProgress);
     writeStorage(progressKey, nextProgress);
     if (!(id in firstTry)) setFirstTry((f) => ({ ...f, [id]: remembered }));
@@ -377,6 +386,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
     setFlipped(false);
     setAnswer(null);
     setTyped("");
+    setSentence(null);
     if (nextIndex >= nextQueue.length) {
       const results = current.card.id in firstTry ? firstTry : { ...firstTry, [current.card.id]: remembered };
       saveSession(results);
@@ -427,9 +437,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
   function overrideAsCorrect() {
     if (!current || !answer) return;
     const id = current.card.id;
-    const restoredBox = Math.min(answer.previousBox + 1, BOX_INTERVAL_DAYS.length - 1);
-    const due = new Date(Date.now() + (BOX_INTERVAL_DAYS[restoredBox] ?? 0) * 86400000).toISOString();
-    const nextProgress = { ...progress, [id]: { box: restoredBox, due } };
+    const nextProgress = { ...progress, [id]: nextCardState({ box: answer.previousBox, due: "" }, true, Date.now()) };
     setProgress(nextProgress);
     writeStorage(progressKey, nextProgress);
     setFirstTry((f) => ({ ...f, [id]: true }));
@@ -514,8 +522,8 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
       },
     ];
     const directions: { id: Mode; label: string; hint: string }[] = [
-      { id: "speak", label: "Responder em japonês", hint: "Veja a frase em português e fale em japonês" },
-      { id: "listen", label: "Responder em português", hint: "Ouça a frase em japonês e fale o que ela significa" },
+      { id: "speak", label: `Responder em ${language}`, hint: `Veja em português e fale em ${language}` },
+      { id: "listen", label: "Responder em português", hint: `Ouça em ${language} e fale o que significa` },
     ];
     const choices = spoken
       ? directions.map((d) => ({ ...d, active: mode === d.id, choose: () => chooseMode(d.id) }))
@@ -529,8 +537,8 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
           <div className="flex flex-wrap items-end justify-between gap-4 lg:block">
             <div>
             <p className="text-4xl font-semibold text-white" style={SERIF}>
-              {cards.length}
-              <span className="text-lg text-stone-400 font-normal ml-2">{cards.length === 1 ? "cartão" : "cartões"}</span>
+              {scopeCards.length}
+              <span className="text-lg text-stone-400 font-normal ml-2">{scopeCards.length === 1 ? "cartão" : "cartões"}</span>
             </p>
             <p className="text-stone-500 text-sm mt-2 max-w-md">
               Repetição espaçada: você revê cada cartão pouco antes de esquecer. O que você erra volta mais cedo.
@@ -538,6 +546,8 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
           </div>
             <div className="lg:mt-5">{audioButton}</div>
           </div>
+
+          {summary && <PracticeSummaryList summary={summary} accent={accent} />}
 
           {history.length > 0 && (
             <div className="border-t border-[#2a2420] mt-8 pt-6">
@@ -576,7 +586,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
           <p className="text-xs tracking-widest uppercase mb-3" style={{ color: accent }}>
             Como praticar
           </p>
-          <div className={`grid grid-cols-1 gap-3 mb-8 ${modes.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+          <div className={`grid grid-cols-1 gap-3 mb-8 ${modes.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-4"}`}>
             {modes.map((m) => {
               const active = loaded && (mode === m.id || (m.id === "speak" && spoken));
               const unavailable = loaded && m.id === "speak" && !canRecognize;
@@ -637,8 +647,10 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
             })}
           </div>
 
+          <PracticeSettings accent={accent} scopes={scopes} scopeId={scope?.id ?? ALL_SCOPE} onScope={chooseScope} size={size} sizes={SESSION_SIZES} sizeLabel="Cartões por sessão" onSize={chooseSize} />
+
           <button onClick={() => handleStart()} className={`${pillClass} w-full sm:w-auto`} style={solidStyle}>
-            Começar
+            {nextSize > 0 ? `Começar com ${nextSize} ${nextSize === 1 ? "cartão" : "cartões"}` : "Começar"}
           </button>
         </div>
       </div>
@@ -652,11 +664,11 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
           Tudo em dia! 🎉
         </p>
         <p className="text-stone-500 mb-10 max-w-md mx-auto">
-          Nenhum cartão está no prazo de revisão agora. Volte mais tarde, ou revise tudo de novo mesmo assim.
+          Nenhum cartão está no prazo de revisão agora. Volte mais tarde, ou revise de novo mesmo assim.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <button onClick={() => handleStart(true)} className={pillClass} style={solidStyle}>
-            Revisar tudo mesmo assim
+            Revisar mesmo assim
           </button>
           <button onClick={() => setStarted(false)} className={pillClass} style={ghostStyle}>
             Voltar
@@ -716,7 +728,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
 
         <div className="flex flex-wrap justify-center gap-3">
           <button onClick={() => handleStart(true)} className={pillClass} style={solidStyle}>
-            Praticar de novo
+            {nextSize > 0 ? `Mais ${nextSize} ${nextSize === 1 ? "cartão" : "cartões"}` : "Praticar de novo"}
           </button>
           <button
             onClick={() => {
@@ -726,7 +738,7 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
             className={pillClass}
             style={ghostStyle}
           >
-            Trocar modo
+            Trocar modo ou tema
           </button>
         </div>
       </div>
@@ -740,6 +752,8 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
   const hasImage = Boolean(sceneConfig && scene && !noImage[card.id]);
   const result = answer ? (answer.verdict === "wrong" ? "wrong" : "right") : undefined;
   const expected = expectedOf(card);
+  const regionTag = card.british ? <BritishTag /> : card.american ? <AmericanTag /> : null;
+  const canPracticeSentence = spoken && !isJapanese && answer !== null && Boolean(card.example);
 
   return (
     <div style={SANS}>
@@ -796,10 +810,27 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
               boxShadow: "inset 0 1px 0 #ffffff08",
             }}
           >
-            {hasImage && scene && hard ? (
+            {regionTag && <div className="mb-3">{regionTag}</div>}
+            {mode === "listen" && !revealed ? (
+              <div className={`${styles.rise} flex flex-col items-center gap-4`}>
+                <p className="text-xs tracking-widest uppercase text-stone-500">{isJapanese ? "O que ela disse?" : "O que você ouviu?"}</p>
+                <button
+                  type="button"
+                  onClick={() => (paused ? speak(card.front) : setPromptDone(-1))}
+                  className={`${pillClass} inline-flex items-center gap-2`}
+                  style={pillStyle}
+                >
+                  <Volume2 size={16} /> Ouvir de novo
+                </button>
+              </div>
+            ) : hasImage && scene && hard ? (
               <div className="w-full max-w-xl">
                 <CardImage kind={scene} term={card.front} images={images} onMissing={markNoImage} />
-                {!revealed && <p className="mt-4 text-sm text-stone-400">Que palavra é essa em inglês?</p>}
+                {!revealed && (
+                  <p className="mt-4 text-sm text-stone-400">
+                    {mode === "speak" ? `Como se diz «${card.translation}» em inglês?` : "Que palavra é essa em inglês?"}
+                  </p>
+                )}
               </div>
             ) : hasImage && scene ? (
               <div className={`${styles.rise} w-full max-w-xl`}>
@@ -817,18 +848,6 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                 <p className="text-2xl sm:text-3xl text-stone-100 break-words" style={SERIF}>
                   {card.translation}
                 </p>
-              </div>
-            ) : mode === "listen" && !revealed ? (
-              <div className={`${styles.rise} flex flex-col items-center gap-4`}>
-                <p className="text-xs tracking-widest uppercase text-stone-500">O que ela disse?</p>
-                <button
-                  type="button"
-                  onClick={() => (paused ? speak(card.front) : setPromptDone(-1))}
-                  className={`${pillClass} inline-flex items-center gap-2`}
-                  style={pillStyle}
-                >
-                  <Volume2 size={16} /> Ouvir de novo
-                </button>
               </div>
             ) : (
               <div className={`${styles.rise} flex items-center gap-3`}>
@@ -861,6 +880,12 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
                     {card.native}
                   </p>
                 )}
+                {card.regionTips?.map((tip) => (
+                  <p key={`${tip.label}-${tip.text}`} className="text-sm text-stone-400 leading-relaxed">
+                    {tip.british && <BritishTag className="mr-2" />}
+                    {tip.text}
+                  </p>
+                ))}
                 {card.note && <p className="text-sm text-stone-500 leading-relaxed">{card.note}</p>}
                 {card.example && (
                   <div className="pl-4 border-l-2 text-left" style={{ borderColor: `${accent}50` }}>
@@ -991,20 +1016,57 @@ export function Flashcards({ cards, accent, storageKey, scene, images = {} }: Fl
             {spoken && !answer && (
               <SpeakAnswer
                 key={`${index}-${card.id}`}
-                lang={mode === "listen" ? "pt-BR" : "ja-JP"}
-                label={mode === "listen" ? "Responda em português" : "Responda em japonês"}
+                lang={mode === "listen" ? "pt-BR" : isJapanese ? "ja-JP" : card.british ? "en-GB" : "en-US"}
+                label={mode === "listen" ? "Responda em português" : `Responda em ${language}`}
                 check={(heard) =>
                   mode === "listen"
                     ? checkSpokenAnswer(heard, card.translation, card.accept)
-                    : checkSpokenJapanese(heard, card.native ?? card.front)
+                    : isJapanese
+                      ? checkSpokenJapanese(heard, card.native ?? card.front)
+                      : checkSpokenEnglish(heard, spokenAnswers(card, cards))
                 }
-                describe={mode === "listen" ? undefined : toRomaji}
+                describe={mode === "speak" && isJapanese ? toRomaji : undefined}
                 accent={accent}
                 listening={listening}
                 paused={paused}
                 onAnswer={handleSpoken}
                 onPause={pausePractice}
               />
+            )}
+
+            {canPracticeSentence && sentence === "listening" && (
+              <SpeakAnswer
+                key={`sentence-${index}-${card.id}`}
+                lang={card.british ? "en-GB" : "en-US"}
+                label="Leia a frase de exemplo em voz alta"
+                check={(heard) => checkSpokenEnglish(heard, [card.example ?? ""])}
+                accent={accent}
+                listening={micReady}
+                paused={paused}
+                onAnswer={setSentence}
+                onPause={pausePractice}
+              />
+            )}
+            {canPracticeSentence && sentence !== "listening" && (
+              <div className="flex flex-col items-center gap-2 text-center">
+                {sentence && (
+                  <p aria-live="polite" className="text-sm" style={{ color: sentence === "wrong" ? "#d6d3d1" : RIGHT }}>
+                    {sentence === "correct"
+                      ? "Frase perfeita!"
+                      : sentence === "close"
+                        ? "Quase toda certa. Ouça a frase e compare."
+                        : "Não reconheci a frase. Ouça e tente de novo, isso não conta como erro."}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  onClick={practiceSentence}
+                  className="cursor-pointer inline-flex items-center gap-2 text-sm px-4 py-2 rounded-full border transition-colors hover:brightness-125"
+                  style={pillStyle}
+                >
+                  <Mic size={14} /> {sentence ? "Falar a frase de novo" : "Falar a frase de exemplo"}
+                </button>
+              </div>
             )}
 
             {mode !== "flip" && !answer && (
