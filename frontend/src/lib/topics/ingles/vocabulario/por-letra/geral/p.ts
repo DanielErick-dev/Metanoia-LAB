@@ -3,12 +3,14 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "page",
+    theme: "estudo",
     translation: "página",
     example: "A phishing site copies a real login page.",
     exampleTranslation: "Um site de phishing copia uma página de login real.",
   },
   {
     term: "pain",
+    theme: "saude",
     translation: "dor",
     example: "Where's the pain?",
     exampleTranslation: "Onde tá doendo?",
@@ -19,6 +21,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "painfully",
+    theme: "sentimentos",
     translation: "dolorosamente / extremamente",
     example: "The silence was painfully long.",
     exampleTranslation: "O silêncio foi dolorosamente longo.",
@@ -30,6 +33,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "painkiller",
+    theme: "saude",
     translation: "analgésico, remédio pra dor",
     example: "Take a painkiller and get some rest.",
     exampleTranslation: "Toma um analgésico e descansa.",
@@ -39,6 +43,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pale",
+    theme: "saude",
     translation: "pálido",
     example: "She went pale.",
     exampleTranslation: "Ela ficou pálida.",
@@ -48,6 +53,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pan",
+    theme: "comida",
     translation: "panela rasa, frigideira",
     example: "Heat the pan before adding oil.",
     exampleTranslation: "Esquente a panela antes de colocar óleo.",
@@ -59,6 +65,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "parent",
+    theme: "pessoas",
     translation: "pai ou mãe; parents = pais",
     example: "My parents live in the countryside.",
     exampleTranslation: "Meus pais moram no interior.",
@@ -68,6 +75,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "part",
+    theme: "quantidade",
     translation: "parte",
     example: "This is the best part.",
     exampleTranslation: "Essa é a melhor parte.",
@@ -78,6 +86,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "party",
+    theme: "pessoas",
     translation: "festa; parte (num acordo)",
     example: "Are you coming to the party?",
     exampleTranslation: "Você vem pra festa?",
@@ -88,12 +97,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "passenger",
+    theme: "cidade",
     translation: "passageiro",
     example: "All passengers must show their boarding pass.",
     exampleTranslation: "Todos os passageiros precisam mostrar o cartão de embarque.",
   },
   {
     term: "passport",
+    theme: "cidade",
     translation: "passaporte",
     example: "Don't forget your passport!",
     exampleTranslation: "Não esquece o passaporte!",
@@ -103,6 +114,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "password",
+    theme: "programacao",
     translation: "senha",
     example: "The password was leaked.",
     exampleTranslation: "A senha foi vazada.",
@@ -112,6 +124,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "patch",
+    theme: "programacao",
     translation: "correção, remendo / corrigir",
     example: "Install the latest security patch.",
     exampleTranslation: "Instale a última correção de segurança.",
@@ -125,6 +138,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pattern",
+    theme: "programacao",
     translation: "padrão",
     example: "This is a common design pattern in software.",
     exampleTranslation: "Esse é um padrão de projeto comum em software.",
@@ -134,6 +148,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pawn",
+    theme: "jogos",
     translation: "peão (xadrez) / alguém manipulado",
     example: "He was just a pawn in their plan.",
     exampleTranslation: "Ele era só uma peça no plano deles.",
@@ -145,6 +160,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "payload",
+    theme: "programacao",
     translation: "carga de dados",
     example: "Keep the payload small.",
     exampleTranslation: "Mantenha o payload pequeno.",
@@ -155,12 +171,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "peeler",
+    theme: "comida",
     translation: "descascador",
     example: "Use a peeler for the potatoes.",
     exampleTranslation: "Use um descascador pras batatas.",
   },
   {
     term: "pen",
+    theme: "casa",
     translation: "caneta",
     example: "I'm holding a pen.",
     exampleTranslation: "Tô segurando uma caneta.",
@@ -170,6 +188,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pendant",
+    theme: "casa",
     translation: "pingente",
     example: "She wore a silver pendant.",
     exampleTranslation: "Ela usava um pingente de prata.",
@@ -179,12 +198,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pharmacist",
+    theme: "saude",
     translation: "farmacêutico",
     example: "Ask the pharmacist before taking it.",
     exampleTranslation: "Pergunta pro farmacêutico antes de tomar.",
   },
   {
     term: "pharmacy",
+    theme: "saude",
     translation: "farmácia",
     example: "Is there a pharmacy near here?",
     exampleTranslation: "Tem uma farmácia aqui perto?",
@@ -195,12 +216,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "phase",
+    theme: "trabalho",
     translation: "fase",
     example: "This is useful during the brainstorming phase.",
     exampleTranslation: "Isso é útil durante a fase de brainstorming.",
   },
   {
     term: "phishing",
+    theme: "programacao",
     translation: "golpe pra roubar dados",
     example: "A phishing site copies a real login page.",
     exampleTranslation: "Um site de phishing copia uma página de login real.",
@@ -210,12 +233,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "phone",
+    theme: "casa",
     translation: "celular, telefone",
     example: "I broke my phone.",
     exampleTranslation: "Quebrei meu celular.",
   },
   {
     term: "photo",
+    theme: "casa",
     translation: "foto",
     example: "Hold still, I'm taking the photo.",
     exampleTranslation: "Fica parado, tô tirando a foto.",
@@ -225,6 +250,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "piece",
+    theme: "quantidade",
     translation: "pedaço; peça",
     example: "Can I have a piece of pizza?",
     exampleTranslation: "Posso pegar um pedaço de pizza?",
@@ -234,6 +260,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pill",
+    theme: "saude",
     translation: "comprimido, pílula",
     example: "Take one pill every eight hours.",
     exampleTranslation: "Tome um comprimido a cada oito horas.",
@@ -243,6 +270,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pilot",
+    theme: "cidade",
     translation: "piloto",
     example: "The pilot said we're about to land.",
     exampleTranslation: "O piloto disse que a gente tá quase pousando.",
@@ -252,6 +280,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pin",
+    theme: "jogos",
     translation: "cravada / cravar; alfinete",
     example: "The bishop pins the knight to the king.",
     exampleTranslation: "O bispo crava o cavalo contra o rei.",
@@ -265,7 +294,9 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pitcher",
-    translation: "jarra (EUA)",
+    theme: "comida",
+    translation: "jarra",
+    american: true,
     example: "Fill the pitcher with water.",
     exampleTranslation: "Encha a jarra com água.",
     more: [
@@ -276,12 +307,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pizza",
+    theme: "comida",
     translation: "pizza",
     example: "Pizza tonight? I'm down.",
     exampleTranslation: "Pizza hoje? Tô dentro.",
   },
   {
     term: "place",
+    theme: "cidade",
     translation: "lugar; casa de alguém",
     example: "I like the vibe of this place.",
     exampleTranslation: "Gosto do clima desse lugar.",
@@ -291,6 +324,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "plane",
+    theme: "cidade",
     translation: "avião",
     example: "The plane will take off in ten minutes.",
     exampleTranslation: "O avião vai decolar em dez minutos.",
@@ -300,18 +334,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "plate",
+    theme: "comida",
     translation: "prato (raso)",
     example: "Put the food on the plate.",
     exampleTranslation: "Coloque a comida no prato.",
   },
   {
     term: "platform",
+    theme: "cidade",
     translation: "plataforma",
     example: "How the platform is perceived matters.",
     exampleTranslation: "Importa como a plataforma é percebida.",
   },
   {
     term: "please",
+    theme: "pessoas",
     translation: "por favor / agradar",
     example: "Turn on the lights, please.",
     exampleTranslation: "Acende as luzes, por favor.",
@@ -324,6 +361,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pleasure",
+    theme: "sentimentos",
     translation: "prazer",
     example: "It's a pleasure to meet you.",
     exampleTranslation: "É um prazer te conhecer.",
@@ -333,12 +371,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "plumbing",
+    theme: "casa",
     translation: "encanamento",
     example: "The plumbing in this house is old.",
     exampleTranslation: "O encanamento dessa casa é velho.",
   },
   {
     term: "point",
+    theme: "ideias",
     translation: "ponto; momento",
     example: "That's a good point.",
     exampleTranslation: "Esse é um bom ponto.",
@@ -353,6 +393,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "policy",
+    theme: "trabalho",
     translation: "política, regra",
     example: "The policy prohibits users from sharing passwords.",
     exampleTranslation: "A política proíbe os usuários de compartilharem senhas.",
@@ -362,6 +403,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "poor",
+    theme: "descricao",
     translation: "pobre, mas também ruim, fraco",
     example: "The app has poor performance.",
     exampleTranslation: "O app tem um desempenho ruim.",
@@ -375,6 +417,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "position",
+    theme: "posicao",
     translation: "posição",
     example: "The position is equal.",
     exampleTranslation: "A posição está igual.",
@@ -384,6 +427,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pot",
+    theme: "comida",
     translation: "panela funda (alta)",
     example: "Put water in the pot.",
     exampleTranslation: "Coloque água na panela.",
@@ -393,6 +437,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "potato",
+    theme: "comida",
     translation: "batata",
     example: "Next to the production bug, this is small potatoes.",
     exampleTranslation: "Perto do bug em produção, isso é fichinha.",
@@ -404,6 +449,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "poultry",
+    theme: "comida",
     translation: "aves (frango, peru, pato)",
     example: "Cook poultry until it's well done.",
     exampleTranslation: "Cozinhe a ave até ficar bem passada.",
@@ -413,12 +459,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "powerful",
+    theme: "descricao",
     translation: "poderoso, forte",
     example: "The preaching was powerful.",
     exampleTranslation: "A pregação foi poderosa.",
   },
   {
     term: "prescription",
+    theme: "saude",
     translation: "receita médica",
     example: "You need a prescription for this medicine.",
     exampleTranslation: "Você precisa de receita pra esse remédio.",
@@ -429,18 +477,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "presentation",
+    theme: "trabalho",
     translation: "apresentação",
     example: "Her presentation was on point.",
     exampleTranslation: "A apresentação dela foi impecável.",
   },
   {
     term: "prevalence",
+    theme: "ideias",
     translation: "prevalência",
     example: "The prevalence of phishing attacks is growing.",
     exampleTranslation: "A prevalência de ataques de phishing tá crescendo.",
   },
   {
     term: "prevalent",
+    theme: "descricao",
     translation: "predominante, comum, muito difundido",
     example: "SQL injection is a prevalent attack.",
     exampleTranslation: "SQL injection é um ataque muito comum.",
@@ -451,18 +502,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "previous",
+    theme: "tempo",
     translation: "anterior",
     example: "In the previous chapter, we covered security.",
     exampleTranslation: "No capítulo anterior, vimos segurança.",
   },
   {
     term: "previously",
+    theme: "tempo",
     translation: "anteriormente, antes",
     example: "You previously named the resources “users”.",
     exampleTranslation: "Você nomeou antes os recursos de “users”.",
   },
   {
     term: "prickly",
+    theme: "sentimentos",
     translation: "espinhoso, irritadiço",
     example: "A prickly cactus.",
     exampleTranslation: "Um cacto espinhoso.",
@@ -472,18 +526,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pride",
+    theme: "sentimentos",
     translation: "orgulho",
     example: "She spoke about her son with pride.",
     exampleTranslation: "Ela falou do filho com orgulho.",
   },
   {
     term: "prison",
+    theme: "cidade",
     translation: "prisão",
     example: "He spent five years in prison.",
     exampleTranslation: "Ele passou cinco anos na prisão.",
   },
   {
     term: "prisoner",
+    theme: "historia",
     translation: "prisioneiro",
     example: "The prisoner escaped last night.",
     exampleTranslation: "O prisioneiro fugiu ontem à noite.",
@@ -496,6 +553,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "problem",
+    theme: "ideias",
     translation: "problema",
     example: "Don't try to solve too many problems at once.",
     exampleTranslation: "Não tenta resolver problemas demais de uma vez.",
@@ -505,6 +563,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "procedure",
+    theme: "trabalho",
     translation: "procedimento",
     example: "RPC stands for Remote Procedure Call.",
     exampleTranslation: "RPC significa Remote Procedure Call (chamada de procedimento remoto).",
@@ -514,6 +573,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "production",
+    theme: "trabalho",
     translation: "produção",
     example: "Next to the production bug, this is small potatoes.",
     exampleTranslation: "Perto do bug em produção, isso é fichinha.",
@@ -523,12 +583,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "profit",
+    theme: "trabalho",
     translation: "lucro",
     example: "The company made a huge profit this year.",
     exampleTranslation: "A empresa teve um lucro enorme esse ano.",
   },
   {
     term: "project",
+    theme: "trabalho",
     translation: "projeto",
     example: "He screwed up the whole project.",
     exampleTranslation: "Ele estragou o projeto inteiro.",
@@ -538,6 +600,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "promotion",
+    theme: "trabalho",
     translation: "promoção",
     example: "Promotion happens when a pawn reaches the last rank.",
     exampleTranslation: "A promoção acontece quando o peão chega na última fileira.",
@@ -547,6 +610,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "prone",
+    theme: "descricao",
     translation: "propenso",
     example: "He's prone to colds.",
     exampleTranslation: "Ele vive pegando resfriado.",
@@ -556,6 +620,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "proof",
+    theme: "estudo",
     translation: "prova (evidência)",
     example: "Do you have proof?",
     exampleTranslation: "Você tem provas?",
@@ -569,6 +634,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "proud",
+    theme: "sentimentos",
     translation: "orgulhoso",
     example: "I’m so proud of you.",
     exampleTranslation: "Estou muito orgulhoso de você.",
@@ -579,6 +645,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "provider",
+    theme: "programacao",
     translation: "provedor",
     example: "The provider issues a token.",
     exampleTranslation: "O provedor emite um token.",
@@ -590,6 +657,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pub",
+    theme: "cidade",
     translation: "pub, bar",
     british: true,
     example: "He went to the pub with his mates.",
@@ -597,6 +665,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "pulse",
+    theme: "saude",
     translation: "pulso, pulsação",
     example: "I could feel his pulse.",
     exampleTranslation: "Eu conseguia sentir o pulso dele.",
@@ -607,6 +676,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "putrid",
+    theme: "descricao",
     translation: "podre",
     example: "A putrid smell came from the trash.",
     exampleTranslation: "Um cheiro podre vinha do lixo.",
@@ -616,6 +686,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "puzzle",
+    theme: "jogos",
     translation: "problema de xadrez; quebra-cabeça",
     example: "I solved the daily puzzle.",
     exampleTranslation: "Resolvi o problema do dia.",

@@ -3,12 +3,14 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "jacket",
+    theme: "casa",
     translation: "jaqueta",
     example: "Put on your jacket, it's cold.",
     exampleTranslation: "Coloca a jaqueta, tá frio.",
   },
   {
     term: "jar",
+    theme: "comida",
     translation: "pote de vidro (com tampa)",
     example: "Put the jam in a jar.",
     exampleTranslation: "Coloque a geleia num pote.",
@@ -18,6 +20,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "job",
+    theme: "trabalho",
     translation: "trabalho, emprego",
     example: "No way! You got the job?",
     exampleTranslation: "Não acredito! Você conseguiu o emprego?",
@@ -28,6 +31,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "jug",
+    theme: "comida",
     translation: "jarra",
     british: true,
     example: "Fill the jug with water.",
@@ -38,6 +42,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "juice",
+    theme: "comida",
     translation: "suco / espremer, fazer suco",
     example: "I'd like a glass of orange juice.",
     exampleTranslation: "Eu queria um copo de suco de laranja.",
@@ -48,12 +53,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "juicer",
+    theme: "comida",
     translation: "espremedor de frutas, centrífuga de suco",
     example: "I make orange juice with the juicer.",
     exampleTranslation: "Eu faço suco de laranja com o espremedor.",
   },
   {
     term: "juicy",
+    theme: "comida",
     translation: "suculento",
     example: "juicy family drama",
     exampleTranslation: "drama de família suculento",
@@ -63,6 +70,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "just",
+    theme: "conectores",
     translation: "só, apenas; acabou de",
     example: "Chill out, it's just a game.",
     exampleTranslation: "Relaxa, é só um jogo.",

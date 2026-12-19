@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "half",
+    theme: "quantidade",
     translation: "metade",
     example: "I ate half of the pizza.",
     exampleTranslation: "Comi metade da pizza.",
@@ -14,6 +15,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "handshake",
+    theme: "pessoas",
     translation: "aperto de mão",
     example: "The TLS handshake sets up the connection.",
     exampleTranslation: "O handshake TLS estabelece a conexão.",
@@ -23,6 +25,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hard",
+    theme: "descricao",
     translation: "difícil; duro",
     example: "We learned a hard lesson.",
     exampleTranslation: "Aprendemos uma lição difícil.",
@@ -33,6 +36,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "harmless",
+    theme: "sentimentos",
     translation: "inofensivo",
     example: "It looks harmless, but it’s a trap.",
     exampleTranslation: "Parece inofensivo, mas é uma armadilha.",
@@ -43,6 +47,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hash",
+    theme: "programacao",
     translation: "resultado de uma função hash",
     example: "Compare the hash.",
     exampleTranslation: "Compare o hash.",
@@ -53,6 +58,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "head",
+    theme: "saude",
     translation: "cabeça / ir em direção a",
     example: "My head hurts.",
     exampleTranslation: "Minha cabeça dói.",
@@ -66,6 +72,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "headache",
+    theme: "saude",
     translation: "dor de cabeça",
     example: "I have a terrible headache.",
     exampleTranslation: "Tô com uma dor de cabeça horrível.",
@@ -75,6 +82,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "header",
+    theme: "programacao",
     translation: "cabeçalho",
     example: "Send the token in the header.",
     exampleTranslation: "Mande o token no cabeçalho.",
@@ -85,18 +93,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "headmaster",
+    theme: "estudo",
     translation: "diretor",
     example: "The headmaster called a meeting.",
     exampleTranslation: "O diretor convocou uma reunião.",
   },
   {
     term: "headmistress",
+    theme: "estudo",
     translation: "diretora",
     example: "The headmistress welcomed the new students.",
     exampleTranslation: "A diretora deu boas-vindas aos novos alunos.",
   },
   {
     term: "heart",
+    theme: "saude",
     translation: "coração",
     example: "It was a heartbreaking story.",
     exampleTranslation: "Foi uma história de partir o coração.",
@@ -107,6 +118,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "heat",
+    theme: "natureza",
     translation: "calor / esquentar",
     example: "She passed out from the heat.",
     exampleTranslation: "Ela desmaiou por causa do calor.",
@@ -118,6 +130,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "heir",
+    theme: "pessoas",
     translation: "herdeiro(a)",
     example: "She is the heir to the throne.",
     exampleTranslation: "Ela é a herdeira do trono.",
@@ -127,6 +140,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hell",
+    theme: "girias",
     translation: "inferno",
     example: "The room was hot as hell.",
     exampleTranslation: "A sala tava quente como o inferno.",
@@ -137,6 +151,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hellbent",
+    theme: "sentimentos",
     translation: "obstinado, decidido a todo custo",
     example: "They're hellbent on destruction.",
     exampleTranslation: "Eles estão decididos a destruir tudo.",
@@ -147,6 +162,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hellion",
+    theme: "sentimentos",
     translation: "encrenqueiro, pestinha",
     example: "That little hellion broke the window.",
     exampleTranslation: "Esse pestinha quebrou a janela.",
@@ -157,6 +173,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "henchman",
+    theme: "historia",
     translation: "capanga",
     example: "The villain sent his henchmen.",
     exampleTranslation: "O vilão mandou os capangas.",
@@ -166,6 +183,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "here",
+    theme: "posicao",
     translation: "aqui",
     example: "Here it comes, the bug report.",
     exampleTranslation: "Lá vem, o relatório de bug.",
@@ -175,6 +193,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hers",
+    theme: "conectores",
     translation: "dela (pronome possessivo)",
     example: "That book is hers.",
     exampleTranslation: "Esse livro é dela.",
@@ -185,6 +204,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "herself",
+    theme: "conectores",
     translation: "ela mesma",
     example: "She did it herself.",
     exampleTranslation: "Ela mesma fez isso.",
@@ -194,6 +214,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hey",
+    theme: "pessoas",
     translation: "ei, oi",
     example: "Hey, what's up? Long time no see!",
     exampleTranslation: "Ei, e aí? Quanto tempo!",
@@ -203,12 +224,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hi",
+    theme: "pessoas",
     translation: "oi",
     example: "Hi! How's your day going?",
     exampleTranslation: "Oi! Como tá sendo seu dia?",
   },
   {
     term: "high",
+    theme: "quantidade",
     translation: "alto",
     example: "The risk is high.",
     exampleTranslation: "O risco é alto.",
@@ -220,12 +243,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "highness",
+    theme: "historia",
     translation: "alteza",
     example: "Your Highness, please forgive me.",
     exampleTranslation: "Vossa Alteza, perdoe-me.",
   },
   {
     term: "himself",
+    theme: "conectores",
     translation: "ele mesmo",
     example: "He is pleased with himself.",
     exampleTranslation: "Ele está satisfeito consigo mesmo.",
@@ -235,6 +260,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hoard",
+    theme: "historia",
     translation: "acúmulo guardado, estoque escondido (tesouro)",
     example: "The dragon sat on its hoard of gold.",
     exampleTranslation: "O dragão ficava sentado no seu tesouro de ouro.",
@@ -246,6 +272,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "holder",
+    theme: "pessoas",
     translation: "quem segura; portador, titular; suporte",
     example: "Put your drink in the cup holder.",
     exampleTranslation: "Coloca sua bebida no porta-copos.",
@@ -257,12 +284,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hole",
+    theme: "casa",
     translation: "buraco",
     example: "Look out! There's a hole in the ground.",
     exampleTranslation: "Cuidado! Tem um buraco no chão.",
   },
   {
     term: "holy",
+    theme: "historia",
     translation: "santo, sagrado",
     example: "The Bible is a holy book.",
     exampleTranslation: "A Bíblia é um livro sagrado.",
@@ -274,6 +303,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "home",
+    theme: "casa",
     translation: "casa, lar",
     example: "Can you pick up some bread on your way home?",
     exampleTranslation: "Você pode pegar pão no caminho de casa?",
@@ -284,12 +314,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hopefully",
+    theme: "conectores",
     translation: "com sorte, espero que",
     example: "This is what will hopefully be a great year.",
     exampleTranslation: "Isso é o que espero que seja um ótimo ano.",
   },
   {
     term: "horde",
+    theme: "historia",
     translation: "horda, multidão",
     example: "A horde of zombies surrounded the house.",
     exampleTranslation: "Uma horda de zumbis cercou a casa.",
@@ -300,6 +332,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "huge",
+    theme: "quantidade",
     translation: "enorme",
     example: "It’s a huge problem.",
     exampleTranslation: "É um problema enorme.",
@@ -309,6 +342,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "hungry",
+    theme: "comida",
     translation: "com fome",
     example: "Although I was hungry, I didn't eat anything.",
     exampleTranslation: "Embora eu estivesse com fome, não comi nada.",

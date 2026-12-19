@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "queen",
+    theme: "jogos",
     translation: "rainha; dama (xadrez)",
     example: "The queen addressed the nation.",
     exampleTranslation: "A rainha se dirigiu à nação.",
@@ -12,6 +13,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "query",
+    theme: "programacao",
     translation: "consulta / consultar",
     example: "The server parses complex queries.",
     exampleTranslation: "O servidor interpreta consultas complexas.",
@@ -23,6 +25,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "question",
+    theme: "estudo",
     translation: "pergunta; questão",
     example: "An open-ended question.",
     exampleTranslation: "Uma pergunta aberta.",
@@ -34,6 +37,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "quick",
+    theme: "descricao",
     translation: "rápido",
     example: "That was quick!",
     exampleTranslation: "Que rápido!",
@@ -45,6 +49,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "quite",
+    theme: "quantidade",
     translation: "bastante, bem",
     example: "The book is quite good.",
     exampleTranslation: "O livro é bem bom.",

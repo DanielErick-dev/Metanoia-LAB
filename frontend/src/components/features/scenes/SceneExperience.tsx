@@ -9,6 +9,7 @@ import { SceneContext } from "./SceneSpot";
 import { VocabDetails } from "@/components/features/topic/VocabDetails";
 import { SpeakButton } from "@/components/features/topic/SpeakButton";
 import { BritishTag } from "@/components/features/topic/BritishTag";
+import { AmericanTag } from "@/components/features/topic/AmericanTag";
 import styles from "./Scene.module.css";
 import { SANS, SERIF } from "@/lib/fonts";
 
@@ -98,6 +99,7 @@ export function SceneExperience({
           </span>
           <SpeakButton text={entry.term} accent={accent} />
           {entry.british && <BritishTag />}
+          {entry.american && <AmericanTag />}
           <span className="text-stone-300" style={SERIF}>
             {entry.translation}
           </span>
@@ -112,6 +114,7 @@ export function SceneExperience({
             </h2>
             <SpeakButton text={entry.term} accent={accent} />
             {entry.british && <BritishTag />}
+            {entry.american && <AmericanTag />}
           </div>
           <p className="text-stone-300 text-lg mb-5" style={SERIF}>
             {entry.translation}

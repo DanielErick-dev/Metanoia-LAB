@@ -10,6 +10,7 @@ import { normalize } from "@/lib/text-match";
 import { Breadcrumb } from "@/components/features/topic/Breadcrumb";
 import { SpeakButton } from "@/components/features/topic/SpeakButton";
 import { BritishTag } from "@/components/features/topic/BritishTag";
+import { AmericanTag } from "@/components/features/topic/AmericanTag";
 import { VocabDetails } from "@/components/features/topic/VocabDetails";
 import { ScrollToTopButton } from "@/components/features/topic/ScrollToTopButton";
 import { SANS, SERIF } from "@/lib/fonts";
@@ -94,6 +95,7 @@ export function DictionaryPage({ category, entries }: DictionaryPageProps) {
               {entry.senses.map((s) => s.meaning).join(" · ")}
             </span>
             {entry.senses.some((s) => s.british) && <BritishTag />}
+            {entry.senses.some((s) => s.american) && <AmericanTag />}
           </button>
           <SpeakButton text={entry.term} accent={accent} />
           <button

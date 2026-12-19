@@ -12,6 +12,7 @@ import { Interrogation } from "@/components/features/case/Interrogation";
 import { Confrontation } from "@/components/features/case/Confrontation";
 import { VocabDetails } from "./VocabDetails";
 import { BritishTag } from "./BritishTag";
+import { AmericanTag } from "./AmericanTag";
 
 interface TopicSectionsProps {
   sections: TopicSection[];
@@ -349,6 +350,7 @@ export function TopicSections({ sections, accent }: TopicSectionsProps) {
                       <SpeakButton text={entry.term} accent={accent} />
                       <span className="text-stone-400"> — {entry.translation}</span>
                       {entry.british && <BritishTag className="ml-2" />}
+                      {entry.american && <AmericanTag className="ml-2" />}
                     </p>
                     {entry.example && (
                       <div className="mt-2 pl-3 border-l-2" style={{ borderColor: `${accent}40` }}>

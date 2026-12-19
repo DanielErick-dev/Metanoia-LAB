@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "name",
+    theme: "estudo",
     translation: "nome / nomear",
     example: "A misleading name confuses users.",
     exampleTranslation: "Um nome enganoso confunde os usuários.",
@@ -10,6 +11,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "narrow",
+    theme: "quantidade",
     translation: "estreito / estreitar, afunilar",
     example: "The door is narrow.",
     exampleTranslation: "A porta é estreita.",
@@ -22,12 +24,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "nearly",
+    theme: "quantidade",
     translation: "quase",
     example: "I nearly forgot my keys.",
     exampleTranslation: "Eu quase esqueci minhas chaves.",
   },
   {
     term: "neighbor",
+    theme: "pessoas",
     translation: "vizinho",
     example: "Our neighbors are really noisy.",
     exampleTranslation: "Nossos vizinhos são muito barulhentos.",
@@ -39,6 +43,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "nerve",
+    theme: "saude",
     translation: "nervo",
     example: "The dentist hit a nerve.",
     exampleTranslation: "O dentista atingiu um nervo.",
@@ -49,12 +54,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "nervous",
+    theme: "sentimentos",
     translation: "nervoso, ansioso",
     example: "I know what it's like to be nervous.",
     exampleTranslation: "Eu sei como é ficar nervoso.",
   },
   {
     term: "never",
+    theme: "tempo",
     translation: "nunca",
     example: "What is this? I've never seen it before.",
     exampleTranslation: "O que é isso? Nunca vi antes.",
@@ -64,6 +71,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "new",
+    theme: "tempo",
     translation: "novo",
     example: "Check out this new restaurant.",
     exampleTranslation: "Dá uma olhada nesse restaurante novo.",
@@ -73,6 +81,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "next",
+    theme: "tempo",
     translation: "próximo; ao lado",
     example: "See you next week.",
     exampleTranslation: "Até semana que vem.",
@@ -83,6 +92,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "nice",
+    theme: "descricao",
     translation: "legal, agradável; gentil",
     example: "Thanks for coming in, have a nice day!",
     exampleTranslation: "Obrigado por vir, tenha um bom dia!",
@@ -94,6 +104,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "night",
+    theme: "tempo",
     translation: "noite",
     example: "I'm exhausted, I barely slept last night.",
     exampleTranslation: "Tô exausto, mal dormi ontem à noite.",
@@ -104,24 +115,28 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "nobody",
+    theme: "conectores",
     translation: "ninguém",
     example: "Thankfully, nobody was hurt.",
     exampleTranslation: "Felizmente, ninguém se machucou.",
   },
   {
     term: "noise",
+    theme: "natureza",
     translation: "ruído ou barulho",
     example: "I can't sleep with all this noise.",
     exampleTranslation: "Não consigo dormir com todo esse barulho.",
   },
   {
     term: "noisy",
+    theme: "descricao",
     translation: "barulhento",
     example: "Our neighbors are really noisy.",
     exampleTranslation: "Nossos vizinhos são muito barulhentos.",
   },
   {
     term: "none",
+    theme: "quantidade",
     translation: "nenhum",
     example: "Back off! This is none of your business.",
     exampleTranslation: "Se afasta! Isso não é da sua conta.",
@@ -131,12 +146,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "noon",
+    theme: "tempo",
     translation: "meio-dia",
     example: "The ceremony begins at noon.",
     exampleTranslation: "A cerimônia começa ao meio-dia.",
   },
   {
     term: "note",
+    theme: "estudo",
     translation: "nota, anotação / anotar",
     example: "Check the release notes.",
     exampleTranslation: "Confira as notas da versão.",
@@ -147,6 +164,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "notebook",
+    theme: "estudo",
     translation: "caderno",
     example: "I'm writing in my notebook.",
     exampleTranslation: "Tô escrevendo no meu caderno.",
@@ -156,6 +174,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "nothing",
+    theme: "conectores",
     translation: "nada",
     example: "There is nothing in the box.",
     exampleTranslation: "Não tem nada na caixa.",
@@ -165,6 +184,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "notion",
+    theme: "estudo",
     translation: "noção, ideia",
     example: "A good API expands the notion of what's possible.",
     exampleTranslation: "Uma boa API amplia a noção do que é possível.",
@@ -174,6 +194,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "novel",
+    theme: "estudo",
     translation: "romance (livro)",
     example: "She's reading a novel by Jane Austen.",
     exampleTranslation: "Ela tá lendo um romance da Jane Austen.",
@@ -185,6 +206,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "now",
+    theme: "tempo",
     translation: "agora",
     example: "I'm heading out now, see you later!",
     exampleTranslation: "Tô saindo agora, até mais!",
@@ -195,12 +217,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "nowhere",
+    theme: "posicao",
     translation: "em lugar nenhum",
     example: "The file is nowhere to be found.",
     exampleTranslation: "O arquivo não está em lugar nenhum.",
   },
   {
     term: "numb",
+    theme: "saude",
     translation: "dormente, entorpecido",
     example: "My hand went numb.",
     exampleTranslation: "Minha mão ficou dormente.",

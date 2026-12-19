@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "kettle",
+    theme: "comida",
     translation: "chaleira",
     example: "Put the kettle on.",
     exampleTranslation: "Coloca a chaleira no fogo (ou liga a chaleira).",
@@ -13,6 +14,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "key",
+    theme: "casa",
     translation: "chave",
     example: "I'm looking for my keys.",
     exampleTranslation: "Tô procurando minhas chaves.",
@@ -23,6 +25,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "kind",
+    theme: "sentimentos",
     translation: "tipo, espécie / gentil",
     example: "What kind of music do you like?",
     exampleTranslation: "Que tipo de música você gosta?",
@@ -33,6 +36,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "king",
+    theme: "jogos",
     translation: "rei",
     example: "The king lived in a huge castle.",
     exampleTranslation: "O rei morava num castelo enorme.",
@@ -42,6 +46,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "kingdom",
+    theme: "historia",
     translation: "reino",
     example: "The queen ruled the kingdom for years.",
     exampleTranslation: "A rainha governou o reino por anos.",
@@ -52,12 +57,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "kitchen",
+    theme: "comida",
     translation: "cozinha (o cômodo)",
     example: "We had dinner in the kitchen.",
     exampleTranslation: "Jantamos na cozinha.",
   },
   {
     term: "knife",
+    theme: "comida",
     translation: "faca",
     example: "Be careful, this knife is sharp.",
     exampleTranslation: "Cuidado, essa faca é afiada.",
@@ -67,6 +74,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "knight",
+    theme: "jogos",
     translation: "cavalo (xadrez); cavaleiro",
     example: "The knight can jump over other pieces.",
     exampleTranslation: "O cavalo pode pular sobre as outras peças.",

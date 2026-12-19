@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "back",
+    theme: "posicao",
     translation: "de volta; para trás / costas",
     example: "Hang on, I'll be right back.",
     exampleTranslation: "Espera aí, eu já volto.",
@@ -14,6 +15,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bad",
+    theme: "descricao",
     translation: "ruim, mau",
     example: "Oh come on, it's not that bad.",
     exampleTranslation: "Ah, qual é, não é tão ruim assim.",
@@ -25,24 +27,28 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "baker",
+    theme: "comida",
     translation: "padeiro",
     example: "The baker opens the shop at six.",
     exampleTranslation: "O padeiro abre a loja às seis.",
   },
   {
     term: "bakery",
+    theme: "comida",
     translation: "padaria",
     example: "I bought bread at the bakery.",
     exampleTranslation: "Comprei pão na padaria.",
   },
   {
     term: "balmy",
+    theme: "natureza",
     translation: "ameno, agradável (clima)",
     example: "It was a balmy summer evening.",
     exampleTranslation: "Foi uma noite de verão amena.",
   },
   {
     term: "bandage",
+    theme: "saude",
     translation: "atadura; curativo",
     example: "The nurse put a bandage on my arm.",
     exampleTranslation: "A enfermeira colocou uma atadura no meu braço.",
@@ -52,6 +58,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bar",
+    theme: "trabalho",
     translation: "barra; nível de exigência",
     example: "The bar for entry is low.",
     exampleTranslation: "A exigência pra entrar é baixa.",
@@ -64,6 +71,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bare",
+    theme: "descricao",
     translation: "nu, descoberto",
     example: "Don't walk on the floor with bare feet.",
     exampleTranslation: "Não anda no chão de pé descalço.",
@@ -74,6 +82,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "barely",
+    theme: "quantidade",
     translation: "mal, por pouco",
     example: "I'm exhausted, I barely slept last night.",
     exampleTranslation: "Tô exausto, mal dormi ontem à noite.",
@@ -83,6 +92,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "barmy",
+    theme: "girias",
     translation: "maluco, doidão",
     british: true,
     example: "Are you barmy?",
@@ -93,36 +103,42 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "basket",
+    theme: "casa",
     translation: "cesta",
     example: "Grab a basket at the entrance.",
     exampleTranslation: "Pega uma cesta na entrada.",
   },
   {
     term: "batter",
+    theme: "comida",
     translation: "massa líquida (de bolo)",
     example: "Pour the batter into the cake pan.",
     exampleTranslation: "Despeje a massa na forma de bolo.",
   },
   {
     term: "battery",
+    theme: "casa",
     translation: "bateria",
     example: "I need to charge the battery.",
     exampleTranslation: "Preciso carregar a bateria.",
   },
   {
     term: "beach",
+    theme: "natureza",
     translation: "praia",
     example: "We walked along the beach.",
     exampleTranslation: "Caminhamos ao longo da praia.",
   },
   {
     term: "beak",
+    theme: "natureza",
     translation: "bico (de ave)",
     example: "Watch the beak!",
     exampleTranslation: "Cuidado com o bico!",
   },
   {
     term: "bed",
+    theme: "casa",
     translation: "cama",
     example: "I sometimes read before bed.",
     exampleTranslation: "Às vezes eu leio antes de dormir.",
@@ -132,12 +148,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "beer",
+    theme: "comida",
     translation: "cerveja",
     example: "May I have a beer, please?",
     exampleTranslation: "Posso tomar uma cerveja, por favor?",
   },
   {
     term: "before",
+    theme: "tempo",
     translation: "antes (de)",
     example: "We need to set up the tent before it gets dark.",
     exampleTranslation: "Precisamos montar a barraca antes de escurecer.",
@@ -147,6 +165,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "behalf",
+    theme: "conectores",
     translation: "lado, nome",
     more: [
       { label: "Uso", text: "Só existe em expressões." },
@@ -156,6 +175,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "behavior",
+    theme: "pessoas",
     translation: "comportamento",
     example: "His behavior surprised everyone.",
     exampleTranslation: "O comportamento dele surpreendeu todo mundo.",
@@ -166,6 +186,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "behind",
+    theme: "posicao",
     translation: "atrás de",
     example: "The cat is hiding behind the sofa.",
     exampleTranslation: "O gato está escondido atrás do sofá.",
@@ -176,6 +197,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bejesus",
+    theme: "girias",
     translation: "expressão de ênfase (tipo \"dos infernos\")",
     example: "It scared the bejesus out of me.",
     exampleTranslation: "Isso me deu um susto dos infernos.",
@@ -187,6 +209,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "beloved",
+    theme: "pessoas",
     translation: "amado, querido",
     example: "She wrote to her beloved sister.",
     exampleTranslation: "Ela escreveu à sua amada irmã.",
@@ -197,6 +220,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "benefit",
+    theme: "trabalho",
     translation: "benefício, vantagem / beneficiar",
     example: "The key benefit is security.",
     exampleTranslation: "O principal benefício é a segurança.",
@@ -207,6 +231,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bespoke",
+    theme: "trabalho",
     translation: "feito sob medida, personalizado",
     example: "A bespoke suit.",
     exampleTranslation: "Um terno feito sob medida.",
@@ -217,6 +242,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "between",
+    theme: "posicao",
     translation: "entre",
     example: "There's a strong bond between the two friends.",
     exampleTranslation: "Existe um laço forte entre os dois amigos.",
@@ -226,6 +252,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "beyond",
+    theme: "posicao",
     translation: "além de",
     example: "Beyond CRUD, APIs need other actions.",
     exampleTranslation: "Além do CRUD, APIs precisam de outras ações.",
@@ -235,6 +262,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "big",
+    theme: "quantidade",
     translation: "grande",
     example: "It's a big house.",
     exampleTranslation: "É uma casa grande.",
@@ -245,6 +273,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bishop",
+    theme: "historia",
     translation: "bispo",
     example: "The bishop moves diagonally.",
     exampleTranslation: "O bispo se move na diagonal.",
@@ -254,6 +283,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bit",
+    theme: "quantidade",
     translation: "pedacinho, um pouco",
     example: "I’m grabbing a coffee, see you guys in a bit.",
     exampleTranslation: "Vou pegar um café, até daqui a pouco, pessoal.",
@@ -265,6 +295,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "black",
+    theme: "jogos",
     translation: "preto / as pretas (xadrez)",
     example: "She bought a black car.",
     exampleTranslation: "Ela comprou um carro preto.",
@@ -274,6 +305,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "blazing",
+    theme: "descricao",
     translation: "flamejante, ardente",
     example: "A blazing fire lit the room.",
     exampleTranslation: "Uma fogueira ardente iluminou a sala.",
@@ -284,6 +316,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "blender",
+    theme: "comida",
     translation: "liquidificador",
     example: "Blend the fruit in the blender.",
     exampleTranslation: "Bata a fruta no liquidificador.",
@@ -293,6 +326,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "blitz",
+    theme: "jogos",
     translation: "blitz (partida rápida de 3 a 5 minutos)",
     example: "I mostly play blitz.",
     exampleTranslation: "Eu jogo mais blitz.",
@@ -303,6 +337,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bloat",
+    theme: "programacao",
     translation: "inchaço",
     example: "The app suffers from bloat.",
     exampleTranslation: "O app sofre de inchaço.",
@@ -315,6 +350,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bloody",
+    theme: "girias",
     translation: "maldito, “droga de” (intensificador)",
     british: true,
     example: "This is a bloody mess!",
@@ -326,6 +362,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "blunder",
+    theme: "jogos",
     translation: "erro grosseiro / cometer um erro grosseiro",
     example: "That was a blunder: he lost his queen.",
     exampleTranslation: "Foi um erro grosseiro: ele perdeu a dama.",
@@ -337,6 +374,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "board",
+    theme: "casa",
     translation: "tábua; quadro; tabuleiro; embarcar",
     example: "Write your answer on the board.",
     exampleTranslation: "Escreva sua resposta no quadro.",
@@ -353,12 +391,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bold",
+    theme: "sentimentos",
     translation: "ousado / corajoso / atrevido",
     example: "That was a bold decision.",
     exampleTranslation: "Aquela foi uma decisão ousada.",
   },
   {
     term: "bollocks",
+    theme: "girias",
     translation: "besteira; droga! (vulgar)",
     british: true,
     example: "That's a load of bollocks!",
@@ -371,6 +411,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bonkers",
+    theme: "girias",
     translation: "maluco, doido (informal)",
     british: true,
     example: "This is bonkers!",
@@ -381,6 +422,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "book",
+    theme: "estudo",
     translation: "livro / reservar",
     example: "I intend to finish the book this month.",
     exampleTranslation: "Pretendo terminar o livro este mês.",
@@ -391,6 +433,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "boring",
+    theme: "sentimentos",
     translation: "chato, entediante",
     example: "The lecture was boring.",
     exampleTranslation: "A palestra foi chata.",
@@ -400,6 +443,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "both",
+    theme: "quantidade",
     translation: "ambos, os dois",
     example: "If both tokens are compromised, the attack can be detected.",
     exampleTranslation: "Se os dois tokens forem comprometidos, o ataque pode ser detectado.",
@@ -412,6 +456,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bottle",
+    theme: "comida",
     translation: "garrafa; frasco",
     example: "Shake the bottle before use.",
     exampleTranslation: "Agite o frasco antes de usar.",
@@ -421,12 +466,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bowl",
+    theme: "comida",
     translation: "tigela, prato fundo",
     example: "I ate a bowl of soup.",
     exampleTranslation: "Tomei uma tigela de sopa.",
   },
   {
     term: "braggadocio",
+    theme: "sentimentos",
     translation: "fanfarronice, arrogância, gabolice",
     example: "His braggadocio annoyed everyone.",
     exampleTranslation: "A gabolice dele irritava todo mundo.",
@@ -437,6 +484,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bravado",
+    theme: "sentimentos",
     translation: "bravata, pose de valentão",
     example: "His bravado hid his fear.",
     exampleTranslation: "A bravata escondia o medo dele.",
@@ -446,6 +494,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "breach",
+    theme: "programacao",
     translation: "violação, brecha / violar, invadir",
     example: "The company suffered a data breach last year.",
     exampleTranslation: "A empresa sofreu um vazamento de dados no ano passado.",
@@ -459,12 +508,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bread",
+    theme: "comida",
     translation: "pão",
     example: "Can you pick up some bread on your way home?",
     exampleTranslation: "Você pode pegar pão no caminho de casa?",
   },
   {
     term: "briar",
+    theme: "natureza",
     translation: "espinheiro, arbusto de espinhos",
     example: "She got scratched by the briar.",
     exampleTranslation: "Ela se arranhou no espinheiro.",
@@ -474,6 +525,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "brief",
+    theme: "tempo",
     translation: "breve",
     example: "We took a few brief trips last year.",
     exampleTranslation: "Fizemos algumas viagens curtas no ano passado.",
@@ -485,12 +537,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "briefing",
+    theme: "trabalho",
     translation: "reunião rápida de instruções",
     example: "The manager gave us a briefing before the launch.",
     exampleTranslation: "O gerente fez uma reunião rápida de instruções com a gente antes do lançamento.",
   },
   {
     term: "briefly",
+    theme: "tempo",
     translation: "brevemente, rapidamente",
     example: "Let me explain briefly.",
     exampleTranslation: "Deixa eu explicar rapidamente.",
@@ -500,6 +554,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "broad",
+    theme: "quantidade",
     translation: "amplo, abrangente",
     example: "The scopes were broad.",
     exampleTranslation: "Os scopes eram amplos.",
@@ -512,6 +567,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "buddy",
+    theme: "pessoas",
     translation: "amigo, camarada (informal)",
     example: "He went out with his buddies.",
     exampleTranslation: "Ele saiu com os amigos dele.",
@@ -522,6 +578,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bug",
+    theme: "programacao",
     translation: "inseto / falha no código",
     example: "Here it comes, the bug report.",
     exampleTranslation: "Lá vem, o relatório de bug.",
@@ -533,6 +590,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bugger",
+    theme: "girias",
     translation: "droga! (informal)",
     british: true,
     example: "Bugger! I forgot my umbrella.",
@@ -543,6 +601,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bullet",
+    theme: "historia",
     translation: "bala (de arma)",
     example: "She finished the race quick as a bullet.",
     exampleTranslation: "Ela terminou a corrida rápida como uma bala.",
@@ -554,12 +613,15 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bummer",
+    theme: "girias",
     translation: "que pena, que chato",
+    american: true,
     example: "Your flight got canceled? What a bummer.",
     exampleTranslation: "Seu voo foi cancelado? Que chato.",
   },
   {
     term: "bump",
+    theme: "cidade",
     translation: "solavanco, lombada; aumento pequeno",
     example: "We hit a bump in the road.",
     exampleTranslation: "Passamos por uma lombada na estrada.",
@@ -573,6 +635,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "bunch",
+    theme: "quantidade",
     translation: "monte, punhado; cacho",
     example: "A bunch of friends.",
     exampleTranslation: "Um bando de amigos.",
@@ -583,12 +646,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "burner",
+    theme: "comida",
     translation: "boca do fogão",
     example: "Put the pot on the front burner.",
     exampleTranslation: "Coloque a panela na boca da frente.",
   },
   {
     term: "bus",
+    theme: "cidade",
     translation: "ônibus",
     example: "Hurry up, the bus is leaving!",
     exampleTranslation: "Corre, o ônibus tá saindo!",
@@ -598,6 +663,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "business",
+    theme: "trabalho",
     translation: "negócio, empresa; assunto",
     example: "I have my own business.",
     exampleTranslation: "Eu tenho meu próprio negócio.",
@@ -607,6 +673,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "busy",
+    theme: "trabalho",
     translation: "ocupado",
     example: "I'm busy today, we could meet tomorrow though.",
     exampleTranslation: "Tô ocupado hoje, mas a gente podia se ver amanhã.",
@@ -616,12 +683,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "button",
+    theme: "casa",
     translation: "botão",
     example: "Click the button labeled Submit.",
     exampleTranslation: "Clique no botão com o texto Submit.",
   },
   {
     term: "buzz",
+    theme: "girias",
     translation: "zumbido; burburinho / zumbir",
     example: "The bees were buzzing around the flowers.",
     exampleTranslation: "As abelhas zumbiam em volta das flores.",
@@ -632,6 +701,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "by",
+    theme: "conectores",
     translation: "por; até (prazo); de (meio); ao lado de",
     example: "The book was written by a priest.",
     exampleTranslation: "O livro foi escrito por um padre.",

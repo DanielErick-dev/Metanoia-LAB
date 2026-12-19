@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "gambit",
+    theme: "jogos",
     translation: "gambito",
     example: "The Queen's Gambit is a famous opening.",
     exampleTranslation: "O Gambito da Dama é uma abertura famosa.",
@@ -13,6 +14,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "game",
+    theme: "jogos",
     translation: "jogo; partida",
     example: "Chill out, it's just a game.",
     exampleTranslation: "Relaxa, é só um jogo.",
@@ -23,6 +25,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "gate",
+    theme: "cidade",
     translation: "portão",
     example: "Boarding is at gate 12.",
     exampleTranslation: "O embarque é no portão 12.",
@@ -33,12 +36,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "gathering",
+    theme: "pessoas",
     translation: "reunião, encontro",
     example: "There was a small gathering at my house.",
     exampleTranslation: "Teve um encontro pequeno lá em casa.",
   },
   {
     term: "geezer",
+    theme: "pessoas",
     translation: "velhote; cara, sujeito (informal)",
     british: true,
     example: "Those old geezers sit at the pub all day.",
@@ -50,6 +55,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "generally",
+    theme: "tempo",
     translation: "geralmente",
     example: "Mutual TLS is generally used by enterprises.",
     exampleTranslation: "O Mutual TLS geralmente é usado por empresas.",
@@ -60,12 +66,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "giant",
+    theme: "quantidade",
     translation: "gigante",
     example: "He was late again? Giant shocker.",
     exampleTranslation: "Ele se atrasou de novo? Que surpresa (só que não).",
   },
   {
     term: "gift",
+    theme: "casa",
     translation: "presente",
     example: "A birthday gift.",
     exampleTranslation: "Um presente de aniversário.",
@@ -75,6 +83,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ginger",
+    theme: "pessoas",
     translation: "ruivo",
     example: "You barmy ginger!",
     exampleTranslation: "Seu ruivo maluco!",
@@ -85,6 +94,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "gist",
+    theme: "programacao",
     translation: "essência, ideia geral / trecho de código compartilhado (GitHub)",
     example: "I get the gist.",
     exampleTranslation: "Entendi a ideia geral.",
@@ -94,6 +104,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "git",
+    theme: "girias",
     translation: "idiota, babaca",
     british: true,
     example: "You stupid git!",
@@ -104,6 +115,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "glass",
+    theme: "casa",
     translation: "copo; vidro",
     example: "I'm drinking water from this glass.",
     exampleTranslation: "Tô bebendo água nesse copo.",
@@ -114,6 +126,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "gonna",
+    theme: "girias",
     translation: "vai, vou (going to)",
     example: "Take an umbrella, it looks like it's gonna rain.",
     exampleTranslation: "Leva um guarda-chuva, parece que vai chover.",
@@ -125,6 +138,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "good",
+    theme: "descricao",
     translation: "bom",
     example: "That's a good idea.",
     exampleTranslation: "É uma boa ideia.",
@@ -136,6 +150,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "goodness",
+    theme: "sentimentos",
     translation: "bondade",
     example: "Thank goodness you're okay.",
     exampleTranslation: "Graças a Deus você tá bem.",
@@ -146,6 +161,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "gorgeous",
+    theme: "sentimentos",
     translation: "lindo, deslumbrante",
     example: "You look gorgeous.",
     exampleTranslation: "Você está linda(o).",
@@ -155,6 +171,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "gotta",
+    theme: "girias",
     translation: "tenho que, preciso (got to)",
     example: "I gotta go, catch you later!",
     exampleTranslation: "Tenho que ir, até mais!",
@@ -165,18 +182,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "government",
+    theme: "historia",
     translation: "governo",
     example: "A government minister visited the hospital.",
     exampleTranslation: "Um ministro do governo visitou o hospital.",
   },
   {
     term: "grain",
+    theme: "comida",
     translation: "grão",
     example: "There's a grain of sand in my shoe.",
     exampleTranslation: "Tem um grão de areia no meu sapato.",
   },
   {
     term: "granular",
+    theme: "programacao",
     translation: "granular, detalhado, com controle fino",
     example: "Granular scopes give more control.",
     exampleTranslation: "Scopes granulares dão mais controle.",
@@ -187,6 +207,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "grapevine",
+    theme: "girias",
     translation: "parreira; boca a boca",
     example: "The grapevine climbed up the wall.",
     exampleTranslation: "A parreira subiu pela parede.",
@@ -196,12 +217,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "grater",
+    theme: "comida",
     translation: "ralador",
     example: "Use the grater for the cheese.",
     exampleTranslation: "Use o ralador pro queijo.",
   },
   {
     term: "great",
+    theme: "descricao",
     translation: "ótimo; grande",
     example: "It was great talking to you, take care!",
     exampleTranslation: "Foi ótimo falar com você, se cuida!",
@@ -211,6 +234,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ground",
+    theme: "posicao",
     translation: "chão, solo / fundamentar, basear",
     example: "Look out! There's a hole in the ground.",
     exampleTranslation: "Cuidado! Tem um buraco no chão.",
@@ -223,12 +247,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "group",
+    theme: "pessoas",
     translation: "grupo",
     example: "That group is full of good-time Charlies.",
     exampleTranslation: "Aquele grupo é cheio de gente que só quer saber de festa.",
   },
   {
     term: "guilt",
+    theme: "sentimentos",
     translation: "culpa",
     example: "She felt guilt after lying.",
     exampleTranslation: "Ela sentiu culpa depois de mentir.",
@@ -238,6 +264,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "guilty",
+    theme: "sentimentos",
     translation: "culpado",
     more: [
       { label: "Exemplo", example: "I feel guilty.", exampleTranslation: "Eu me sinto culpado." },
@@ -245,6 +272,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "guy",
+    theme: "pessoas",
     translation: "cara",
     example: "He's a nice guy.",
     exampleTranslation: "Ele é um cara legal.",

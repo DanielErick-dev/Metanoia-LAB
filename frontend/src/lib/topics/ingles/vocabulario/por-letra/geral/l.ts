@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "label",
+    theme: "trabalho",
     translation: "rótulo, etiqueta / rotular",
     example: "Click the button labeled Submit.",
     exampleTranslation: "Clique no botão com o texto Submit.",
@@ -14,6 +15,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ladle",
+    theme: "comida",
     translation: "concha",
     example: "Serve the soup with a ladle.",
     exampleTranslation: "Sirva a sopa com uma concha.",
@@ -23,6 +25,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "lady",
+    theme: "pessoas",
     translation: "moça, senhora",
     example: "Good evening, ladies.",
     exampleTranslation: "Boa noite, moças.",
@@ -33,6 +36,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "landscape",
+    theme: "natureza",
     translation: "panorama, cenário",
     example: "the landscape of transport",
     exampleTranslation: "o panorama dos meios de transporte",
@@ -43,6 +47,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "large",
+    theme: "quantidade",
     translation: "grande",
     example: "It was a large release.",
     exampleTranslation: "Foi um lançamento grande.",
@@ -53,6 +58,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "lasso",
+    theme: "historia",
     translation: "laço (corda de cowboy) / laçar",
     example: "He caught the horse with a lasso.",
     exampleTranslation: "Ele pegou o cavalo com um laço.",
@@ -63,6 +69,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "last",
+    theme: "tempo",
     translation: "último; passado / durar",
     example: "They broke up last month.",
     exampleTranslation: "Eles terminaram mês passado.",
@@ -75,6 +82,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "late",
+    theme: "tempo",
     translation: "atrasado; tarde",
     example: "Come on, we're going to be late!",
     exampleTranslation: "Vamos, a gente vai se atrasar!",
@@ -86,12 +94,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "lately",
+    theme: "tempo",
     translation: "ultimamente",
     example: "Hey! What have you been up to lately?",
     exampleTranslation: "Ei! O que você tem feito ultimamente?",
   },
   {
     term: "later",
+    theme: "tempo",
     translation: "mais tarde, depois",
     example: "Carry on with your work, I'll be back later.",
     exampleTranslation: "Continua o seu trabalho, eu volto depois.",
@@ -102,6 +112,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "law",
+    theme: "historia",
     translation: "lei",
     example: "New laws were passed last year.",
     exampleTranslation: "Novas leis foram aprovadas no ano passado.",
@@ -112,6 +123,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "layer",
+    theme: "programacao",
     translation: "camada",
     example: "Add a layer of security.",
     exampleTranslation: "Adicione uma camada de segurança.",
@@ -121,24 +133,28 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "leader",
+    theme: "trabalho",
     translation: "líder",
     example: "A church leader meets with me every morning.",
     exampleTranslation: "Um líder da igreja se encontra comigo toda manhã.",
   },
   {
     term: "leadership",
+    theme: "trabalho",
     translation: "liderança",
     example: "She has strong leadership skills.",
     exampleTranslation: "Ela tem fortes habilidades de liderança.",
   },
   {
     term: "leaky",
+    theme: "programacao",
     translation: "que vaza, com vazamento",
     example: "We need to fix this leaky faucet.",
     exampleTranslation: "A gente precisa consertar essa torneira que tá vazando.",
   },
   {
     term: "least",
+    theme: "quantidade",
     translation: "o menos; o mínimo",
     example: "This is the least expensive option.",
     exampleTranslation: "Essa é a opção menos cara.",
@@ -148,6 +164,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "lecture",
+    theme: "estudo",
     translation: "palestra, aula expositiva",
     example: "The lecture begins at noon.",
     exampleTranslation: "A palestra começa ao meio-dia.",
@@ -157,6 +174,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "legal",
+    theme: "descricao",
     translation: "legal, permitido (pelas regras ou pela lei)",
     example: "It's a stalemate: he has no legal moves.",
     exampleTranslation: "É afogamento: ele não tem lances legais.",
@@ -167,6 +185,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "less",
+    theme: "quantidade",
     translation: "menos (com incontáveis)",
     example: "We have less time than we thought.",
     exampleTranslation: "Temos menos tempo do que pensávamos.",
@@ -179,6 +198,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "lesson",
+    theme: "estudo",
     translation: "lição; aula",
     example: "We learned a hard lesson.",
     exampleTranslation: "Aprendemos uma lição difícil.",
@@ -189,12 +209,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "lettuce",
+    theme: "comida",
     translation: "alface",
     example: "Wash the lettuce.",
     exampleTranslation: "Lave a alface.",
   },
   {
     term: "level",
+    theme: "programacao",
     translation: "nível",
     example: "A higher level of security.",
     exampleTranslation: "Um nível maior de segurança.",
@@ -204,6 +226,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "liability",
+    theme: "trabalho",
     translation: "responsabilidade, risco, ônus",
     example: "He's a liability to the team.",
     exampleTranslation: "Ele é um problema pro time.",
@@ -214,6 +237,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "library",
+    theme: "cidade",
     translation: "biblioteca",
     example: "I borrowed this book from the library.",
     exampleTranslation: "Peguei esse livro emprestado na biblioteca.",
@@ -223,6 +247,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "light",
+    theme: "casa",
     translation: "luz / leve; acender",
     example: "Turn on the lights, please.",
     exampleTranslation: "Acende as luzes, por favor.",
@@ -234,6 +259,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "likewise",
+    theme: "conectores",
     translation: "igualmente",
     example: "“Nice to meet you.” “Likewise.”",
     exampleTranslation: "“Prazer em te conhecer.” “Igualmente.”",
@@ -243,6 +269,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "limit",
+    theme: "trabalho",
     translation: "limite / limitar",
     example: "As of this writing, the API has no limits.",
     exampleTranslation: "Até o momento em que escrevo, a API não tem limites.",
@@ -253,6 +280,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "line",
+    theme: "estudo",
     translation: "linha; fila",
     example: "The rook moves in straight lines.",
     exampleTranslation: "A torre se move em linhas retas.",
@@ -265,6 +293,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "little",
+    theme: "quantidade",
     translation: "pequeno; pouco",
     example: "I speak a little English.",
     exampleTranslation: "Eu falo um pouco de inglês.",
@@ -275,6 +304,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "login",
+    theme: "programacao",
     translation: "login, acesso",
     example: "A phishing site copies a real login page.",
     exampleTranslation: "Um site de phishing copia uma página de login real.",
@@ -284,6 +314,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "long",
+    theme: "tempo",
     translation: "longo, comprido; muito tempo",
     example: "It was a long day.",
     exampleTranslation: "Foi um dia longo.",
@@ -293,6 +324,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "lot",
+    theme: "quantidade",
     translation: "monte, porção",
     example: "It saves a lot of time.",
     exampleTranslation: "Isso economiza muito tempo.",
@@ -302,6 +334,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "low",
+    theme: "quantidade",
     translation: "baixo",
     example: "The risk is low.",
     exampleTranslation: "O risco é baixo.",
@@ -312,6 +345,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "luck",
+    theme: "jogos",
     translation: "sorte",
     example: "Good luck on your test!",
     exampleTranslation: "Boa sorte na prova!",
@@ -322,6 +356,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "luggage",
+    theme: "cidade",
     translation: "bagagem",
     example: "How much luggage are you taking?",
     exampleTranslation: "Quanta bagagem você vai levar?",
@@ -334,6 +369,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "lunch",
+    theme: "comida",
     translation: "almoço",
     example: "Let's have lunch together.",
     exampleTranslation: "Vamos almoçar juntos.",

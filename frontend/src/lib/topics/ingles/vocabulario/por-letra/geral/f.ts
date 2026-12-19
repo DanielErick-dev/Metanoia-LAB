@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "fabric",
+    theme: "casa",
     translation: "tecido, pano",
     example: "This shirt is made of a soft fabric.",
     exampleTranslation: "Essa camisa é feita de um tecido macio.",
@@ -13,6 +14,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fact",
+    theme: "estudo",
     translation: "fato",
     example: "Check the facts before you share the news.",
     exampleTranslation: "Confira os fatos antes de compartilhar a notícia.",
@@ -22,6 +24,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "factory",
+    theme: "cidade",
     translation: "fábrica",
     example: "The factory shut down last year.",
     exampleTranslation: "A fábrica fechou ano passado.",
@@ -31,6 +34,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "faculty",
+    theme: "estudo",
     translation: "corpo docente (os professores de uma universidade)",
     example: "The faculty voted on the new rules.",
     exampleTranslation: "Os professores votaram as novas regras.",
@@ -42,6 +46,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fair",
+    theme: "descricao",
     translation: "justo / feira",
     example: "That's not fair!",
     exampleTranslation: "Isso não é justo!",
@@ -52,24 +57,28 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fairy",
+    theme: "historia",
     translation: "fada",
     example: "The story is about a fairy who grants wishes.",
     exampleTranslation: "A história é sobre uma fada que realiza desejos.",
   },
   {
     term: "faith",
+    theme: "historia",
     translation: "fé",
     example: "The preacher spoke about faith.",
     exampleTranslation: "O pregador falou sobre fé.",
   },
   {
     term: "family",
+    theme: "pessoas",
     translation: "família",
     example: "juicy family drama",
     exampleTranslation: "drama de família suculento",
   },
   {
     term: "fancy",
+    theme: "descricao",
     translation: "chique / gostar / imaginar",
     example: "A fancy restaurant.",
     exampleTranslation: "Um restaurante chique.",
@@ -82,6 +91,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "far",
+    theme: "posicao",
     translation: "longe / muito",
     example: "This went far beyond what apps needed.",
     exampleTranslation: "Isso foi muito além do que os apps precisavam.",
@@ -97,6 +107,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fast",
+    theme: "descricao",
     translation: "rápido / rapidamente",
     example: "Slow down, you're driving too fast.",
     exampleTranslation: "Vai mais devagar, você tá dirigindo rápido demais.",
@@ -107,6 +118,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "father",
+    theme: "pessoas",
     translation: "pai",
     example: "Her father is very tough.",
     exampleTranslation: "O pai dela é muito durão.",
@@ -116,7 +128,9 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "faucet",
+    theme: "casa",
     translation: "torneira",
+    american: true,
     example: "Turn off the faucet.",
     exampleTranslation: "Feche a torneira.",
     more: [
@@ -125,6 +139,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fault",
+    theme: "ideias",
     translation: "culpa; defeito, falha",
     example: "It's not your fault.",
     exampleTranslation: "A culpa não é sua.",
@@ -137,6 +152,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "feature",
+    theme: "programacao",
     translation: "recurso, funcionalidade",
     example: "What's all this about a new feature?",
     exampleTranslation: "Que história é essa de uma feature nova?",
@@ -147,6 +163,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fella",
+    theme: "pessoas",
     translation: "cara, sujeito",
     example: "He’s a nice fella.",
     exampleTranslation: "Ele é um cara legal.",
@@ -158,6 +175,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fellow",
+    theme: "pessoas",
     translation: "colega, companheiro",
     example: "He's a fellow developer from my team.",
     exampleTranslation: "Ele é um colega desenvolvedor do meu time.",
@@ -167,6 +185,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fellowship",
+    theme: "pessoas",
     translation: "irmandade, companheirismo",
     example: "The fellowship traveled together to the mountains.",
     exampleTranslation: "A irmandade viajou junta até as montanhas.",
@@ -178,6 +197,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "feral",
+    theme: "historia",
     translation: "selvagem",
     example: "Feral cats live in the old factory.",
     exampleTranslation: "Gatos selvagens vivem na fábrica velha.",
@@ -187,6 +207,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fever",
+    theme: "saude",
     translation: "febre",
     example: "He has a fever, so he's staying home.",
     exampleTranslation: "Ele tá com febre, então vai ficar em casa.",
@@ -196,6 +217,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fewer",
+    theme: "quantidade",
     translation: "menos (com contáveis)",
     example: "Fewer scopes mean less confusion.",
     exampleTranslation: "Menos scopes significam menos confusão.",
@@ -206,6 +228,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "file",
+    theme: "programacao",
     translation: "arquivo; coluna (xadrez)",
     example: "Oh, my bad, I sent the wrong file.",
     exampleTranslation: "Ops, culpa minha, mandei o arquivo errado.",
@@ -215,6 +238,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fire",
+    theme: "historia",
     translation: "fogo, incêndio / demitir",
     example: "The fire destroyed the old house.",
     exampleTranslation: "O incêndio destruiu a casa velha.",
@@ -228,6 +252,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "firewall",
+    theme: "programacao",
     translation: "barreira de rede",
     example: "The firewall blocks inbound traffic.",
     exampleTranslation: "O firewall bloqueia tráfego de entrada.",
@@ -237,6 +262,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "firsthand",
+    theme: "descricao",
     translation: "em primeira mão, na própria pele",
     example: "I saw it firsthand.",
     exampleTranslation: "Eu vi com meus próprios olhos.",
@@ -248,6 +274,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "flight",
+    theme: "cidade",
     translation: "voo",
     example: "Your flight got canceled? What a bummer.",
     exampleTranslation: "Seu voo foi cancelado? Que chato.",
@@ -258,6 +285,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "flour",
+    theme: "comida",
     translation: "farinha",
     example: "We ran out of flour.",
     exampleTranslation: "Acabou a farinha.",
@@ -271,12 +299,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "flow",
+    theme: "programacao",
     translation: "fluxo",
     example: "Checkout is a multistep flow: cart, address, payment.",
     exampleTranslation: "O checkout é um fluxo em várias etapas: carrinho, endereço, pagamento.",
   },
   {
     term: "flu",
+    theme: "saude",
     translation: "gripe",
     example: "I think I'm getting the flu.",
     exampleTranslation: "Acho que tô pegando uma gripe.",
@@ -286,6 +316,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "folks",
+    theme: "pessoas",
     translation: "pessoal, gente (informal)",
     example: "Hey, folks, let's get started.",
     exampleTranslation: "Pessoal, vamos começar.",
@@ -296,12 +327,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "foolish",
+    theme: "sentimentos",
     translation: "tolo, insensato",
     example: "That was a foolish mistake.",
     exampleTranslation: "Foi um erro tolo.",
   },
   {
     term: "fork",
+    theme: "comida",
     translation: "garfo",
     example: "I need a fork for the salad.",
     exampleTranslation: "Preciso de um garfo pra salada.",
@@ -312,6 +345,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fortress",
+    theme: "historia",
     translation: "fortaleza",
     example: "The fortress wall protected the city.",
     exampleTranslation: "A muralha protegia a cidade.",
@@ -321,6 +355,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "forward",
+    theme: "posicao",
     translation: "para frente",
     example: "Move forward.",
     exampleTranslation: "Vá em frente.",
@@ -331,6 +366,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "free",
+    theme: "descricao",
     translation: "grátis; livre",
     example: "Advertising pays for free apps.",
     exampleTranslation: "A publicidade paga os apps gratuitos.",
@@ -342,6 +378,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "freedom",
+    theme: "historia",
     translation: "liberdade",
     example: "They fought for freedom.",
     exampleTranslation: "Eles lutaram por liberdade.",
@@ -352,12 +389,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "freezer",
+    theme: "comida",
     translation: "congelador, freezer",
     example: "Put the ice cream in the freezer.",
     exampleTranslation: "Coloque o sorvete no congelador.",
   },
   {
     term: "fresh",
+    theme: "descricao",
     translation: "fresco, novo",
     example: "Oh great, what fresh hell is this?",
     exampleTranslation: "Ah, ótimo, que novo inferno é esse?",
@@ -368,6 +407,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fresher",
+    theme: "estudo",
     translation: "calouro (aluno do primeiro ano)",
     british: true,
     example: "Freshers' week starts on Monday.",
@@ -379,7 +419,9 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "freshman",
+    theme: "estudo",
     translation: "calouro (1º ano)",
+    american: true,
     example: "She’s a freshman at the academy.",
     exampleTranslation: "Ela é caloura na academia.",
     more: [
@@ -390,6 +432,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "Friday",
+    theme: "tempo",
     translation: "sexta-feira",
     example: "The report is due on Friday.",
     exampleTranslation: "O relatório vence na sexta.",
@@ -399,6 +442,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fridge",
+    theme: "comida",
     translation: "geladeira",
     example: "Stick the note on the fridge.",
     exampleTranslation: "Cola o bilhete na geladeira.",
@@ -408,6 +452,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "friend",
+    theme: "pessoas",
     translation: "amigo(a)",
     example: "Don't turn your back on your friends.",
     exampleTranslation: "Não vire as costas pros seus amigos.",
@@ -417,6 +462,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "frightened",
+    theme: "sentimentos",
     translation: "assustado, com medo",
     example: "She is frightened of heights.",
     exampleTranslation: "Ela tem medo de altura.",
@@ -428,6 +474,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "full",
+    theme: "quantidade",
     translation: "cheio",
     example: "That group is full of good-time Charlies.",
     exampleTranslation: "Aquele grupo é cheio de gente que só quer saber de festa.",
@@ -437,6 +484,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fun",
+    theme: "sentimentos",
     translation: "diversão / divertido",
     example: "Chess is a lot of fun.",
     exampleTranslation: "Xadrez é muito divertido.",
@@ -446,6 +494,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "furniture",
+    theme: "casa",
     translation: "móveis, mobília",
     example: "I'm dog tired after moving all that furniture.",
     exampleTranslation: "Tô morto de cansado depois de mover todos aqueles móveis.",
@@ -455,6 +504,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "further",
+    theme: "conectores",
     translation: "além disso, também; adicional; no sentido de distância",
     example: "I can't go any further.",
     exampleTranslation: "Não consigo ir mais longe.",
@@ -468,6 +518,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "fury",
+    theme: "sentimentos",
     translation: "fúria",
     example: "She left the room in a fury.",
     exampleTranslation: "Ela saiu da sala furiosa.",

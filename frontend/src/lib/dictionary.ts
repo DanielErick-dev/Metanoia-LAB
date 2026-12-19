@@ -8,6 +8,7 @@ const CORE_TOPICS = new Set(["verbos", "geral"]);
 export interface DictionarySense {
   meaning: string;
   british?: boolean;
+  american?: boolean;
   conjugation?: VocabConjugation;
   forms?: LineupEntry["forms"];
   items: VocabMore[];
@@ -81,6 +82,7 @@ function buildDictionary(): DictionaryEntry[] {
         add(entry.term, {
           meaning: entry.translation,
           british: entry.british,
+          american: entry.american,
           conjugation: entry.conjugation,
           items: [...example(entry.example, entry.exampleTranslation), ...(entry.more ?? [])],
           source,

@@ -13,10 +13,12 @@ export const inglesVocabularioGeral: TopicData = {
   sections: [
     {
       heading: "Lugares",
+      groupByTheme: true,
       body: "Palavras que se referem a lugares.",
       vocabList: [
         {
           term: "airport",
+          theme: "cidade",
           translation: "aeroporto",
           example: "I'll drop you off at the airport.",
           exampleTranslation: "Eu te deixo no aeroporto.",
@@ -27,18 +29,21 @@ export const inglesVocabularioGeral: TopicData = {
         },
         {
           term: "backyard",
+          theme: "casa",
           translation: "quintal (dos fundos)",
           example: "He was practicing his keepie uppies in the backyard before the game.",
           exampleTranslation: "Ele estava treinando embaixadinhas no quintal antes do jogo.",
         },
         {
           term: "garden",
+          theme: "casa",
           translation: "jardim",
           example: "We had a picnic in the garden.",
           exampleTranslation: "Fizemos um piquenique no jardim.",
         },
         {
           term: "hall",
+          theme: "cidade",
           translation: "salão",
           example: "Everyone gathered in the announcement hall.",
           exampleTranslation: "Todos se reuniram no salão de anúncios.",
@@ -48,18 +53,21 @@ export const inglesVocabularioGeral: TopicData = {
         },
         {
           term: "highway",
+          theme: "cidade",
           translation: "rodovia, estrada",
           example: "My car broke down on the highway.",
           exampleTranslation: "Meu carro quebrou na rodovia.",
         },
         {
           term: "hospital",
+          theme: "saude",
           translation: "hospital",
           example: "A government minister visited the hospital.",
           exampleTranslation: "Um ministro do governo visitou o hospital.",
         },
         {
           term: "loo",
+          theme: "casa",
           translation: "banheiro",
           british: true,
           example: "Where's the loo?",
@@ -70,6 +78,7 @@ export const inglesVocabularioGeral: TopicData = {
         },
         {
           term: "park",
+          theme: "cidade",
           translation: "parque / estacionar",
           example: "I love to go skateboarding in the park on weekends.",
           exampleTranslation: "Eu adoro andar de skate no parque nos fins de semana.",
@@ -80,6 +89,7 @@ export const inglesVocabularioGeral: TopicData = {
         },
         {
           term: "restaurant",
+          theme: "comida",
           translation: "restaurante",
           example: "Check out this new restaurant.",
           exampleTranslation: "Dá uma olhada nesse restaurante novo.",
@@ -88,6 +98,7 @@ export const inglesVocabularioGeral: TopicData = {
     },
     {
       heading: "Palavras gerais",
+      groupByTheme: true,
       body: "Substantivos, adjetivos, pronomes e conectores soltos.",
       vocabList: palavrasGerais,
     },

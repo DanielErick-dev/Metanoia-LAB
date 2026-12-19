@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "mad",
+    theme: "sentimentos",
     translation: "louco / bravo",
     example: "He's mad at me.",
     exampleTranslation: "Ele está bravo comigo.",
@@ -14,18 +15,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "magic",
+    theme: "historia",
     translation: "mágica, magia",
     example: "He showed us a magic trick.",
     exampleTranslation: "Ele mostrou um truque de mágica pra gente.",
   },
   {
     term: "main",
+    theme: "quantidade",
     translation: "principal",
     example: "The server was the main target.",
     exampleTranslation: "O servidor era o alvo principal.",
   },
   {
     term: "many",
+    theme: "quantidade",
     translation: "muitos, muitas",
     example: "Don't try to solve too many problems at once.",
     exampleTranslation: "Não tenta resolver problemas demais de uma vez.",
@@ -39,6 +43,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "marathon",
+    theme: "jogos",
     translation: "maratona",
     example: "You finished the marathon? That's amazing!",
     exampleTranslation: "Você terminou a maratona? Que incrível!",
@@ -48,12 +53,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "margarine",
+    theme: "comida",
     translation: "margarina",
     example: "Spread margarine on the bread.",
     exampleTranslation: "Passe margarina no pão.",
   },
   {
     term: "marshal",
+    theme: "historia",
     translation: "oficial (militar, policial, de bombeiros) / organizar, reunir",
     example: "A US marshal arrested the fugitive.",
     exampleTranslation: "Um oficial federal dos EUA prendeu o fugitivo.",
@@ -69,6 +76,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "mask",
+    theme: "casa",
     translation: "máscara",
     example: "Wear a mask if you're sick.",
     exampleTranslation: "Usa máscara se você estiver doente.",
@@ -78,6 +86,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "mate",
+    theme: "pessoas",
     translation: "amigo, colega",
     british: true,
     example: "He went to the pub with his mates.",
@@ -88,6 +97,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "matter",
+    theme: "ideias",
     translation: "assunto, questão; matéria / importar",
     example: "What's the matter? You look tired.",
     exampleTranslation: "O que foi? Você parece cansado.",
@@ -103,18 +113,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "meal",
+    theme: "comida",
     translation: "refeição",
     example: "That was a delicious meal.",
     exampleTranslation: "Aquela foi uma refeição deliciosa.",
   },
   {
     term: "meaning",
+    theme: "estudo",
     translation: "significado, sentido",
     example: "What's the meaning of this word?",
     exampleTranslation: "Qual o significado dessa palavra?",
   },
   {
     term: "meaningful",
+    theme: "descricao",
     translation: "significativo, que faz sentido",
     example: "We had a meaningful conversation.",
     exampleTranslation: "Tivemos uma conversa significativa.",
@@ -126,6 +139,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "means",
+    theme: "conectores",
     translation: "meio, forma",
     example: "He got access by other means.",
     exampleTranslation: "Ele conseguiu acesso por outros meios.",
@@ -141,6 +155,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "meantime",
+    theme: "tempo",
     translation: "meio-tempo, ínterim",
     example: "In the meantime, set the table.",
     exampleTranslation: "Enquanto isso, arruma a mesa.",
@@ -150,6 +165,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "meanwhile",
+    theme: "tempo",
     translation: "enquanto isso",
     example: "I was cooking, meanwhile, she was cleaning.",
     exampleTranslation: "Eu estava cozinhando; enquanto isso, ela estava limpando.",
@@ -159,6 +175,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "medicine",
+    theme: "saude",
     translation: "remédio; medicina",
     example: "Take your medicine after lunch.",
     exampleTranslation: "Toma o remédio depois do almoço.",
@@ -169,6 +186,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "meeting",
+    theme: "trabalho",
     translation: "reunião",
     example: "After that meeting, I feel completely drained.",
     exampleTranslation: "Depois daquela reunião, eu me sinto completamente esgotado.",
@@ -178,6 +196,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "mess",
+    theme: "casa",
     translation: "bagunça / bagunçar",
     example: "This room is a mess.",
     exampleTranslation: "Esse quarto tá uma bagunça.",
@@ -188,12 +207,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "message",
+    theme: "programacao",
     translation: "mensagem",
     example: "The error message should be understandable.",
     exampleTranslation: "A mensagem de erro deve ser compreensível.",
   },
   {
     term: "method",
+    theme: "trabalho",
     translation: "método",
     example: "These methods rely on developers.",
     exampleTranslation: "Esses métodos dependem dos desenvolvedores.",
@@ -203,6 +224,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "microwave",
+    theme: "comida",
     translation: "micro-ondas",
     example: "Heat the soup in the microwave.",
     exampleTranslation: "Esquente a sopa no micro-ondas.",
@@ -213,36 +235,42 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "middlegame",
+    theme: "jogos",
     translation: "meio-jogo",
     example: "The middlegame is where tactics happen.",
     exampleTranslation: "O meio-jogo é onde as táticas acontecem.",
   },
   {
     term: "miffed",
+    theme: "sentimentos",
     translation: "chateado, irritado (informal)",
     example: "She was a bit miffed.",
     exampleTranslation: "Ela ficou meio chateada.",
   },
   {
     term: "mighty",
+    theme: "descricao",
     translation: "poderoso / majestoso",
     example: "The mighty river flows through the valley.",
     exampleTranslation: "O rio majestoso flui pelo vale.",
   },
   {
     term: "milk",
+    theme: "comida",
     translation: "leite",
     example: "We ran out of milk.",
     exampleTranslation: "Acabou o leite.",
   },
   {
     term: "mindless",
+    theme: "sentimentos",
     translation: "sem cérebro, irracional",
     example: "mindless violence",
     exampleTranslation: "violência irracional",
   },
   {
     term: "minute",
+    theme: "tempo",
     translation: "minuto",
     example: "The plane will take off in ten minutes.",
     exampleTranslation: "O avião vai decolar em dez minutos.",
@@ -252,6 +280,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "mistake",
+    theme: "estudo",
     translation: "erro",
     example: "I made a mistake in the opening.",
     exampleTranslation: "Cometi um erro na abertura.",
@@ -262,12 +291,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "mistress",
+    theme: "historia",
     translation: "mestra",
     example: "The mistress taught them a new spell.",
     exampleTranslation: "A mestra ensinou a eles um novo feitiço.",
   },
   {
     term: "misunderstanding",
+    theme: "pessoas",
     translation: "mal-entendido",
     example: "It was just a misunderstanding.",
     exampleTranslation: "Foi só um mal-entendido.",
@@ -277,12 +308,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "month",
+    theme: "tempo",
     translation: "mês",
     example: "They broke up last month.",
     exampleTranslation: "Eles terminaram mês passado.",
   },
   {
     term: "more",
+    theme: "quantidade",
     translation: "mais",
     example: "Less confusion, more trust.",
     exampleTranslation: "Menos confusão, mais confiança.",
@@ -293,6 +326,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "moreover",
+    theme: "conectores",
     translation: "além disso, ademais (formal)",
     example: "Moreover, users felt more comfortable.",
     exampleTranslation: "Além disso, usuários se sentiram mais confortáveis.",
@@ -303,6 +337,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "morning",
+    theme: "tempo",
     translation: "manhã",
     example: "I work out every morning.",
     exampleTranslation: "Eu malho toda manhã.",
@@ -312,6 +347,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "most",
+    theme: "quantidade",
     translation: "o mais; a maioria",
     example: "Most developers use it.",
     exampleTranslation: "A maioria dos desenvolvedores usa.",
@@ -321,6 +357,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "mouthbreather",
+    theme: "girias",
     translation: "idiota, jeca",
     example: "Those mouthbreathers can’t even read.",
     exampleTranslation: "Esses burros nem sabem ler.",
@@ -331,6 +368,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "movie",
+    theme: "estudo",
     translation: "filme",
     example: "Please shut up, the movie is starting.",
     exampleTranslation: "Por favor, cala a boca, o filme tá começando.",
@@ -341,6 +379,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "much",
+    theme: "quantidade",
     translation: "muito",
     example: "How much are these shoes?",
     exampleTranslation: "Quanto custam esses sapatos?",
@@ -354,12 +393,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "mug",
+    theme: "comida",
     translation: "caneca",
     example: "I drink coffee from this mug.",
     exampleTranslation: "Eu bebo café nessa caneca.",
   },
   {
     term: "multistep",
+    theme: "programacao",
     translation: "em várias etapas",
     example: "Checkout is a multistep flow: cart, address, payment.",
     exampleTranslation: "O checkout é um fluxo em várias etapas: carrinho, endereço, pagamento.",
@@ -371,12 +412,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "murderous",
+    theme: "historia",
     translation: "assassino, mortal",
     example: "He gave me a murderous look.",
     exampleTranslation: "Ele me lançou um olhar assassino.",
   },
   {
     term: "mutual",
+    theme: "pessoas",
     translation: "mútuo",
     example: "Mutual TLS checks both sides.",
     exampleTranslation: "O TLS mútuo verifica os dois lados.",
@@ -387,6 +430,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "myself",
+    theme: "conectores",
     translation: "eu mesmo",
     example: "Nobody helped me, I did it myself.",
     exampleTranslation: "Ninguém me ajudou, eu mesmo fiz isso.",

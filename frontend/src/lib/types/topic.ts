@@ -1,3 +1,5 @@
+import { VocabTheme } from "../vocab-themes";
+
 export interface TopicExample {
   title?: string;
   body: string;
@@ -33,8 +35,10 @@ export interface VocabConjugation {
 
 export interface VocabEntry {
   term: string;
+  theme?: VocabTheme;
   translation: string;
   british?: boolean;
+  american?: boolean;
   example?: string;
   exampleTranslation?: string;
   conjugation?: VocabConjugation;
@@ -143,6 +147,7 @@ export interface TopicSection {
   citation?: TopicCitation;
   vocabList?: VocabEntry[];
   reusesVocabulary?: boolean;
+  groupByTheme?: boolean;
   expressions?: ExpressionEntry[];
   table?: TopicTable;
   lineup?: LineupEntry[];

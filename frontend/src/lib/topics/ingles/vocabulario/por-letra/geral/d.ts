@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "daft",
+    theme: "sentimentos",
     translation: "bobo, tonto",
     british: true,
     example: "Don’t be daft!",
@@ -14,6 +15,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "damn",
+    theme: "girias",
     translation: "droga!, maldito / amaldiçoar",
     example: "Damn, I forgot my keys.",
     exampleTranslation: "Droga, esqueci minhas chaves.",
@@ -28,6 +30,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "danger",
+    theme: "sentimentos",
     translation: "perigo",
     example: "Check! Your king is in danger.",
     exampleTranslation: "Xeque! Seu rei está em perigo.",
@@ -37,6 +40,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "dark",
+    theme: "descricao",
     translation: "escuro / escuridão",
     example: "We need to set up the tent before it gets dark.",
     exampleTranslation: "Precisamos montar a barraca antes de escurecer.",
@@ -47,6 +51,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "data",
+    theme: "programacao",
     translation: "dados",
     example: "The server may crash, or worse, lose data.",
     exampleTranslation: "O servidor pode cair, ou pior, perder dados.",
@@ -57,12 +62,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "database",
+    theme: "programacao",
     translation: "banco de dados",
     example: "The database leaked thousands of passwords.",
     exampleTranslation: "O banco de dados vazou milhares de senhas.",
   },
   {
     term: "day",
+    theme: "tempo",
     translation: "dia",
     example: "I get up at 6am every day.",
     exampleTranslation: "Eu levanto às 6 da manhã todo dia.",
@@ -73,6 +80,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "deal",
+    theme: "trabalho",
     translation: "negócio, acordo / lidar",
     example: "It's a deal!",
     exampleTranslation: "Fechado!",
@@ -86,6 +94,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "dear",
+    theme: "pessoas",
     translation: "querido(a); caro, prezado (em cartas)",
     example: "Come here, my dear.",
     exampleTranslation: "Venha aqui, minha querida.",
@@ -96,6 +105,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "decision",
+    theme: "ideias",
     translation: "decisão",
     example: "Decisions grounded in real use cases.",
     exampleTranslation: "Decisões baseadas em casos de uso reais.",
@@ -106,6 +116,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "deeply",
+    theme: "quantidade",
     translation: "profundamente",
     example: "Think deeply about security.",
     exampleTranslation: "Pense profundamente sobre segurança.",
@@ -115,6 +126,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "delay",
+    theme: "cidade",
     translation: "atraso, demora; atrasar",
     example: "Sorry for the delay.",
     exampleTranslation: "Desculpa a demora.",
@@ -126,24 +138,28 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "delivery",
+    theme: "trabalho",
     translation: "entrega",
     example: "The delivery should arrive tomorrow.",
     exampleTranslation: "A entrega deve chegar amanhã.",
   },
   {
     term: "denial",
+    theme: "sentimentos",
     translation: "negação",
     example: "His denial didn't convince anyone.",
     exampleTranslation: "A negação dele não convenceu ninguém.",
   },
   {
     term: "dentist",
+    theme: "saude",
     translation: "dentista",
     example: "She was calm throughout her visit to the dentist.",
     exampleTranslation: "Ela ficou calma durante toda a consulta no dentista.",
   },
   {
     term: "departure",
+    theme: "cidade",
     translation: "partida, saída",
     example: "Check the departure time on the board.",
     exampleTranslation: "Confere o horário de partida no painel.",
@@ -154,6 +170,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "despite",
+    theme: "conectores",
     translation: "apesar de",
     example: "Despite the rain, we went out.",
     exampleTranslation: "Apesar da chuva, a gente saiu.",
@@ -164,6 +181,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "developer",
+    theme: "programacao",
     translation: "desenvolvedor",
     example: "Several developers use this API.",
     exampleTranslation: "Vários desenvolvedores usam essa API.",
@@ -173,6 +191,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "diagonal",
+    theme: "jogos",
     translation: "diagonal",
     example: "The bishop controls the long diagonal.",
     exampleTranslation: "O bispo controla a diagonal longa.",
@@ -182,6 +201,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "dictionary",
+    theme: "estudo",
     translation: "dicionário",
     example: "I'll look up the word in the dictionary.",
     exampleTranslation: "Vou pesquisar a palavra no dicionário.",
@@ -191,6 +211,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "difficult",
+    theme: "descricao",
     translation: "difícil",
     example: "I went through a really difficult time last year.",
     exampleTranslation: "Passei por um momento muito difícil no ano passado.",
@@ -200,12 +221,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "dinner",
+    theme: "comida",
     translation: "janta",
     example: "We're having dinner at 8pm.",
     exampleTranslation: "Vamos jantar às 8 da noite.",
   },
   {
     term: "direction",
+    theme: "posicao",
     translation: "direção",
     example: "We're going in the wrong direction.",
     exampleTranslation: "A gente tá indo na direção errada.",
@@ -215,12 +238,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "disaster",
+    theme: "ideias",
     translation: "desastre",
     example: "The trip was a total disaster.",
     exampleTranslation: "A viagem foi um desastre total.",
   },
   {
     term: "disastrous",
+    theme: "descricao",
     translation: "desastroso",
     example: "A weak password policy can be disastrous.",
     exampleTranslation: "Uma política de senhas fraca pode ser desastrosa.",
@@ -232,18 +257,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "discoverable",
+    theme: "programacao",
     translation: "que dá pra descobrir, explorável",
     example: "GraphQL is natively discoverable.",
     exampleTranslation: "O GraphQL é nativamente explorável.",
   },
   {
     term: "discovery",
+    theme: "estudo",
     translation: "descoberta",
     example: "The discovery changed everything.",
     exampleTranslation: "A descoberta mudou tudo.",
   },
   {
     term: "dish",
+    theme: "comida",
     translation: "prato (louça ou receita)",
     example: "Pasta is my favorite dish.",
     exampleTranslation: "Massa é meu prato favorito.",
@@ -253,6 +281,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "dishwasher",
+    theme: "casa",
     translation: "lava-louças",
     example: "Put the plates in the dishwasher.",
     exampleTranslation: "Coloque os pratos na lava-louças.",
@@ -263,6 +292,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "disrespectful",
+    theme: "sentimentos",
     translation: "desrespeitoso",
     example: "His tone was disrespectful.",
     exampleTranslation: "O tom dele foi desrespeitoso.",
@@ -272,6 +302,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "dizzy",
+    theme: "saude",
     translation: "tonto",
     example: "I feel dizzy.",
     exampleTranslation: "Tô tonto.",
@@ -281,6 +312,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "dog",
+    theme: "natureza",
     translation: "cachorro",
     example: "Can you look after my dog this weekend?",
     exampleTranslation: "Você pode cuidar do meu cachorro nesse fim de semana?",
@@ -290,18 +322,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "door",
+    theme: "casa",
     translation: "porta",
     example: "Come in, the door is open.",
     exampleTranslation: "Entra, a porta tá aberta.",
   },
   {
     term: "dose",
+    theme: "saude",
     translation: "dose",
     example: "Don't take more than the recommended dose.",
     exampleTranslation: "Não tome mais que a dose recomendada.",
   },
   {
     term: "down",
+    theme: "posicao",
     translation: "para baixo, embaixo",
     example: "Sit down, dinner is ready.",
     exampleTranslation: "Senta, o jantar tá pronto.",
@@ -314,12 +349,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "drama",
+    theme: "sentimentos",
     translation: "drama",
     example: "juicy family drama",
     exampleTranslation: "drama de família suculento",
   },
   {
     term: "dream",
+    theme: "sentimentos",
     translation: "sonho / sonhar",
     example: "Don't give up on your dreams.",
     exampleTranslation: "Não desista dos seus sonhos.",
@@ -331,6 +368,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "drug",
+    theme: "saude",
     translation: "remédio, medicamento; droga",
     example: "This drug can make you sleepy.",
     exampleTranslation: "Esse remédio pode dar sono.",
@@ -341,6 +379,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "drunken",
+    theme: "historia",
     translation: "bêbado",
     example: "A drunken man shouted.",
     exampleTranslation: "Um homem bêbado gritou.",
@@ -350,7 +389,9 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "dude",
+    theme: "pessoas",
     translation: "cara, mano",
+    american: true,
     example: "Dude, you won't believe this!",
     exampleTranslation: "Cara, você não vai acreditar!",
     more: [
@@ -360,6 +401,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "due",
+    theme: "trabalho",
     translation: "devido; com prazo, que vence",
     example: "The report is due on Friday.",
     exampleTranslation: "O relatório vence na sexta.",
@@ -369,12 +411,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "dumb",
+    theme: "sentimentos",
     translation: "burro, bobo",
     example: "That was a dumb mistake.",
     exampleTranslation: "Aquele foi um erro burro.",
   },
   {
     term: "duty",
+    theme: "trabalho",
     translation: "dever, função, obrigação",
     example: "Cleaning the kitchen is one of my duties.",
     exampleTranslation: "Limpar a cozinha é um dos meus deveres.",

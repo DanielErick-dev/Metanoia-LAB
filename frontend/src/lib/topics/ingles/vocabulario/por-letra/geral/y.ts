@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "ya",
+    theme: "girias",
     translation: "you (fala informal)",
     example: "Do ya want a drink?",
     exampleTranslation: "Você quer uma bebida?",
@@ -13,6 +14,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "year",
+    theme: "tempo",
     translation: "ano",
     example: "The factory shut down last year.",
     exampleTranslation: "A fábrica fechou ano passado.",
@@ -22,12 +24,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "yesterday",
+    theme: "tempo",
     translation: "ontem",
     example: "I preached at church yesterday.",
     exampleTranslation: "Eu preguei na igreja ontem.",
   },
   {
     term: "yet",
+    theme: "tempo",
     translation: "ainda; já (em perguntas); mas",
     example: "We haven't heard from him yet.",
     exampleTranslation: "Ainda não tivemos notícias dele.",
@@ -38,6 +42,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "young",
+    theme: "pessoas",
     translation: "jovem, novo",
     example: "The campaign targets young users.",
     exampleTranslation: "A campanha mira usuários jovens.",

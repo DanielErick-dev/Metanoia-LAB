@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "idea",
+    theme: "estudo",
     translation: "ideia",
     example: "Really? I had no idea.",
     exampleTranslation: "Sério? Eu não fazia ideia.",
@@ -12,6 +13,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "iframe",
+    theme: "programacao",
     translation: "janela embutida numa página",
     example: "The page was loaded inside an iframe.",
     exampleTranslation: "A página foi carregada dentro de um iframe.",
@@ -21,18 +23,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "impersonation",
+    theme: "historia",
     translation: "imitação, ato de se passar por alguém",
     example: "His impersonation of the teacher made everyone laugh.",
     exampleTranslation: "A imitação que ele fez do professor fez todo mundo rir.",
   },
   {
     term: "improvement",
+    theme: "trabalho",
     translation: "melhoria",
     example: "The new version is a big improvement.",
     exampleTranslation: "A versão nova é uma baita melhoria.",
   },
   {
     term: "inbound",
+    theme: "programacao",
     translation: "de entrada",
     example: "The firewall blocks inbound traffic.",
     exampleTranslation: "O firewall bloqueia tráfego de entrada.",
@@ -42,6 +47,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "inbox",
+    theme: "programacao",
     translation: "caixa de entrada",
     example: "A new email arrived in the inbox.",
     exampleTranslation: "Um e-mail novo chegou na caixa de entrada.",
@@ -51,12 +57,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "increasingly",
+    theme: "quantidade",
     translation: "cada vez mais",
     example: "The problem is becoming increasingly complex.",
     exampleTranslation: "O problema está ficando cada vez mais complexo.",
   },
   {
     term: "incredible",
+    theme: "descricao",
     translation: "incrível",
     example: "The view was incredible.",
     exampleTranslation: "A vista era incrível.",
@@ -67,6 +75,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "indeed",
+    theme: "conectores",
     translation: "de fato, realmente",
     example: "Indeed, it works.",
     exampleTranslation: "De fato, funciona.",
@@ -76,6 +85,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "inexcusable",
+    theme: "descricao",
     translation: "imperdoável, sem desculpa",
     example: "That behavior is inexcusable.",
     exampleTranslation: "Esse comportamento é imperdoável.",
@@ -85,6 +95,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "infamous",
+    theme: "sentimentos",
     translation: "infame, de má fama",
     example: "He is an infamous hacker.",
     exampleTranslation: "Ele é um hacker infame.",
@@ -95,6 +106,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "infantry",
+    theme: "historia",
     translation: "infantaria",
     example: "The infantry marched first.",
     exampleTranslation: "A infantaria marchou primeiro.",
@@ -105,6 +117,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "insane",
+    theme: "sentimentos",
     translation: "insano, louco",
     example: "The workout was insane.",
     exampleTranslation: "O treino foi insano.",
@@ -114,6 +127,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "inside",
+    theme: "posicao",
     translation: "dentro (de)",
     example: "The page was loaded inside an iframe.",
     exampleTranslation: "A página foi carregada dentro de um iframe.",
@@ -123,6 +137,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "instance",
+    theme: "conectores",
     translation: "exemplo, caso; instância",
     example: "This is another instance of the same problem.",
     exampleTranslation: "Esse é mais um caso do mesmo problema.",
@@ -134,6 +149,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "instead",
+    theme: "conectores",
     translation: "em vez disso",
     example: "I was going to drive, but I walked instead.",
     exampleTranslation: "Eu ia de carro, mas em vez disso fui andando.",
@@ -143,6 +159,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "into",
+    theme: "posicao",
     translation: "para dentro de, em",
     example: "He walked into the room.",
     exampleTranslation: "Ele entrou na sala.",
@@ -152,6 +169,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "introspection",
+    theme: "sentimentos",
     translation: "introspecção",
     example: "With introspection, you can ask the API which fields exist.",
     exampleTranslation: "Com introspecção, você pode perguntar à API quais campos existem.",
@@ -161,24 +179,28 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "intuition",
+    theme: "sentimentos",
     translation: "intuição",
     example: "Trust your intuition.",
     exampleTranslation: "Confie na sua intuição.",
   },
   {
     term: "intuitive",
+    theme: "sentimentos",
     translation: "intuitivo",
     example: "The interface is very intuitive.",
     exampleTranslation: "A interface é bem intuitiva.",
   },
   {
     term: "intuitively",
+    theme: "sentimentos",
     translation: "intuitivamente",
     example: "The API should be intuitively consistent.",
     exampleTranslation: "A API deve ser intuitivamente consistente.",
   },
   {
     term: "issue",
+    theme: "programacao",
     translation: "problema, questão / emitir",
     example: "We have a performance issue.",
     exampleTranslation: "Nós temos um problema de performance.",
@@ -191,6 +213,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "itself",
+    theme: "conectores",
     translation: "ele/ela mesmo (coisa, animal)",
     example: "The door opened by itself.",
     exampleTranslation: "A porta abriu sozinha.",

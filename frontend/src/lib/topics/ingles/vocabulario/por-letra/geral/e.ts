@@ -3,12 +3,14 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "each",
+    theme: "quantidade",
     translation: "cada",
     example: "Each student got a book.",
     exampleTranslation: "Cada aluno recebeu um livro.",
   },
   {
     term: "early",
+    theme: "tempo",
     translation: "cedo; no início",
     example: "I woke up early today.",
     exampleTranslation: "Acordei cedo hoje.",
@@ -20,6 +22,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "easy",
+    theme: "descricao",
     translation: "fácil",
     example: "It's not as easy as it sounds.",
     exampleTranslation: "Não é tão fácil quanto parece.",
@@ -31,6 +34,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "edge",
+    theme: "posicao",
     translation: "beirada, borda",
     example: "Please step back from the edge.",
     exampleTranslation: "Por favor, se afaste da beirada.",
@@ -40,12 +44,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "effort",
+    theme: "trabalho",
     translation: "esforço",
     example: "It takes a lot of effort.",
     exampleTranslation: "Dá muito trabalho.",
   },
   {
     term: "egg",
+    theme: "comida",
     translation: "ovo",
     example: "I had two eggs for breakfast.",
     exampleTranslation: "Comi dois ovos no café da manhã.",
@@ -55,6 +61,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "either",
+    theme: "conectores",
     translation: "também (em frases negativas)",
     example: "I don't like it either.",
     exampleTranslation: "Eu também não gosto disso.",
@@ -67,6 +74,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "elder",
+    theme: "pessoas",
     translation: "os mais velhos, ancião",
     example: "The elders of the village decided.",
     exampleTranslation: "Os anciãos da vila decidiram.",
@@ -78,6 +86,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "else",
+    theme: "conectores",
     translation: "mais, outro",
     example: "What else do you need?",
     exampleTranslation: "Do que mais você precisa?",
@@ -89,6 +98,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "elsewhere",
+    theme: "posicao",
     translation: "em outro lugar",
     example: "The same name appears elsewhere in the API.",
     exampleTranslation: "O mesmo nome aparece em outros pontos da API.",
@@ -99,6 +109,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "email",
+    theme: "programacao",
     translation: "e-mail",
     example: "A new email arrived in the inbox.",
     exampleTranslation: "Um e-mail novo chegou na caixa de entrada.",
@@ -108,6 +119,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "embarrassed",
+    theme: "sentimentos",
     translation: "constrangido, com vergonha",
     example: "She felt embarrassed.",
     exampleTranslation: "Ela ficou constrangida.",
@@ -117,6 +129,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "en passant",
+    theme: "jogos",
     translation: "en passant (captura especial do peão)",
     example: "Use en passant to capture the pawn.",
     exampleTranslation: "Use o en passant pra capturar o peão.",
@@ -127,6 +140,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "endgame",
+    theme: "jogos",
     translation: "final, finais (da partida)",
     example: "In the endgame, the king becomes active.",
     exampleTranslation: "Nos finais, o rei fica ativo.",
@@ -136,6 +150,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "enforcement",
+    theme: "historia",
     translation: "aplicação, fiscalização (de regras)",
     example: "Rules mean nothing without enforcement.",
     exampleTranslation: "Regras não valem nada sem fiscalização.",
@@ -145,6 +160,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "engineer",
+    theme: "trabalho",
     translation: "engenheiro / projetar, construir",
     example: "Engineers reviewed the code.",
     exampleTranslation: "Os engenheiros revisaram o código.",
@@ -156,6 +172,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "English",
+    theme: "estudo",
     translation: "inglês",
     example: "I speak a little English.",
     exampleTranslation: "Eu falo um pouco de inglês.",
@@ -165,6 +182,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "enterprise",
+    theme: "trabalho",
     translation: "empresa / corporativo",
     example: "Small enterprises often struggle to compete with big corporations.",
     exampleTranslation: "Pequenas empresas costumam ter dificuldade de competir com grandes corporações.",
@@ -174,6 +192,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "entire",
+    theme: "quantidade",
     translation: "inteiro, todo",
     example: "The entire team worked on it.",
     exampleTranslation: "A equipe inteira trabalhou nisso.",
@@ -183,6 +202,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "equal",
+    theme: "quantidade",
     translation: "igual",
     example: "The position is equal.",
     exampleTranslation: "A posição está igual.",
@@ -192,6 +212,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "error",
+    theme: "estudo",
     translation: "erro",
     example: "The error happened due to a missing scope.",
     exampleTranslation: "O erro aconteceu devido a um scope faltando.",
@@ -202,6 +223,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "even",
+    theme: "conectores",
     translation: "até mesmo; ainda (antes de comparativo)",
     example: "Even a child can do it.",
     exampleTranslation: "Até uma criança consegue fazer isso.",
@@ -218,6 +240,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ever",
+    theme: "tempo",
     translation: "já, alguma vez; sempre",
     example: "Have you ever been to London?",
     exampleTranslation: "Você já foi a Londres?",
@@ -228,6 +251,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "every",
+    theme: "quantidade",
     translation: "cada, todo(a)",
     example: "I get up at 6am every day.",
     exampleTranslation: "Eu levanto às 6 da manhã todo dia.",
@@ -239,6 +263,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "everyone",
+    theme: "conectores",
     translation: "todo mundo, todos",
     example: "Everyone, please stand up.",
     exampleTranslation: "Todos, por favor, levantem-se.",
@@ -248,12 +273,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "everywhere",
+    theme: "posicao",
     translation: "em todo lugar",
     example: "I looked everywhere for my phone.",
     exampleTranslation: "Procurei meu celular em todo lugar.",
   },
   {
     term: "exam",
+    theme: "estudo",
     translation: "prova, exame",
     example: "If only I had studied, I would have passed the exam.",
     exampleTranslation: "Se ao menos eu tivesse estudado, teria passado na prova.",
@@ -263,6 +290,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "excitement",
+    theme: "sentimentos",
     translation: "empolgação",
     example: "The excitement was huge.",
     exampleTranslation: "A empolgação era enorme.",
@@ -272,6 +300,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "exhausted",
+    theme: "sentimentos",
     translation: "exausto",
     example: "She looked exhausted after the trip.",
     exampleTranslation: "Ela parecia exausta depois da viagem.",
@@ -283,18 +312,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "expert",
+    theme: "trabalho",
     translation: "especialista",
     example: "Security experts vetted the code.",
     exampleTranslation: "Especialistas de segurança avaliaram o código.",
   },
   {
     term: "exposure",
+    theme: "ideias",
     translation: "exposição",
     example: "Too much sun exposure is bad for your skin.",
     exampleTranslation: "Exposição demais ao sol faz mal pra pele.",
   },
   {
     term: "exquisite",
+    theme: "descricao",
     translation: "requintado, primoroso, de uma beleza delicada",
     example: "The hotel has an exquisite view of the sea.",
     exampleTranslation: "O hotel tem uma vista primorosa do mar.",

@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "ability",
+    theme: "descricao",
     translation: "capacidade, habilidade",
     example: "Users have the ability to revoke access.",
     exampleTranslation: "Os usuários têm a capacidade de revogar o acesso.",
@@ -13,6 +14,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "able",
+    theme: "descricao",
     translation: "capaz",
     example: "Developers are able to reset the secret.",
     exampleTranslation: "Os desenvolvedores conseguem resetar o secret.",
@@ -25,6 +27,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "about",
+    theme: "conectores",
     translation: "sobre, a respeito de; cerca de",
     example: "Can I think about it?",
     exampleTranslation: "Posso pensar sobre isso?",
@@ -37,6 +40,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "absence",
+    theme: "ideias",
     translation: "ausência",
     example: "In the absence of verification, anyone can forge requests.",
     exampleTranslation: "Na ausência de verificação, qualquer um forja requisições.",
@@ -47,6 +51,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "access",
+    theme: "programacao",
     translation: "acesso / acessar",
     example: "Users have the ability to revoke access.",
     exampleTranslation: "Os usuários têm a capacidade de revogar o acesso.",
@@ -58,12 +63,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "accomplishment",
+    theme: "trabalho",
     translation: "conquista",
     example: "Finishing college was a huge accomplishment.",
     exampleTranslation: "Terminar a faculdade foi uma grande conquista.",
   },
   {
     term: "accordingly",
+    theme: "conectores",
     translation: "de acordo, de forma correspondente",
     example: "You named the endpoints accordingly.",
     exampleTranslation: "Você nomeou os endpoints de acordo com isso.",
@@ -73,12 +80,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "acquaintance",
+    theme: "pessoas",
     translation: "conhecido (não um amigo próximo)",
     example: "He's an acquaintance, not a friend.",
     exampleTranslation: "Ele é um conhecido, não um amigo.",
   },
   {
     term: "across",
+    theme: "posicao",
     translation: "através de, ao longo de, do outro lado de",
     example: "Identity is created and maintained across cloud software accounts.",
     exampleTranslation: "Identidade é criada e mantida através de contas de software na nuvem.",
@@ -88,6 +97,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "actionable",
+    theme: "trabalho",
     translation: "que dá pra agir sobre, acionável",
     example: "An actionable error tells you what to do next.",
     exampleTranslation: "Um erro acionável diz o que fazer em seguida.",
@@ -97,6 +107,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "actually",
+    theme: "conectores",
     translation: "na verdade",
     example: "Actually, the token expired.",
     exampleTranslation: "Na verdade, o token expirou.",
@@ -107,6 +118,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ad",
+    theme: "trabalho",
     translation: "anúncio",
     example: "Targeted ads reach specific users.",
     exampleTranslation: "Anúncios segmentados atingem usuários específicos.",
@@ -116,6 +128,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "addictive",
+    theme: "saude",
     translation: "viciante",
     example: "The app is designed to be addictive.",
     exampleTranslation: "O app foi feito pra ser viciante.",
@@ -125,6 +138,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "addition",
+    theme: "quantidade",
     translation: "adição, acréscimo",
     example: "This feature is a great addition to the app.",
     exampleTranslation: "Essa funcionalidade é um ótimo acréscimo ao app.",
@@ -136,6 +150,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ado",
+    theme: "girias",
     translation: "agitação, rebuliço",
     more: [
       { label: "Uso", text: "Quase só existe em without further ado e em much ado about nothing (muito barulho por nada)." },
@@ -144,12 +159,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "adoption",
+    theme: "pessoas",
     translation: "adoção",
     example: "The adoption of the new tool was slow.",
     exampleTranslation: "A adoção da ferramenta nova foi lenta.",
   },
   {
     term: "adult",
+    theme: "pessoas",
     translation: "adulto",
     example: "Grow up! That's not how adults behave.",
     exampleTranslation: "Cresça! Não é assim que adultos se comportam.",
@@ -159,6 +176,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "advantage",
+    theme: "ideias",
     translation: "vantagem",
     example: "GraphQL has advantages over REST.",
     exampleTranslation: "O GraphQL tem vantagens em relação ao REST.",
@@ -170,12 +188,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "aforementioned",
+    theme: "conectores",
     translation: "mencionado anteriormente",
     example: "The aforementioned rules apply to everyone.",
     exampleTranslation: "As regras mencionadas anteriormente se aplicam a todos.",
   },
   {
     term: "after",
+    theme: "tempo",
     translation: "depois de, após",
     example: "I'm dog tired after moving all that furniture.",
     exampleTranslation: "Tô morto de cansado depois de mover todos aqueles móveis.",
@@ -186,6 +206,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "again",
+    theme: "tempo",
     translation: "de novo, novamente",
     example: "Damn right, I'm not doing that again.",
     exampleTranslation: "Pode apostar que eu não vou fazer isso de novo.",
@@ -196,6 +217,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "against",
+    theme: "posicao",
     translation: "contra",
     example: "It’s against the rules.",
     exampleTranslation: "Isso é contra as regras.",
@@ -208,6 +230,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "aisle",
+    theme: "cidade",
     translation: "corredor (de loja, avião, igreja)",
     example: "Sunscreen is in aisle 3.",
     exampleTranslation: "O protetor solar fica no corredor 3.",
@@ -218,6 +241,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "all",
+    theme: "quantidade",
     translation: "todo(s), toda(s); tudo",
     example: "All the tests passed.",
     exampleTranslation: "Todos os testes passaram.",
@@ -228,6 +252,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "allergy",
+    theme: "saude",
     translation: "alergia",
     example: "I have an allergy to peanuts.",
     exampleTranslation: "Tenho alergia a amendoim.",
@@ -237,6 +262,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "along",
+    theme: "posicao",
     translation: "ao longo de; junto",
     example: "We walked along the beach.",
     exampleTranslation: "Caminhamos ao longo da praia.",
@@ -247,6 +273,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "already",
+    theme: "tempo",
     translation: "já",
     example: "Wake up, it's already 8 o'clock!",
     exampleTranslation: "Acorda, já são 8 horas!",
@@ -257,12 +284,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "also",
+    theme: "conectores",
     translation: "também",
     example: "I also like coffee.",
     exampleTranslation: "Eu também gosto de café.",
   },
   {
     term: "although",
+    theme: "conectores",
     translation: "embora, apesar de",
     example: "Although it's late, I'll study.",
     exampleTranslation: "Embora esteja tarde, eu vou estudar.",
@@ -273,6 +302,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "amazing",
+    theme: "descricao",
     translation: "incrível",
     example: "You did an amazing job.",
     exampleTranslation: "Você fez um trabalho incrível.",
@@ -283,6 +313,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ambiguous",
+    theme: "descricao",
     translation: "ambíguo",
     example: "The error message was ambiguous.",
     exampleTranslation: "A mensagem de erro era ambígua.",
@@ -293,6 +324,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "amends",
+    theme: "pessoas",
     translation: "reparação, retratação",
     example: "He tried to make amends for what he said.",
     exampleTranslation: "Ele tentou se redimir pelo que disse.",
@@ -303,6 +335,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "among",
+    theme: "posicao",
     translation: "entre",
     example: "The prize was divided among the three winners.",
     exampleTranslation: "O prêmio foi dividido entre os três vencedores.",
@@ -312,6 +345,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "angry",
+    theme: "sentimentos",
     translation: "com raiva, bravo, irritado",
     example: "Why are you so angry?",
     exampleTranslation: "Por que você está com tanta raiva?",
@@ -323,12 +357,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "announcement",
+    theme: "cidade",
     translation: "anúncio",
     example: "Everyone gathered in the announcement hall.",
     exampleTranslation: "Todos se reuniram no salão de anúncios.",
   },
   {
     term: "answer",
+    theme: "estudo",
     translation: "resposta / responder",
     example: "Can I think about it and give you an answer tomorrow?",
     exampleTranslation: "Posso pensar e te dar uma resposta amanhã?",
@@ -339,6 +375,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "anyone",
+    theme: "conectores",
     translation: "qualquer um, qualquer pessoa; alguém (em perguntas)",
     example: "In the absence of verification, anyone can forge requests.",
     exampleTranslation: "Na ausência de verificação, qualquer um forja requisições.",
@@ -348,6 +385,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "anything",
+    theme: "conectores",
     translation: "qualquer coisa; nada (em negativas)",
     example: "Although I was hungry, I didn't eat anything.",
     exampleTranslation: "Embora eu estivesse com fome, não comi nada.",
@@ -357,6 +395,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "anywhere",
+    theme: "posicao",
     translation: "em qualquer lugar",
     example: "You can sit anywhere.",
     exampleTranslation: "Você pode sentar em qualquer lugar.",
@@ -366,6 +405,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "apart",
+    theme: "posicao",
     translation: "separado, à parte",
     example: "They live two blocks apart.",
     exampleTranslation: "Eles moram a dois quarteirões de distância um do outro.",
@@ -380,6 +420,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "apology",
+    theme: "pessoas",
     translation: "pedido de desculpas",
     example: "She seemed sincere about her apology.",
     exampleTranslation: "Ela pareceu sincera no pedido de desculpas.",
@@ -390,6 +431,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "app",
+    theme: "programacao",
     translation: "aplicativo",
     example: "Third-party apps access your data.",
     exampleTranslation: "Apps de terceiros acessam seus dados.",
@@ -399,12 +441,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "application",
+    theme: "trabalho",
     translation: "aplicação, candidatura",
     example: "I sent my job application yesterday.",
     exampleTranslation: "Mandei minha candidatura pra vaga ontem.",
   },
   {
     term: "approach",
+    theme: "trabalho",
     translation: "abordagem / aproximar-se",
     example: "There are three approaches to this problem.",
     exampleTranslation: "Existem três abordagens para esse problema.",
@@ -415,18 +459,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "armchair",
+    theme: "casa",
     translation: "poltrona",
     example: "She fell asleep in the armchair.",
     exampleTranslation: "Ela dormiu na poltrona.",
   },
   {
     term: "army",
+    theme: "historia",
     translation: "exército",
     example: "The army marched to the castle.",
     exampleTranslation: "O exército marchou até o castelo.",
   },
   {
     term: "around",
+    theme: "posicao",
     translation: "ao redor, por volta de, por aí",
     example: "They sat around the table.",
     exampleTranslation: "Eles sentaram ao redor da mesa.",
@@ -438,6 +485,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "arrival",
+    theme: "cidade",
     translation: "chegada",
     example: "The arrival time is 6:40.",
     exampleTranslation: "O horário de chegada é 6h40.",
@@ -448,6 +496,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "arsehole",
+    theme: "girias",
     translation: "babaca, filho da puta",
     british: true,
     example: "Don’t be an arsehole.",
@@ -459,6 +508,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "article",
+    theme: "estudo",
     translation: "artigo (texto) / peça, objeto",
     example: "She wrote an article.",
     exampleTranslation: "Ela escreveu um artigo.",
@@ -471,6 +521,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "as",
+    theme: "conectores",
     translation: "como; enquanto; tão... quanto",
     example: "She works as a nurse.",
     exampleTranslation: "Ela trabalha como enfermeira.",
@@ -484,6 +535,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "asset",
+    theme: "trabalho",
     translation: "ativo, patrimônio; ponto forte",
     example: "She's a great asset to the team.",
     exampleTranslation: "Ela é um grande trunfo pro time.",
@@ -494,6 +546,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "astray",
+    theme: "posicao",
     translation: "fora do caminho, desviado",
     example: "It can lead a design astray.",
     exampleTranslation: "Isso pode desviar um design.",
@@ -504,6 +557,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "attack",
+    theme: "historia",
     translation: "ataque / atacar",
     example: "The firewall blocked the attack.",
     exampleTranslation: "O firewall bloqueou o ataque.",
@@ -516,6 +570,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "attendant",
+    theme: "trabalho",
     translation: "atendente",
     example: "The attendant checked my passport.",
     exampleTranslation: "O atendente conferiu meu passaporte.",
@@ -526,6 +581,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "attrition",
+    theme: "trabalho",
     translation: "desgaste, perda gradual, evasão",
     example: "Attrition is high when signup is hard.",
     exampleTranslation: "A evasão é alta quando o cadastro é difícil.",
@@ -536,6 +592,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "audience",
+    theme: "pessoas",
     translation: "público",
     example: "The book was written for a developer audience.",
     exampleTranslation: "O livro foi escrito para um público de desenvolvedores.",
@@ -545,6 +602,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "awfully",
+    theme: "quantidade",
     translation: "muito, extremamente (intensificador)",
     example: "That's awfully kind of you.",
     exampleTranslation: "Isso é muita gentileza sua.",
@@ -554,6 +612,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "awkward",
+    theme: "sentimentos",
     translation: "desajeitado, constrangedor",
     example: "It was an awkward silence.",
     exampleTranslation: "Foi um silêncio constrangedor.",
@@ -565,6 +624,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "axe",
+    theme: "casa",
     translation: "machado",
     example: "He chopped the wood with an axe.",
     exampleTranslation: "Ele cortou a lenha com um machado.",

@@ -3,12 +3,14 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "umbrella",
+    theme: "casa",
     translation: "guarda-chuva",
     example: "Bugger! I forgot my umbrella.",
     exampleTranslation: "Droga! Esqueci meu guarda-chuva.",
   },
   {
     term: "unable",
+    theme: "descricao",
     translation: "incapaz, sem conseguir fazer algo",
     example: "I was unable to attend the meeting.",
     exampleTranslation: "Eu não consegui comparecer à reunião.",
@@ -18,6 +20,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "unambiguous",
+    theme: "descricao",
     translation: "sem ambiguidade, claro, inequívoco",
     example: "Meaningful errors are unambiguous.",
     exampleTranslation: "Erros úteis são inequívocos.",
@@ -27,12 +30,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "unbelievable",
+    theme: "descricao",
     translation: "inacreditável",
     example: "The view from up here is unbelievable.",
     exampleTranslation: "A vista daqui de cima é inacreditável.",
   },
   {
     term: "understandable",
+    theme: "sentimentos",
     translation: "compreensível",
     example: "The error message should be understandable.",
     exampleTranslation: "A mensagem de erro deve ser compreensível.",
@@ -42,6 +47,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "unfortunately",
+    theme: "conectores",
     translation: "infelizmente",
     example: "Unfortunately, the server is down.",
     exampleTranslation: "Infelizmente, o servidor está fora do ar.",
@@ -51,6 +57,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "unless",
+    theme: "conectores",
     translation: "a menos que",
     example: "Unless you have experts, don’t invent your own system.",
     exampleTranslation: "A menos que você tenha especialistas, não invente seu próprio sistema.",
@@ -60,12 +67,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "unlike",
+    theme: "conectores",
     translation: "diferente de",
     example: "Unlike REST, GraphQL has one endpoint.",
     exampleTranslation: "Diferente do REST, o GraphQL tem um único endpoint.",
   },
   {
     term: "unwilling",
+    theme: "sentimentos",
     translation: "relutante, sem vontade de fazer algo",
     example: "He was unwilling to help.",
     exampleTranslation: "Ele estava relutante em ajudar (ele não queria ajudar).",
@@ -75,6 +84,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "up",
+    theme: "posicao",
     translation: "para cima, em cima",
     example: "Everyone, please stand up.",
     exampleTranslation: "Todos, por favor, levantem-se.",
@@ -87,6 +97,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "upon",
+    theme: "conectores",
     translation: "ao, assim que",
     example: "Upon receiving the request, the server responds.",
     exampleTranslation: "Ao receber a requisição, o servidor responde.",
@@ -97,6 +108,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "useful",
+    theme: "descricao",
     translation: "útil",
     example: "It’s useful to return more metadata in the response.",
     exampleTranslation: "É útil devolver mais metadados na resposta.",
@@ -110,6 +122,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "user",
+    theme: "programacao",
     translation: "usuário",
     example: "Targeted ads reach specific users.",
     exampleTranslation: "Anúncios segmentados atingem usuários específicos.",

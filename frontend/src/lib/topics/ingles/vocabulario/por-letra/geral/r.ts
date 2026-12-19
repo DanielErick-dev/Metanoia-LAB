@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "race",
+    theme: "jogos",
     translation: "corrida; raça",
     example: "She finished the race quick as a bullet.",
     exampleTranslation: "Ela terminou a corrida rápida como uma bala.",
@@ -12,6 +13,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rain",
+    theme: "natureza",
     translation: "chuva / chover",
     example: "The rain stopped an hour ago.",
     exampleTranslation: "A chuva parou faz uma hora.",
@@ -24,12 +26,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rambunctious",
+    theme: "sentimentos",
     translation: "agitado, bagunceiro, cheio de energia",
     example: "The rambunctious kids ran around the yard.",
     exampleTranslation: "As crianças agitadas corriam pelo quintal.",
   },
   {
     term: "rank",
+    theme: "jogos",
     translation: "posição, patente, fileira / classificar",
     example: "Join our ranks!",
     exampleTranslation: "Junte-se às nossas fileiras!",
@@ -42,6 +46,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rapid",
+    theme: "jogos",
     translation: "rápido / rapid (partida de 10 a 15 minutos)",
     example: "I play rapid on weekends.",
     exampleTranslation: "Eu jogo rapid nos fins de semana.",
@@ -51,6 +56,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rash",
+    theme: "sentimentos",
     translation: "precipitado (adjetivo); assadura, erupção na pele (substantivo)",
     example: "You are so rash.",
     exampleTranslation: "Você é muito precipitado.",
@@ -60,6 +66,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rate",
+    theme: "trabalho",
     translation: "taxa, ritmo ou velocidade (depende do contexto)",
     example: "The rate of change in this industry is high.",
     exampleTranslation: "O ritmo de mudança nessa indústria é alto.",
@@ -72,6 +79,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rather",
+    theme: "quantidade",
     translation: "bem, um tanto (intensificador)",
     example: "It's rather cold today.",
     exampleTranslation: "Tá bem frio hoje.",
@@ -82,6 +90,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rating",
+    theme: "jogos",
     translation: "pontuação (rating); avaliação",
     example: "My rating is around 800.",
     exampleTranslation: "Meu rating está em torno de 800.",
@@ -92,6 +101,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ravishing",
+    theme: "descricao",
     translation: "deslumbrante, de tirar o fôlego",
     example: "You look ravishing.",
     exampleTranslation: "Você está deslumbrante.",
@@ -101,6 +111,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "raw",
+    theme: "comida",
     translation: "cru",
     example: "Don't eat raw chicken.",
     exampleTranslation: "Não coma frango cru.",
@@ -110,6 +121,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "readable",
+    theme: "programacao",
     translation: "legível",
     example: "Make the strings readable.",
     exampleTranslation: "Deixe os textos legíveis.",
@@ -120,6 +132,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ready",
+    theme: "tempo",
     translation: "pronto",
     example: "Sit down, dinner is ready.",
     exampleTranslation: "Senta, o jantar tá pronto.",
@@ -129,6 +142,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "real",
+    theme: "descricao",
     translation: "real, de verdade",
     example: "That's a real shame.",
     exampleTranslation: "Que pena mesmo.",
@@ -140,6 +154,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "really",
+    theme: "conectores",
     translation: "muito; realmente; sério?",
     example: "I went through a really difficult time last year.",
     exampleTranslation: "Passei por um momento muito difícil no ano passado.",
@@ -149,12 +164,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "realm",
+    theme: "historia",
     translation: "reino",
     example: "He lives in the dark realm.",
     exampleTranslation: "Ele vive no reino sombrio.",
   },
   {
     term: "reason",
+    theme: "estudo",
     translation: "motivo, razão / raciocinar, argumentar",
     example: "There are several reasons why this is safer.",
     exampleTranslation: "Existem vários motivos pelos quais isso é mais seguro.",
@@ -169,6 +186,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "receipt",
+    theme: "cidade",
     translation: "nota, recibo",
     example: "Do you need the receipt?",
     exampleTranslation: "Você quer a nota?",
@@ -178,6 +196,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "record",
+    theme: "programacao",
     translation: "registro; recorde / gravar, registrar",
     example: "The database has 1,000 records.",
     exampleTranslation: "O banco de dados tem 1.000 registros.",
@@ -191,6 +210,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "regardless",
+    theme: "conectores",
     translation: "independentemente, mesmo assim",
     example: "Regardless of the cost, we'll do it.",
     exampleTranslation: "Independentemente do custo, vamos fazer.",
@@ -201,18 +221,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "relationship",
+    theme: "pessoas",
     translation: "relação, relacionamento",
     example: "The relationship between users and orders is clear.",
     exampleTranslation: "A relação entre usuários e pedidos é clara.",
   },
   {
     term: "replacement",
+    theme: "trabalho",
     translation: "substituição, substituto",
     example: "I need a replacement for this broken part.",
     exampleTranslation: "Eu preciso de uma substituição para essa peça quebrada.",
   },
   {
     term: "report",
+    theme: "trabalho",
     translation: "relatório; reportagem / relatar, denunciar",
     example: "Here it comes, the bug report.",
     exampleTranslation: "Lá vem, o relatório de bug.",
@@ -224,12 +247,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "reputation",
+    theme: "trabalho",
     translation: "reputação",
     example: "You have a higher stake in your reputation.",
     exampleTranslation: "Você tem mais a perder com a sua reputação.",
   },
   {
     term: "request",
+    theme: "programacao",
     translation: "requisição, pedido / pedir",
     example: "Send the token along with the request.",
     exampleTranslation: "Mande o token junto com a requisição.",
@@ -240,6 +265,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rest",
+    theme: "saude",
     translation: "descanso; resto / descansar",
     example: "You need some rest.",
     exampleTranslation: "Você precisa descansar.",
@@ -252,6 +278,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "retrieval",
+    theme: "programacao",
     translation: "recuperação, busca (de dados)",
     example: "Fast data retrieval matters.",
     exampleTranslation: "Buscar dados rápido importa.",
@@ -262,6 +289,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "revenue",
+    theme: "trabalho",
     translation: "receita, faturamento",
     example: "The company’s annual revenue grew 20%.",
     exampleTranslation: "O faturamento anual da empresa cresceu 20%.",
@@ -273,12 +301,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "revocation",
+    theme: "programacao",
     translation: "revogação",
     example: "Token revocation takes effect immediately.",
     exampleTranslation: "A revogação do token vale na hora.",
   },
   {
     term: "right",
+    theme: "posicao",
     translation: "certo, correto; direita; logo",
     example: "That's the right answer.",
     exampleTranslation: "Essa é a resposta certa.",
@@ -291,6 +321,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "risk",
+    theme: "trabalho",
     translation: "risco",
     example: "The risk is low.",
     exampleTranslation: "O risco é baixo.",
@@ -300,6 +331,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rogue",
+    theme: "historia",
     translation: "fora de controle, rebelde / trapaceiro",
     example: "A rogue agent went missing.",
     exampleTranslation: "Um agente rebelde sumiu.",
@@ -310,6 +342,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rook",
+    theme: "jogos",
     translation: "torre",
     example: "The rook moves in straight lines.",
     exampleTranslation: "A torre se move em linhas retas.",
@@ -319,6 +352,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "room",
+    theme: "casa",
     translation: "cômodo; espaço, margem",
     example: "There's room for improvement.",
     exampleTranslation: "Há espaço para melhorias.",
@@ -329,6 +363,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rough",
+    theme: "descricao",
     translation: "áspero, difícil, bruto",
     example: "I had a rough day.",
     exampleTranslation: "Tive um dia difícil.",
@@ -339,6 +374,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "rubbish",
+    theme: "casa",
     translation: "lixo; besteira",
     british: true,
     example: "Take the rubbish out, please.",
@@ -349,6 +385,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ruler",
+    theme: "estudo",
     translation: "governante; régua",
     example: "The rulers of the kingdom.",
     exampleTranslation: "Os governantes do reino.",
@@ -359,6 +396,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "runway",
+    theme: "cidade",
     translation: "pista (de pouso e decolagem)",
     example: "The plane is moving down the runway.",
     exampleTranslation: "O avião tá correndo pela pista.",

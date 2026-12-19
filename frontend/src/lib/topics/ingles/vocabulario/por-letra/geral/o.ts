@@ -3,6 +3,7 @@ import { VocabEntry } from "@/lib/types/topic";
 export const entries: VocabEntry[] = [
   {
     term: "o'clock",
+    theme: "tempo",
     translation: "hora(s) em ponto",
     example: "Wake up, it's already 8 o'clock!",
     exampleTranslation: "Acorda, já são 8 horas!",
@@ -12,12 +13,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "oats",
+    theme: "comida",
     translation: "aveia",
     example: "I eat oats for breakfast.",
     exampleTranslation: "Eu como aveia no café da manhã.",
   },
   {
     term: "off",
+    theme: "posicao",
     translation: "desligado; fora, longe",
     example: "Turn off the TV before you sleep.",
     exampleTranslation: "Desliga a TV antes de dormir.",
@@ -28,6 +31,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "officer",
+    theme: "historia",
     translation: "agente, policial, oficial",
     example: "The officer asked to see my passport.",
     exampleTranslation: "O agente pediu pra ver meu passaporte.",
@@ -38,6 +42,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "often",
+    theme: "tempo",
     translation: "frequentemente, muitas vezes",
     more: [
       { label: "Variação", text: "oftentimes = muitas vezes, frequentemente. Mesmo sentido de often, só mais enfático.", example: "Oftentimes, developers test without authentication.", exampleTranslation: "Muitas vezes, os devs testam sem autenticação." },
@@ -46,12 +51,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "oh",
+    theme: "girias",
     translation: "ah, oh",
     example: "Oh great, what fresh hell is this?",
     exampleTranslation: "Ah, ótimo, que novo inferno é esse?",
   },
   {
     term: "oil",
+    theme: "comida",
     translation: "óleo",
     example: "Heat the oil in the pan.",
     exampleTranslation: "Esquente o óleo na panela.",
@@ -61,6 +68,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "ointment",
+    theme: "saude",
     translation: "pomada",
     example: "Apply the ointment twice a day.",
     exampleTranslation: "Passe a pomada duas vezes por dia.",
@@ -70,6 +78,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "okay",
+    theme: "girias",
     translation: "ok, tudo bem",
     example: "Thank goodness you're okay.",
     exampleTranslation: "Graças a Deus você tá bem.",
@@ -80,6 +89,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "once",
+    theme: "tempo",
     translation: "uma vez",
     example: "I check the logs once a day.",
     exampleTranslation: "Eu confiro os logs uma vez por dia.",
@@ -94,6 +104,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "one",
+    theme: "quantidade",
     translation: "um, uma",
     example: "I have one question.",
     exampleTranslation: "Eu tenho uma pergunta.",
@@ -105,12 +116,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "onion",
+    theme: "comida",
     translation: "cebola",
     example: "Chop the onion.",
     exampleTranslation: "Pique a cebola.",
   },
   {
     term: "only",
+    theme: "conectores",
     translation: "só, apenas; único",
     example: "It's only 9pm but I'm spent.",
     exampleTranslation: "São só 9 da noite, mas eu tô sem energia.",
@@ -121,12 +134,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "onus",
+    theme: "trabalho",
     translation: "ônus ou responsabilidade",
     example: "The onus is on the client to keep the token safe.",
     exampleTranslation: "A responsabilidade de manter o token seguro é do cliente.",
   },
   {
     term: "opaque",
+    theme: "programacao",
     translation: "opaco, nada claro",
     example: "An opaque API is hard to understand.",
     exampleTranslation: "Uma API opaca é difícil de entender.",
@@ -137,6 +152,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "open",
+    theme: "posicao",
     translation: "aberto / abrir",
     example: "Come in, the door is open.",
     exampleTranslation: "Entra, a porta tá aberta.",
@@ -150,6 +166,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "opening",
+    theme: "posicao",
     translation: "abertura",
     example: "I'm learning a new opening.",
     exampleTranslation: "Estou aprendendo uma abertura nova.",
@@ -159,12 +176,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "optimal",
+    theme: "trabalho",
     translation: "ideal, ótimo",
     example: "This is the optimal solution.",
     exampleTranslation: "Essa é a solução ideal.",
   },
   {
     term: "out",
+    theme: "posicao",
     translation: "fora, para fora",
     example: "Get out of my room!",
     exampleTranslation: "Sai do meu quarto!",
@@ -177,12 +196,14 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "outfit",
+    theme: "casa",
     translation: "roupa, look",
     example: "Your outfit is on point.",
     exampleTranslation: "Seu look tá impecável.",
   },
   {
     term: "outside",
+    theme: "posicao",
     translation: "fora de",
     example: "Developers outside the company use our API.",
     exampleTranslation: "Desenvolvedores de fora da empresa usam a nossa API.",
@@ -195,18 +216,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "outsider",
+    theme: "pessoas",
     translation: "quem é de fora",
     example: "An outsider can often see the problem more clearly.",
     exampleTranslation: "Quem é de fora muitas vezes enxerga o problema com mais clareza.",
   },
   {
     term: "oven",
+    theme: "comida",
     translation: "forno",
     example: "Preheat the oven to 180 degrees.",
     exampleTranslation: "Preaqueça o forno a 180 graus.",
   },
   {
     term: "over",
+    theme: "posicao",
     translation: "sobre, por cima; acabado",
     example: "The game is over.",
     exampleTranslation: "O jogo acabou.",
@@ -217,18 +241,21 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "overall",
+    theme: "conectores",
     translation: "em geral, no todo, em suma",
     example: "Overall, the trip was great.",
     exampleTranslation: "No geral, a viagem foi ótima.",
   },
   {
     term: "overhead",
+    theme: "trabalho",
     translation: "custo extra",
     example: "Logging every request adds some overhead.",
     exampleTranslation: "Registrar toda requisição gera um custo extra.",
   },
   {
     term: "overview",
+    theme: "trabalho",
     translation: "visão geral",
     example: "Give me an overview of the project.",
     exampleTranslation: "Me dá uma visão geral do projeto.",
@@ -238,6 +265,7 @@ export const entries: VocabEntry[] = [
   },
   {
     term: "own",
+    theme: "conectores",
     translation: "próprio / possuir",
     example: "Don’t invent your own system.",
     exampleTranslation: "Não invente seu próprio sistema.",
