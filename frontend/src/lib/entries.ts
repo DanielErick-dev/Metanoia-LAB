@@ -36,6 +36,8 @@ export function categoryEntry(category: CategoryData): EntryData {
       badge:
         category.layout === "dictionary"
           ? `${dictionary.length} verbetes`
+          : category.layout === "practice"
+            ? "Frases e conversas"
           : `${total} ${total === 1 ? "item" : "itens"}`,
       accent: category.accent,
       image: category.image,

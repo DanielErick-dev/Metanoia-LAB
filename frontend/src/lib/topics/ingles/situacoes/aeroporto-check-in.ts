@@ -4,7 +4,7 @@ export const inglesSituacaoAeroportoCheckIn: TopicData = {
   slug: "aeroporto-check-in",
   title: "Aeroporto: check-in",
   subtitle: "Faça o check-in no balcão da companhia aérea, do destino ao cartão de embarque, falando com a atendente em inglês",
-  categorySlug: "situacoes",
+  categorySlug: "praticar",
   accent: "#60a5fa",
   status: "em-breve",
   game: "checkin",

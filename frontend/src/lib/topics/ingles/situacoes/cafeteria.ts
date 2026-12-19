@@ -4,7 +4,7 @@ export const inglesSituacaoCafeteria: TopicData = {
   slug: "cafeteria",
   title: "Cafeteria",
   subtitle: "Peça um café no balcão, do oi ao pagamento, falando com a barista em inglês",
-  categorySlug: "situacoes",
+  categorySlug: "praticar",
   accent: "#34d399",
   status: "em-breve",
   game: "cafe",

@@ -23,6 +23,7 @@ import { GuidePage } from "@/components/features/topic/GuidePage";
 import { QuizPage } from "@/components/features/study/QuizPage";
 import { SlidesPage } from "@/components/features/study/SlidesPage";
 import { FlashcardsPage } from "@/components/features/study/FlashcardsPage";
+import { PracticePage } from "@/components/features/practice/PracticePage";
 import { DictionaryPage } from "@/components/features/library/DictionaryPage";
 
 interface PageProps {
@@ -159,6 +160,9 @@ export default async function Page({ params }: PageProps) {
     }
     if (category.layout === "dictionary") {
       return <DictionaryPage category={category} entries={dictionary} />;
+    }
+    if (category.layout === "practice") {
+      return <PracticePage category={category} />;
     }
     return <CategoryPage category={category} />;
   }

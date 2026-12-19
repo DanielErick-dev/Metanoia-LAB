@@ -12,13 +12,15 @@ export function SituationGame({
   title,
   accent,
   onExit,
+  initialMode = "script",
 }: {
   kind: SituationKind;
   title: string;
   accent: string;
   onExit: () => void;
+  initialMode?: "script" | "free";
 }) {
-  const [mode, setMode] = useState<"script" | "free">("script");
+  const [mode, setMode] = useState(initialMode);
   const game = GAMES[kind];
   const background = GAME_BACKGROUNDS[kind];
 
